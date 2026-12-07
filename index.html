@@ -733,6 +733,7 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 .bottom button[data-page="upload"] span{color:#dcecff!important}
 @media(max-width:360px){.bottom{gap:0!important;padding-left:3px!important;padding-right:3px!important}.bottom button{font-size:9px!important}.bottom button span{font-size:9px!important}.bottom button svg{width:21px!important;height:21px!important}}
 </style>
+  <link rel="stylesheet" href="./gogol-polish.css">
 </head>
 <body>
 <a class="skip-link" href="#allFeed">U gudub fiidiyowyada</a>
@@ -826,7 +827,7 @@ window.gogolSupabase=db;
 let currentUser=null, allPosts=[], activeChatUser=null, chatChannel=null, activeFeedTab='for_you', activeProfileTab='videos';
 let likesByPost={}, likedPostIds=new Set(), commentsByPost={}, followsByUser=new Set(), followerCounts={}, repostedPostIds=new Set(), repostCountsByPost={}, favoritePostIds=new Set(), favoriteCountsByPost={}, authorProfiles={}, socialReady=false;
 const $=id=>document.getElementById(id);
-const MADAL_VERSION='1.11.8';
+const MADAL_VERSION='1.11.9';
 
 /* GoGol language preferences and live interface translation */
 const GOGOL_LANGUAGES={
