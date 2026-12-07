@@ -8,6 +8,26 @@ on:
         required: true
         type: boolean
         default: false
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'index.html'
+      - 'gogol-polish.css'
+      - 'account.html'
+      - 'privacy.html'
+      - 'community-guidelines.html'
+      - 'terms.html'
+      - 'update.js'
+      - 'live.js'
+      - 'manifest.webmanifest'
+      - 'version.json'
+      - 'sw.js'
+      - 'gogol-logo.svg'
+      - 'icon-*.png'
+      - 'icons/**'
+      - 'supabase/**'
+      - '.github/workflows/build-apk.yml'
   push:
     branches:
       - main
