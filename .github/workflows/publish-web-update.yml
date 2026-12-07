@@ -17,7 +17,7 @@ on:
       - 'manifest.webmanifest'
       - 'version.json'
       - 'sw.js'
-      - 'gogol-logo.svg|gogol-polish.css'
+      - 'gogol-logo.svg'
       - 'icon-*.png'
       - 'icons/**'
       - '.github/workflows/publish-web-update.yml'
