@@ -1465,14 +1465,15 @@ async function openChatGroup(groupId,knownName){
 async function loadGroupConversation(){
  if(!activeChatGroup||!currentUser)return;
  const token=++conversationLoadToken,groupId=activeChatGroup.id,me=currentUser.id;
- const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type,one_time_id,edited_at,expires_at,reply_to_id,forwarded_from_id,deleted_for_everyone_at').eq('group_id',groupId).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type,one_time_id,edited_at,expires_at,reply_to_id,forwarded_from_id,deleted_for_everyone_at').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha kooxda lama soo rari karin: '+error.message;return}
- const ids=[...new Set((data||[]).map(m=>m.sender_id))];
+ const visibleMessages=(data||[]).filter(m=>!m.expires_at||new Date(m.expires_at).getTime()>Date.now());
+ const ids=[...new Set(visibleMessages.map(m=>m.sender_id))];
  let profiles=[];
  if(ids.length){const r=await db.from('madal_profiles').select('id,username,display_name').in('id',ids);if(!r.error)profiles=r.data||[]}
  const byId=new Map(profiles.map(p=>[p.id,p]));
- const html=(data||[]).slice().reverse().map(async m=>{
+ const html=visibleMessages.slice().reverse().map(async m=>{
   const mine=m.sender_id===me,profile=byId.get(m.sender_id);
   if(m.one_time_id){return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(profile?.username||'xubin'))+'</strong><p>👁️ Fariin hal mar ah</p>'+(mine?'<small>Waa la diray · qof walba hal aragti</small>':'<button type="button" class="secondary" data-open-one-time="'+escapeHtml(m.one_time_id)+'">Hal mar fur</button>')+'<small>'+new Date(m.created_at).toLocaleString('so-SO')+'</small></div>'}
   let media='';
@@ -1583,10 +1584,11 @@ async function loadConversation(){
  const token=++conversationLoadToken;
  const me=currentUser.id,other=activeChatUser.id;
  const filter='and(sender_id.eq.'+me+',recipient_id.eq.'+other+'),and(sender_id.eq.'+other+',recipient_id.eq.'+me+')';
- const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,delivered_at,media_path,media_mime_type,one_time_id,edited_at,expires_at,reply_to_id,forwarded_from_id,deleted_for_everyone_at').or(filter).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,delivered_at,media_path,media_mime_type,one_time_id,edited_at,expires_at,reply_to_id,forwarded_from_id,deleted_for_everyone_at').or(filter).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha lama soo rari karin: '+error.message;return}
- const rendered=await Promise.all((data||[]).slice().reverse().map(async message=>{
+ const visibleMessages=(data||[]).filter(message=>!message.expires_at||new Date(message.expires_at).getTime()>Date.now());
+ const rendered=await Promise.all(visibleMessages.slice().reverse().map(async message=>{
   const mine=message.sender_id===me;
   if(message.one_time_id){return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong><p>👁️ Fariin hal mar ah</p>'+(mine?'<small>Waa la diray · hal aragti</small>':'<button type="button" class="secondary" data-open-one-time="'+escapeHtml(message.one_time_id)+'">Hal mar fur</button>')+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>'}
   let mediaHtml='';
@@ -1613,7 +1615,7 @@ async function loadConversation(){
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
  $('messageList').scrollTop=$('messageList').scrollHeight;
  await loadChatStreak(other);
- if((data||[]).some(message=>message.recipient_id===me&&!message.read_at)){
+ if(visibleMessages.some(message=>message.recipient_id===me&&!message.read_at)){
   const {error:readError}=await db.from('madal_messages').update({delivered_at:new Date().toISOString(),read_at:new Date().toISOString()}).eq('sender_id',other).eq('recipient_id',me).is('read_at',null);
   if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
   if(readError)console.warn('Nugaal Secondary Students read receipt:',readError.message);
