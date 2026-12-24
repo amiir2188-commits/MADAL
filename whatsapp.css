@@ -211,3 +211,10 @@ main{max-width:760px!important;padding:0 0 calc(72px + env(safe-area-inset-botto
 #settings .feed-card:has(#autoplaySetting){display:none!important}
 #settings .feed-card:has(#languageSetting)~.feed-card:last-child{display:none!important}
 #settings .feed-card:has(#settingsVersion) p:last-of-type{color:var(--wa-muted)}
+
+/* Hide social-story and video-creator surfaces in private messenger mode. */
+#messages .inbox-story-row,#messages .story-tray,#storyViewer,#cameraStudio,#cameraFlashOverlay{display:none!important}
+#messages .inbox-activity{display:none!important}
+header #shareButton{display:none!important}
+#messages .inbox-heading h2{font-size:23px;letter-spacing:-.4px}
+#messages .inbox-heading #createGroupToggle,#messages .inbox-heading #inboxSearchFocus{border-radius:50%;width:40px;height:40px}
