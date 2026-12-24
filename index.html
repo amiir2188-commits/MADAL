@@ -2881,7 +2881,7 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
  const camera=document.getElementById('chatCameraButton');
  const defaultAccept='image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation';
  const canAttach=()=>{
-  if(!window.currentUser){location.href='./account.html';return false}
+  if(typeof currentUser==='undefined'||!currentUser){location.href='./account.html';return false}
   const panel=document.getElementById('conversationPanel');
   if(!panel||panel.classList.contains('hidden')){const n=document.getElementById('notice');if(n){n.textContent='Open a chat first to send a photo.';n.classList.remove('hidden')}return false}
   return true;
