@@ -46,6 +46,16 @@
         tools.append(button);
       }
       bubble.append(tools);
+      const replyId=bubble.dataset.replyToId;
+      if(replyId&&!bubble.querySelector('.nugaal-reply-quote')){
+        const sourceTable=kind==='group'?'madal_chat_group_messages':'madal_messages';
+        const {data:parent}=await db.from(sourceTable).select('body,deleted_for_everyone_at').eq('id',replyId).maybeSingle();
+        if(parent){
+          const quote=document.createElement('div');quote.className='nugaal-reply-quote';
+          quote.textContent=parent.deleted_for_everyone_at?'Message deleted':(parent.body||'Attachment');
+          bubble.insertBefore(quote,tools);
+        }
+      }
       const table = kind === 'group' ? 'madal_group_message_reactions' : 'madal_message_reactions';
       let query = db.from(table).select('emoji,user_id').eq('message_id',id);
       const {data} = await query;
