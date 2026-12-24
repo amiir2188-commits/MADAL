@@ -211,6 +211,7 @@ jobs:
           const usernameMigration = fs.readFileSync('supabase/migrations/20261117000100_profile_username_conflicts.sql', 'utf8');
           const socialCompatibilityMigration = fs.readFileSync('supabase/migrations/20261117000200_social_client_compatibility.sql', 'utf8');
           const storiesMigration = fs.readFileSync('supabase/migrations/20261116000800_stories.sql', 'utf8');
+          const chatAttachmentsMigration = fs.readFileSync('supabase/migrations/20261224000300_private_chat_attachments.sql', 'utf8');
           const deletionFunction = fs.readFileSync('supabase/functions/delete-account/index.ts', 'utf8');
           const storyCleanupFunction = fs.readFileSync('supabase/functions/cleanup-expired-stories/index.ts', 'utf8');
           const supabaseConfig = fs.readFileSync('supabase/config.toml', 'utf8');
@@ -219,6 +220,12 @@ jobs:
           const liveLimitsMigration = fs.readFileSync('supabase/migrations/20261116001000_live_session_limits.sql', 'utf8');
           const liveGiftsMigration = fs.readFileSync('supabase/migrations/20261117000300_live_gifts_wallet_comments.sql', 'utf8');
           const liveTokenFunction = fs.readFileSync('supabase/functions/live-token/index.ts', 'utf8');
+          for (const marker of ['madal-chat-files', 'Nugaal chat files readable by participants', 'Nugaal users upload own chat files', 'Nugaal users delete own chat files', 'madal_messages_chat_media_check']) {
+            if (!chatAttachmentsMigration.includes(marker)) throw new Error('Private chat attachment migration is missing: ' + marker);
+          }
+          for (const marker of ['id="chatAttachmentInput"', 'id="chatAttachmentButton"', "db.storage.from('madal-chat-files').upload", "media_path:path,media_mime_type:file.type"]) {
+            if (!html.includes(marker)) throw new Error('Private chat attachment client is missing: ' + marker);
+          }
           if (!html.includes("db.functions.invoke('delete-account')")) throw new Error('Settings must call the secure account-deletion Edge Function');
           if (!deletionMigration.includes('create table if not exists public.madal_account_deletion_requests')) throw new Error('Account-deletion request migration is missing');
           for (const marker of ['authClient.auth.getUser()', 'SUPABASE_SERVICE_ROLE_KEY', 'admin.auth.admin.deleteUser(userId, false)', 'madal-media', 'madal-avatars']) {
