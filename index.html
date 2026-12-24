@@ -844,7 +844,7 @@ window.gogolSupabase=db;
 let currentUser=null, allPosts=[], activeChatUser=null, activeChatGroup=null, chatChannel=null, activeFeedTab='for_you', activeProfileTab='videos';
 let likesByPost={}, likedPostIds=new Set(), commentsByPost={}, followsByUser=new Set(), followerCounts={}, repostedPostIds=new Set(), repostCountsByPost={}, favoritePostIds=new Set(), favoriteCountsByPost={}, authorProfiles={}, socialReady=false;
 const $=id=>document.getElementById(id);
-const MADAL_VERSION='1.11.25';
+const MADAL_VERSION='1.11.26';
 
 /* Nugaal Secondary Students language preferences and live interface translation */
 const GOGOL_LANGUAGES={
@@ -1486,7 +1486,7 @@ async function loadGroupConversation(){
     else media='<a class="chat-attachment-file" href="'+url+'" target="_blank" rel="noopener">📎 '+escapeHtml(m.body||'Fayl')+'</a>';
    }
   }
-  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(profile?.username||'xubin'))+'</strong>'+media+(m.media_path?'':'<p>'+escapeHtml(m.body)+'</p>')+'<small>'+new Date(m.created_at).toLocaleString('so-SO')+'</small></div>';
+  return '<div class="message-bubble '+(mine?'mine':'')+'" data-message-id="'+escapeHtml(m.id)+'" data-message-kind="group"><strong>'+(mine?'You':'@'+escapeHtml(profile?.username||'member'))+'</strong>'+media+(m.media_path?'':'<p>'+escapeHtml(m.body)+'</p>')+'<small>'+new Date(m.created_at).toLocaleString('en-GB')+(m.edited_at?' · edited':'')+'</small></div>';
  });
  const rendered=await Promise.all(html);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId)return;
@@ -1603,7 +1603,7 @@ async function loadConversation(){
   const body=message.body&&!message.media_path?'<p>'+escapeHtml(message.body)+'</p>':(message.media_path&&message.body?'<p class="chat-file-name">'+escapeHtml(message.body)+'</p>':'');
   const copyAction=message.body?'<button type="button" class="message-copy" data-copy-message="'+escapeHtml(message.body)+'" aria-label="Nuqul fariinta">Nuqul</button>':'';
   const deleteAction=mine?'<button type="button" class="message-delete" data-delete-message="'+escapeHtml(message.id)+'" data-delete-media="'+escapeHtml(message.media_path||'')+'" data-delete-mime="'+escapeHtml(message.media_mime_type||'')+'" aria-label="Tirtir fariinta">Tirtir</button>':'';
-  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+copyAction+deleteAction+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
+  return '<div class="message-bubble '+(mine?'mine':'')+'" data-message-id="'+escapeHtml(message.id)+'" data-message-kind="direct"><strong>'+(mine?'You':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+copyAction+deleteAction+'<small>'+new Date(message.created_at).toLocaleString('en-GB')+(message.edited_at?' · edited':'')+'</small></div>';
  }));
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
@@ -1716,18 +1716,18 @@ $('messageForm').addEventListener('submit',async e=>{
    const groupId=activeChatGroup.id;
    let error;
    if(oneTimeMode){({error}=await db.rpc('madal_send_one_time_message',{p_recipient_id:null,p_group_id:groupId,p_body:body,p_media_path:null,p_media_mime_type:null}));oneTimeMode=false;$('oneTimeToggle').setAttribute('aria-pressed','false');$('oneTimeToggle').classList.remove('active');}
-   else ({error}=await db.from('madal_chat_group_messages').insert({group_id:groupId,sender_id:senderId,body}));
+   else ({error}=await db.from('madal_chat_group_messages').insert({group_id:groupId,sender_id:senderId,body,reply_to_id:$('messageBody').dataset.replyToId||null}));
    if(error)throw error;
    if(currentUser?.id!==senderId||activeChatGroup?.id!==groupId)return;
-   $('messageBody').value='';await loadGroupConversation();return;
+   $('messageBody').value='';delete $('messageBody').dataset.replyToId;$('messageBody').placeholder='Write a message...';await loadGroupConversation();return;
   }
   const recipientId=activeChatUser.id;
   let error;
   if(oneTimeMode){({error}=await db.rpc('madal_send_one_time_message',{p_recipient_id:recipientId,p_group_id:null,p_body:body,p_media_path:null,p_media_mime_type:null}));oneTimeMode=false;$('oneTimeToggle').setAttribute('aria-pressed','false');$('oneTimeToggle').classList.remove('active');}
-  else ({error}=await db.from('madal_messages').insert({sender_id:senderId,recipient_id:recipientId,body}));
+  else ({error}=await db.from('madal_messages').insert({sender_id:senderId,recipient_id:recipientId,body,reply_to_id:$('messageBody').dataset.replyToId||null}));
   if(error)throw error;
   if(currentUser?.id!==senderId||activeChatUser?.id!==recipientId)return;
-  $('messageBody').value='';
+  $('messageBody').value='';delete $('messageBody').dataset.replyToId;$('messageBody').placeholder='Write a message...';
   await loadConversation();
  }catch(error){console.warn('Nugaal Secondary Students message send:',error);notice('Fariinta lama dirin: '+(error.message||'Hubi internetka kadibna mar kale isku day.'))}
  finally{button.disabled=false}
