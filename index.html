@@ -622,6 +622,16 @@ body{padding-bottom:var(--gogol-bottom-nav-height)}
 .bottom button.active,.bottom button.active svg{color:var(--wa-green)!important;stroke:var(--wa-green)!important;filter:none!important}
 @media(max-width:480px){#messages{padding-left:12px!important;padding-right:12px!important}#messages .inbox-heading{margin-left:-12px;margin-right:-12px;padding-left:14px;padding-right:14px}#messages .inbox-story-row,#messages .inbox-filters,#messages .story-tray,#messages .inbox-conversations{margin-left:-12px;margin-right:-12px}#messages .inbox-story-row,#messages .inbox-filters,#messages .story-tray{padding-left:12px;padding-right:12px}}
 
+
+/* Nugaal brand mark and WhatsApp-style photo tools */
+.nugaal-chat-brand{width:34px;height:34px;flex:0 0 34px;object-fit:contain;border-radius:10px;background:#101010;padding:2px}
+#messages .inbox-heading{gap:10px!important}
+#messages .inbox-heading h2{margin-right:auto!important}
+#conversationPanel .chat-composer .chat-media-tool{width:36px;min-width:36px;height:38px;flex:0 0 36px;padding:0!important;border:0!important;border-radius:50%!important;background:#202c33!important;color:#d7e4e9!important;font-size:19px!important;display:grid;place-items:center}
+#conversationPanel .chat-composer .chat-media-tool:active{background:#075e54!important;color:#fff!important}
+#conversationPanel .chat-composer .chat-attach-button{width:36px;min-width:36px;flex:0 0 36px}
+@media(max-width:380px){#conversationPanel .chat-composer{gap:4px!important}#conversationPanel .chat-composer .chat-media-tool,#conversationPanel .chat-composer .chat-attach-button{width:32px;min-width:32px;flex-basis:32px}}
+
 </style>
 
 <style id="gogol-tiktok-reference-refresh">
@@ -886,7 +896,7 @@ main{width:100%!important;max-width:760px!important;margin:0 auto!important;padd
 <div id="updateNotice" class="update-screen hidden" role="dialog" aria-modal="true" aria-labelledby="updateTitle" aria-describedby="updateMessage"><div class="update-content"><div class="update-mark" aria-hidden="true"><img src="./icon-only.png" alt=""></div><p class="update-kicker">Nugaal Secondary Students • CUSBOONAYSIIN</p><h1 id="updateTitle">Update cusub ayaa diyaar ah!</h1><p id="updateMessage" class="update-copy">Nooc cusub oo Nugaal Secondary Students ah ayaa diyaar ah.</p><div class="update-note">Cusboonaysii hadda si aad u hesho hagaajinta iyo muuqaalada cusub.</div><button id="applyUpdate" class="update-start" type="button">Update App</button></div></div>
 <div id="welcomeScreen" class="welcome-screen hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeCopy">
  <div class="welcome-content">
-  <div class="welcome-mark" aria-hidden="true"><img src="./gogol-logo.svg" alt=""></div>
+  <div class="welcome-mark" aria-hidden="true"><img src="./icon-only.png" alt=""></div>
   <p class="welcome-kicker">Nugaal Secondary Students • PRIVATE MESSENGER</p>
   <h1 id="welcomeTitle">Welcome to Nugaal Secondary Students</h1>
   <p id="welcomeCopy" class="welcome-copy">Private chats, group conversations, voice notes, photos, files, and audio or video calls.</p>
@@ -938,7 +948,7 @@ main{width:100%!important;max-width:760px!important;margin:0 auto!important;padd
  <section id="settings" class="page hidden"><div class="settings-head"><button class="secondary" type="button" id="settingsBack">← Dib u noqo</button><h2 class="section-title">Dejinta</h2></div><div class="feed-card language-card"><h3>🌐 Language / Luqadda</h3><p class="muted" id="languageHelp">Choose the language used across Nugaal Secondary Students. You can change it anytime.</p><label class="settings-row" for="languageSetting"><span><strong id="languageLabel">App language</strong><small id="languageCurrent">Somali</small></span><select id="languageSetting" aria-label="Choose app language"><option value="so">Soomaali</option><option value="en">English</option><option value="ar">العربية</option><option value="om">Afaan Oromoo</option><option value="sw">Kiswahili</option><option value="fr">Français</option></select></label></div><div class="feed-card"><h3>Akoonka</h3><div class="settings-row"><div><strong>Wax ka beddel profile-ka</strong><small>Magaca, username-ka, isbarashada iyo sawirkaaga.</small></div><button class="secondary" id="settingsEditProfile" type="button">Fur</button></div><div class="settings-row"><div><strong>Ka bax akoonka</strong><small>Ka bax Nugaal Secondary Students qalabkan.</small></div><button class="secondary" id="settingsLogout" type="button">Ka bax</button></div></div><div class="feed-card" id="accountDeletionCard"><h3>Tirtir akoonkaaga</h3><p class="muted">Waxaad si joogto ah u tirtiri kartaa akoonkaaga, fariimahaaga, sawirradaada, fiidiyowyadaada iyo faylasha profile-ka. Tallaabadani lama soo celin karo.</p><button class="secondary" id="requestAccountDeletion" type="button">Tirtir akoonkayga</button><p id="accountDeletionStatus" class="muted small" role="status" aria-live="polite">Gal akoonkaaga si aad codsi u dirto.</p></div><div class="feed-card" id="privacySafetyCard"><h3>Amniga iyo asturnaanta</h3><p class="muted">Maamul dadka aad xannibtay. Waxaad dib u fasixi kartaa wakhti kasta.</p><div id="blockedUsersList" class="muted" aria-live="polite">Liiska waa la soo rarayaa...</div></div><div class="feed-card"><h3>Fiidiyowga iyo codka</h3><label class="settings-row"><span><strong>Si toos ah u ciyaar</strong><small>Fiidiyowgu ha bilaabmo marka uu shaashadda soo galo.</small></span><input id="autoplaySetting" type="checkbox" aria-label="Daar ama dami ciyaarta tooska ah"></label><label class="settings-row"><span><strong>Codka fiidiyowyada</strong><small>Codka ha furnaado marka fiidiyow la ciyaarayo.</small></span><input id="videoSoundSetting" type="checkbox" aria-label="Daar ama dami codka fiidiyowyada"></label><label class="settings-row"><span><strong>Keydi xogta internetka</strong><small>Yaree rarista fiidiyowyada marka ay suurtagal tahay.</small></span><input id="dataSaverSetting" type="checkbox" aria-label="Daar ama dami keydinta xogta internetka"></label></div><div class="feed-card"><h3>Ogeysiisyada</h3><label class="settings-row"><span><strong>Ogeysiisyada gudaha Nugaal Secondary Students</strong><small>Daar ama dami fariimaha ogeysiiska ee app-ka.</small></span><input id="appAlertsSetting" type="checkbox" aria-label="Daar ama dami ogeysiisyada"></label></div><div class="feed-card"><h3>Ku saabsan Nugaal Secondary Students</h3><p class="muted">Nooca Nugaal Secondary Students: <strong id="settingsVersion">1.11.37</strong></p><p class="muted">Nugaal Secondary Students — madasha sawirrada, fiidiyowyada iyo bulshada.</p><p class="muted"><a href="./privacy.html">Siyaasadda asturnaanta</a> · <a href="./community-guidelines.html">Xeerarka bulshada</a> · <a href="./terms.html">Shuruudaha isticmaalka</a></p></div></section>
 <section id="notifications" class="page hidden"><h2 class="section-title">Ogeysiisyada</h2><div class="feed-card"><p class="muted">Likes, faallooyinka, followers-ka cusub, repost-yada iyo fariimaha cusub.</p><div id="activityList" class="muted">Waa la soo rarayaa...</div></div></section>
 <section id="messages" class="page">
-<div class="inbox-heading"><h2>Chats</h2><button type="button" id="createGroupToggle" aria-label="Samee group" title="Samee group">＋</button><button type="button" id="inboxSearchFocus" aria-label="Search messages">⌕</button><button type="button" id="inboxMenu" aria-label="More options">•••</button></div>
+<div class="inbox-heading"><img class="nugaal-chat-brand" src="./icon-only.png" alt="Nugaal logo"><h2>Chats</h2><button type="button" id="createGroupToggle" aria-label="Samee group" title="Samee group">＋</button><button type="button" id="inboxSearchFocus" aria-label="Search messages">⌕</button><button type="button" id="inboxMenu" aria-label="More options">•••</button></div>
 <div class="profile-story-row inbox-story-row"><button type="button" class="profile-story create-story" id="profileCreate"><span class="story-ring"><span id="storyAvatar">M</span><b>＋</b></span><strong>Your status</strong></button><button type="button" class="profile-story" id="profileFriends"><span class="story-ring friends-ring">♟</span><strong>Friends</strong></button><button type="button" class="profile-story" id="profileNotifications"><span class="story-ring notify-ring">♧</span><strong>Activity</strong></button></div><div id="storyTray" class="story-tray" aria-label="Stories" aria-live="polite"></div><input id="storyFile" aria-label="Dooro sawir ama fiidiyow Story-ga" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden><div id="storyViewer" class="story-viewer hidden" role="dialog" aria-modal="true" aria-label="Daawo Story"><div class="story-viewer-panel"><div class="story-viewer-head"><strong id="storyViewerAuthor">Nugaal Secondary Students</strong><button type="button" id="storyViewerClose">Xir ✕</button></div><div id="storyViewerContent" style="display:flex;flex:1;min-height:0"></div><p id="storyViewerCaption" class="story-viewer-caption"></p><div class="story-viewer-actions" style="justify-content:space-between;gap:8px"><div><button type="button" id="storyViewerPrev" class="secondary">‹ Hore</button> <button type="button" id="storyViewerNext" class="secondary">Xiga ›</button></div><button type="button" id="storyViewerDelete" class="secondary hidden">Tirtir Story</button></div></div></div>
 <div class="inbox-filters" role="group" aria-label="Inbox filters"><button class="active" type="button" data-inbox-filter="main">Main</button><button type="button" data-inbox-filter="requests">Requests</button><button type="button" data-inbox-filter="unread">Unread</button><button type="button" data-inbox-filter="starred">Starred</button></div>
 <div id="createGroupPanel" class="inbox-search-card hidden">
@@ -956,7 +966,7 @@ main{width:100%!important;max-width:760px!important;margin:0 auto!important;padd
 <div id="conversationPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Wada sheekaysi">
 <div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small id="conversationStreak" aria-live="polite">🔥 Streak-ka wada sheekaysiga</small></div><button id="chatAudioCall" type="button" aria-label="Wicitaan cod" title="Wicitaan cod">☎</button><button id="chatVideoCall" type="button" aria-label="Wicitaan muuqaal" title="Wicitaan muuqaal">▣</button><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
 <div id="messageList" class="message-list" aria-live="polite"></div>
-<div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><input id="chatAttachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden aria-label="Dooro lifaaq"><form id="messageForm" class="comment-form chat-composer"><button id="chatAttachmentButton" class="secondary chat-attach-button" type="button" aria-label="Ku lifaaq sawir, muuqaal ama dukumenti" title="Lifaaq">＋</button><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><button id="oneTimeToggle" class="secondary" type="button" aria-pressed="false" title="Fariin hal mar ah">1×</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
+<div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><input id="chatAttachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden aria-label="Dooro lifaaq"><form id="messageForm" class="comment-form chat-composer"><button id="chatGalleryButton" class="secondary chat-media-tool" type="button" aria-label="Choose photos from gallery" title="Gallery">▧</button><button id="chatCameraButton" class="secondary chat-media-tool" type="button" aria-label="Take a photo with camera" title="Camera">📷</button><button id="chatAttachmentButton" class="secondary chat-attach-button" type="button" aria-label="Attach a file or document" title="Attach">＋</button><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><button id="oneTimeToggle" class="secondary" type="button" aria-pressed="false" title="Fariin hal mar ah">1×</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
 </div>
 </div>
 </section>
@@ -2862,5 +2872,35 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
  });
 })();
 </script>
+
+<script>
+/* Nugaal chat photo shortcuts: gallery and camera reuse the existing safe attachment upload flow. */
+(()=>{
+ const input=document.getElementById('chatAttachmentInput');
+ const gallery=document.getElementById('chatGalleryButton');
+ const camera=document.getElementById('chatCameraButton');
+ const defaultAccept='image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation';
+ const canAttach=()=>{
+  if(!window.currentUser){location.href='./account.html';return false}
+  const panel=document.getElementById('conversationPanel');
+  if(!panel||panel.classList.contains('hidden')){const n=document.getElementById('notice');if(n){n.textContent='Open a chat first to send a photo.';n.classList.remove('hidden')}return false}
+  return true;
+ };
+ gallery?.addEventListener('click',()=>{
+  if(!input||!canAttach())return;
+  input.accept='image/jpeg,image/png,image/webp,image/gif';
+  input.removeAttribute('capture');
+  input.click();
+ });
+ camera?.addEventListener('click',()=>{
+  if(!input||!canAttach())return;
+  input.accept='image/*';
+  input.setAttribute('capture','environment');
+  input.click();
+ });
+ input?.addEventListener('change',()=>{setTimeout(()=>{input.accept=defaultAccept;input.removeAttribute('capture')},0)});
+})();
+</script>
+
 </body>
 </html>
