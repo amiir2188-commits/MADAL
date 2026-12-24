@@ -804,9 +804,15 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
  <section id="settings" class="page hidden"><div class="settings-head"><button class="secondary" type="button" id="settingsBack">← Dib u noqo</button><h2 class="section-title">Dejinta</h2></div><div class="feed-card language-card"><h3>🌐 Language / Luqadda</h3><p class="muted" id="languageHelp">Choose the language used across Nugaal Secondary Students. You can change it anytime.</p><label class="settings-row" for="languageSetting"><span><strong id="languageLabel">App language</strong><small id="languageCurrent">Somali</small></span><select id="languageSetting" aria-label="Choose app language"><option value="so">Soomaali</option><option value="en">English</option><option value="ar">العربية</option><option value="om">Afaan Oromoo</option><option value="sw">Kiswahili</option><option value="fr">Français</option></select></label></div><div class="feed-card"><h3>Akoonka</h3><div class="settings-row"><div><strong>Wax ka beddel profile-ka</strong><small>Magaca, username-ka, isbarashada iyo sawirkaaga.</small></div><button class="secondary" id="settingsEditProfile" type="button">Fur</button></div><div class="settings-row"><div><strong>Ka bax akoonka</strong><small>Ka bax Nugaal Secondary Students qalabkan.</small></div><button class="secondary" id="settingsLogout" type="button">Ka bax</button></div></div><div class="feed-card" id="accountDeletionCard"><h3>Tirtir akoonkaaga</h3><p class="muted">Waxaad si joogto ah u tirtiri kartaa akoonkaaga, fariimahaaga, sawirradaada, fiidiyowyadaada iyo faylasha profile-ka. Tallaabadani lama soo celin karo.</p><button class="secondary" id="requestAccountDeletion" type="button">Tirtir akoonkayga</button><p id="accountDeletionStatus" class="muted small" role="status" aria-live="polite">Gal akoonkaaga si aad codsi u dirto.</p></div><div class="feed-card" id="privacySafetyCard"><h3>Amniga iyo asturnaanta</h3><p class="muted">Maamul dadka aad xannibtay. Waxaad dib u fasixi kartaa wakhti kasta.</p><div id="blockedUsersList" class="muted" aria-live="polite">Liiska waa la soo rarayaa...</div></div><div class="feed-card"><h3>Fiidiyowga iyo codka</h3><label class="settings-row"><span><strong>Si toos ah u ciyaar</strong><small>Fiidiyowgu ha bilaabmo marka uu shaashadda soo galo.</small></span><input id="autoplaySetting" type="checkbox" aria-label="Daar ama dami ciyaarta tooska ah"></label><label class="settings-row"><span><strong>Codka fiidiyowyada</strong><small>Codka ha furnaado marka fiidiyow la ciyaarayo.</small></span><input id="videoSoundSetting" type="checkbox" aria-label="Daar ama dami codka fiidiyowyada"></label><label class="settings-row"><span><strong>Keydi xogta internetka</strong><small>Yaree rarista fiidiyowyada marka ay suurtagal tahay.</small></span><input id="dataSaverSetting" type="checkbox" aria-label="Daar ama dami keydinta xogta internetka"></label></div><div class="feed-card"><h3>Ogeysiisyada</h3><label class="settings-row"><span><strong>Ogeysiisyada gudaha Nugaal Secondary Students</strong><small>Daar ama dami fariimaha ogeysiiska ee app-ka.</small></span><input id="appAlertsSetting" type="checkbox" aria-label="Daar ama dami ogeysiisyada"></label></div><div class="feed-card"><h3>Ku saabsan Nugaal Secondary Students</h3><p class="muted">Nooca Nugaal Secondary Students: <strong id="settingsVersion">1.10.88</strong></p><p class="muted">Nugaal Secondary Students — madasha sawirrada, fiidiyowyada iyo bulshada.</p><p class="muted"><a href="./privacy.html">Siyaasadda asturnaanta</a> · <a href="./community-guidelines.html">Xeerarka bulshada</a> · <a href="./terms.html">Shuruudaha isticmaalka</a></p></div></section>
 <section id="notifications" class="page hidden"><h2 class="section-title">Ogeysiisyada</h2><div class="feed-card"><p class="muted">Likes, faallooyinka, followers-ka cusub, repost-yada iyo fariimaha cusub.</p><div id="activityList" class="muted">Waa la soo rarayaa...</div></div></section>
 <section id="messages" class="page hidden">
-<div class="inbox-heading"><h2>Chats</h2><button type="button" id="inboxSearchFocus" aria-label="Search messages">⌕</button><button type="button" id="inboxMenu" aria-label="More options">•••</button></div>
+<div class="inbox-heading"><h2>Chats</h2><button type="button" id="createGroupToggle" aria-label="Samee group" title="Samee group">＋</button><button type="button" id="inboxSearchFocus" aria-label="Search messages">⌕</button><button type="button" id="inboxMenu" aria-label="More options">•••</button></div>
 <div class="profile-story-row inbox-story-row"><button type="button" class="profile-story create-story" id="profileCreate"><span class="story-ring"><span id="storyAvatar">M</span><b>＋</b></span><strong>Your status</strong></button><button type="button" class="profile-story" id="profileFriends"><span class="story-ring friends-ring">♟</span><strong>Friends</strong></button><button type="button" class="profile-story" id="profileNotifications"><span class="story-ring notify-ring">♧</span><strong>Activity</strong></button></div><div id="storyTray" class="story-tray" aria-label="Stories" aria-live="polite"></div><input id="storyFile" aria-label="Dooro sawir ama fiidiyow Story-ga" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" hidden><div id="storyViewer" class="story-viewer hidden" role="dialog" aria-modal="true" aria-label="Daawo Story"><div class="story-viewer-panel"><div class="story-viewer-head"><strong id="storyViewerAuthor">Nugaal Secondary Students</strong><button type="button" id="storyViewerClose">Xir ✕</button></div><div id="storyViewerContent" style="display:flex;flex:1;min-height:0"></div><p id="storyViewerCaption" class="story-viewer-caption"></p><div class="story-viewer-actions" style="justify-content:space-between;gap:8px"><div><button type="button" id="storyViewerPrev" class="secondary">‹ Hore</button> <button type="button" id="storyViewerNext" class="secondary">Xiga ›</button></div><button type="button" id="storyViewerDelete" class="secondary hidden">Tirtir Story</button></div></div></div>
 <div class="inbox-filters" role="group" aria-label="Inbox filters"><button class="active" type="button" data-inbox-filter="main">Main</button><button type="button" data-inbox-filter="requests">Requests</button><button type="button" data-inbox-filter="unread">Unread</button><button type="button" data-inbox-filter="starred">Starred</button></div>
+<div id="createGroupPanel" class="inbox-search-card hidden">
+<label for="newGroupName">Magaca kooxda</label><input id="newGroupName" maxlength="60" placeholder="Tusaale: Fasalka 12aad">
+<label for="newGroupMembers">Username-yada xubnaha (comma ku kala saar)</label><input id="newGroupMembers" placeholder="amiir01, axmed02">
+<button type="button" id="createGroupSubmit" class="primary">Samee kooxda</button>
+</div>
+<div id="chatGroupsSection" class="chat-groups-section"><h3>Kooxahaaga</h3><div id="chatGroupsList" aria-live="polite"><p class="muted small">Kooxaha waa la soo rarayaa...</p></div></div>
 <div id="inboxConversations" class="inbox-conversations" aria-live="polite"><p class="muted">Your conversations will appear here.</p></div>
 <button type="button" class="inbox-activity" id="inboxActivity"><span class="inbox-activity-icon">ϟ</span><span><strong>Activity &amp; new followers</strong><small>Likes, comments, follows and updates</small></span><span class="inbox-chevron">›</span></button>
 <div class="feed-card inbox-search-card">
@@ -834,7 +840,7 @@ const SUPABASE_URL="https://nxtnfdyksskofjbvface.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_IGs6B3ozDGNZtAQaL4uZaQ_jXlMqOeJ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 window.gogolSupabase=db;
-let currentUser=null, allPosts=[], activeChatUser=null, chatChannel=null, activeFeedTab='for_you', activeProfileTab='videos';
+let currentUser=null, allPosts=[], activeChatUser=null, activeChatGroup=null, chatChannel=null, activeFeedTab='for_you', activeProfileTab='videos';
 let likesByPost={}, likedPostIds=new Set(), commentsByPost={}, followsByUser=new Set(), followerCounts={}, repostedPostIds=new Set(), repostCountsByPost={}, favoritePostIds=new Set(), favoriteCountsByPost={}, authorProfiles={}, socialReady=false;
 const $=id=>document.getElementById(id);
 const MADAL_VERSION='1.11.15';
@@ -1347,7 +1353,7 @@ $('userResults').addEventListener('click',e=>{
  const button=e.target.closest('[data-chat-user]');if(button)openConversation(button.dataset.chatUser);
 });
 $('closeConversation').addEventListener('click',()=>{
- conversationOpenToken++;conversationLoadToken++;activeChatUser=null;$('conversationPanel').classList.add('hidden');
+ conversationOpenToken++;conversationLoadToken++;activeChatUser=null;activeChatGroup=null;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').classList.add('hidden');
  if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}
 });
 
@@ -1399,8 +1405,82 @@ function toggleInboxStar(userId){
  loadInbox();
 }
 let inboxLoadToken=0,conversationOpenToken=0,conversationLoadToken=0,activityLoadToken=0;
+async function loadChatGroups(){
+ const host=$('chatGroupsList');if(!host)return;
+ if(!currentUser){host.innerHTML='<p class="muted small">Gal akoonkaaga si aad u aragto kooxaha.</p>';return}
+ const me=currentUser.id;
+ const {data:members,error}=await db.from('madal_chat_group_members').select('group_id').eq('user_id',me);
+ if(error){host.innerHTML='<p class="muted small">Kooxaha lama soo rari karin. Hubi migration-ka groups.</p>';console.warn('Group membership:',error.message);return}
+ const ids=[...new Set((members||[]).map(x=>x.group_id))];
+ if(!ids.length){host.innerHTML='<p class="muted small">Weli koox kuma jirto. Taabo ＋ si aad u samaysato.</p>';return}
+ const {data:groups,error:groupError}=await db.from('madal_chat_groups').select('id,name,created_at').in('id',ids).order('created_at',{ascending:false});
+ if(groupError){host.innerHTML='<p class="muted small">Magacyada kooxaha lama soo rari karin.</p>';return}
+ host.innerHTML=(groups||[]).map(g=>'<button type="button" class="chat-group-row" data-chat-group="'+escapeHtml(g.id)+'"><span class="chat-group-avatar">👥</span><span><strong>'+escapeHtml(g.name)+'</strong><small>Koox wada sheekaysi</small></span><span>›</span></button>').join('')||'<p class="muted small">Weli koox kuma jirto.</p>';
+}
+async function createChatGroup(){
+ if(!currentUser){location.href='./account.html';return}
+ const name=$('newGroupName').value.trim();
+ const names=[...new Set($('newGroupMembers').value.split(',').map(x=>x.trim().replace(/^@/, '').toLowerCase()).filter(Boolean))];
+ if(name.length<2){notice('Magaca kooxdu ha ahaado ugu yaraan 2 xaraf.');return}
+ const button=$('createGroupSubmit');button.disabled=true;
+ try{
+  let ids=[];
+  if(names.length){
+   const {data,error}=await db.from('madal_profiles').select('id,username').in('username',names);
+   if(error)throw error;
+   const found=new Set((data||[]).map(x=>x.username.toLowerCase()));
+   const missing=names.filter(x=>!found.has(x));
+   if(missing.length)throw new Error('Username-yadan lama helin: '+missing.join(', '));
+   ids=(data||[]).map(x=>x.id);
+  }
+  const {data,error}=await db.rpc('madal_create_chat_group',{p_name:name,p_member_ids:ids});
+  if(error)throw error;
+  $('newGroupName').value='';$('newGroupMembers').value='';
+  $('createGroupPanel').classList.add('hidden');
+  await loadChatGroups();
+  await openChatGroup(data,name);
+  notice('Kooxda waa la sameeyey.');
+ }catch(error){notice('Kooxda lama samayn: '+(error.message||'Mar kale isku day.'))}
+ finally{button.disabled=false}
+}
+async function openChatGroup(groupId,knownName){
+ if(!currentUser)return;
+ const me=currentUser.id;
+ const {data:group,error}=await db.from('madal_chat_groups').select('id,name').eq('id',groupId).maybeSingle();
+ if(error||!group){notice('Kooxdan lama heli karo.');return}
+ activeChatGroup=group;activeChatUser=null;conversationLoadToken++;
+ $('conversationTitle').textContent=group.name||knownName||'Koox';
+ $('conversationStreak').classList.add('hidden');
+ $('chatAttachmentButton').classList.add('hidden');$('voiceRecordButton').classList.add('hidden');
+ $('conversationPanel').classList.remove('hidden');
+ if(chatChannel){await db.removeChannel(chatChannel);chatChannel=null}
+ await loadGroupConversation();
+ chatChannel=db.channel('madal-group-'+me+'-'+group.id)
+  .on('postgres_changes',{event:'INSERT',schema:'public',table:'madal_chat_group_messages',filter:'group_id=eq.'+group.id},payload=>{
+   if(payload.new?.group_id===activeChatGroup?.id)loadGroupConversation();
+  }).subscribe();
+}
+async function loadGroupConversation(){
+ if(!activeChatGroup||!currentUser)return;
+ const token=++conversationLoadToken,groupId=activeChatGroup.id,me=currentUser.id;
+ const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
+ if(token!==conversationLoadToken||activeChatGroup?.id!==groupId||currentUser?.id!==me)return;
+ if(error){$('messageList').textContent='Fariimaha kooxda lama soo rari karin: '+error.message;return}
+ const ids=[...new Set((data||[]).map(m=>m.sender_id))];
+ let profiles=[];
+ if(ids.length){const r=await db.from('madal_profiles').select('id,username,display_name').in('id',ids);if(!r.error)profiles=r.data||[]}
+ const byId=new Map(profiles.map(p=>[p.id,p]));
+ const html=(data||[]).slice().reverse().map(m=>{
+  const mine=m.sender_id===me,profile=byId.get(m.sender_id);
+  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(profile?.username||'xubin'))+'</strong><p>'+escapeHtml(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('so-SO')+'</small></div>';
+ }).join('');
+ if(token!==conversationLoadToken||activeChatGroup?.id!==groupId)return;
+ $('messageList').innerHTML=html||'<p class="muted">Kooxdu waa cusub tahay. Dir fariinta koowaad.</p>';
+ $('messageList').scrollTop=$('messageList').scrollHeight;
+}
 async function loadInbox(){
  const token=++inboxLoadToken;
+ loadChatGroups();
  const host=$('inboxConversations');if(!host)return;
  if(!currentUser){host.innerHTML='<p class="inbox-empty">Log in to see your messages.</p>';return}
  host.innerHTML='<p class="inbox-empty">Loading conversations…</p>';
@@ -1469,7 +1549,7 @@ async function openConversation(userId){
  const {data:user,error}=await db.from('madal_profiles').select('id,username,display_name').eq('id',userId).maybeSingle();
  if(openToken!==conversationOpenToken||currentUser?.id!==me)return;
  if(error||!user){notice('Akoonka lama helin.');return}
- activeChatUser=user;conversationLoadToken++;
+ activeChatUser=user;activeChatGroup=null;conversationLoadToken++;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');
  $('conversationTitle').textContent='@'+user.username;
  $('conversationPanel').classList.remove('hidden');
  await loadConversation();
@@ -1521,7 +1601,7 @@ async function loadConversation(){
 const chatAttachmentInput=$('chatAttachmentInput');
 $('chatAttachmentButton').addEventListener('click',()=>{
  if(!currentUser){location.href='./account.html';return}
- if(!activeChatUser){notice('Marka hore dooro qof aad la sheekaysato.');return}
+ if(!activeChatUser&&!activeChatGroup){notice('Marka hore fur qof ama koox aad la sheekaysato.');return}
  chatAttachmentInput.click();
 });
 chatAttachmentInput.addEventListener('change',async()=>{
@@ -1566,7 +1646,15 @@ $('messageForm').addEventListener('submit',async e=>{
  const button=e.submitter||$('messageForm').querySelector('button[type="submit"]');
  button.disabled=true;
  try{
-  const recipientId=activeChatUser.id,senderId=currentUser.id;
+  const senderId=currentUser.id;
+  if(activeChatGroup){
+   const groupId=activeChatGroup.id;
+   const {error}=await db.from('madal_chat_group_messages').insert({group_id:groupId,sender_id:senderId,body});
+   if(error)throw error;
+   if(currentUser?.id!==senderId||activeChatGroup?.id!==groupId)return;
+   $('messageBody').value='';await loadGroupConversation();return;
+  }
+  const recipientId=activeChatUser.id;
   const {error}=await db.from('madal_messages').insert({sender_id:senderId,recipient_id:recipientId,body});
   if(error)throw error;
   if(currentUser?.id!==senderId||activeChatUser?.id!==recipientId)return;
@@ -2107,6 +2195,12 @@ document.querySelectorAll('[data-inbox-filter]').forEach(button=>button.addEvent
  document.querySelectorAll('[data-inbox-filter]').forEach(item=>item.classList.toggle('active',item===button));
  loadInbox();
 }));
+$('createGroupToggle').addEventListener('click',()=>{$('createGroupPanel').classList.toggle('hidden');$('newGroupName').focus()});
+$('createGroupSubmit').addEventListener('click',createChatGroup);
+$('chatGroupsList').addEventListener('click',event=>{
+ const row=event.target.closest('[data-chat-group]');
+ if(row)openChatGroup(row.dataset.chatGroup);
+});
 $('inboxConversations').addEventListener('click',event=>{
  const star=event.target.closest('[data-inbox-star]');
  if(star){event.stopPropagation();toggleInboxStar(star.dataset.inboxStar);return}
