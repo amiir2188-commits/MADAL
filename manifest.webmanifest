@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "GoGol — Bulsho iyo Madadaalo",
-  "short_name": "GoGol",
-  "description": "La wadaag fiidiyowyo, sawirro iyo daqiiqadaha noloshaada; la xiriir bulshada GoGol.",
+  "name": "Nugaal Secondary Students",
+  "short_name": "Nugaal Students",
+  "description": "App fariimo oo ardayda Nugaal ku wada xiriiraan, kooxo, codad iyo wicitaanno muuqaal.",
   "lang": "so",
   "start_url": "./",
   "scope": "./",
