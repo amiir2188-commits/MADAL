@@ -222,7 +222,6 @@
     const uid=me(),d=direct(),g=group();
     if(uid&&d)db.from('madal_typing_status').delete().eq('user_id',uid).eq('peer_id',d.id).then(()=>{});
     if(uid&&g)db.from('madal_group_typing_status').delete().eq('user_id',uid).eq('group_id',g.id).then(()=>{});
-    if(typingChannel){db.removeChannel(typingChannel);typingChannel=null}
     status.textContent='';
   }
   async function publishTyping() {
@@ -237,10 +236,11 @@
   input.addEventListener('input',()=>{clearTimeout(typingTimer);typingTimer=setTimeout(publishTyping,350)});
   input.addEventListener('blur',stopTyping);
   $('messageForm').addEventListener('submit',stopTyping,true);
-  $('closeConversation').addEventListener('click',stopTyping,true);
+  $('closeConversation').addEventListener('click',()=>{stopTyping();if(typingChannel){db.removeChannel(typingChannel);typingChannel=null}},true);
 
   function startTypingWatch() {
     stopTyping();
+    if(typingChannel){db.removeChannel(typingChannel);typingChannel=null}
     const uid=me(),d=direct(),g=group();if(!uid||(!d&&!g))return;
     if(d){
       typingChannel=db.channel('nugaal-typing-'+uid+'-'+d.id)
