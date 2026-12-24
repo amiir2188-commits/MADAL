@@ -816,7 +816,7 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 <div id="conversationPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Wada sheekaysi">
 <div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small id="conversationStreak" aria-live="polite">🔥 Streak-ka wada sheekaysiga</small></div><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
 <div id="messageList" class="message-list" aria-live="polite"></div>
-<div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><form id="messageForm" class="comment-form chat-composer"><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
+<div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><input id="chatAttachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden aria-label="Dooro lifaaq"><form id="messageForm" class="comment-form chat-composer"><button id="chatAttachmentButton" class="secondary chat-attach-button" type="button" aria-label="Ku lifaaq sawir, muuqaal ama dukumenti" title="Lifaaq">＋</button><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
 </div>
 </div>
 </section>
@@ -1486,19 +1486,26 @@ async function loadConversation(){
  const token=++conversationLoadToken;
  const me=currentUser.id,other=activeChatUser.id;
  const filter='and(sender_id.eq.'+me+',recipient_id.eq.'+other+'),and(sender_id.eq.'+other+',recipient_id.eq.'+me+')';
- const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at').or(filter).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,media_path,media_mime_type').or(filter).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha lama soo rari karin: '+error.message;return}
  const rendered=await Promise.all((data||[]).slice().reverse().map(async message=>{
   const mine=message.sender_id===me;
-  let audio='';
+  let mediaHtml='';
   if(message.media_path){
-   const {data:media,error:mediaError}=await db.storage.from('madal-voice-notes').createSignedUrl(message.media_path,3600);
-   if(!mediaError&&media?.signedUrl)audio='<audio class="message-audio" controls preload="none" src="'+escapeHtml(media.signedUrl)+'" aria-label="Dhageyso fariinta codka"></audio>';
-   else audio='<small class="muted">Codka lama soo rari karin. Mar kale isku day.</small>';
+   const audioType=String(message.media_mime_type||'').startsWith('audio/');
+   const bucket=audioType?'madal-voice-notes':'madal-chat-files';
+   const {data:media,error:mediaError}=await db.storage.from(bucket).createSignedUrl(message.media_path,3600);
+   if(!mediaError&&media?.signedUrl){
+    const url=escapeHtml(media.signedUrl),mime=String(message.media_mime_type||'');
+    if(audioType)mediaHtml='<audio class="message-audio" controls preload="none" src="'+url+'" aria-label="Dhageyso fariinta codka"></audio>';
+    else if(mime.startsWith('image/'))mediaHtml='<a class="chat-attachment-image" href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="Sawir la soo diray" loading="lazy"></a>';
+    else if(mime.startsWith('video/'))mediaHtml='<video class="chat-attachment-video" controls preload="metadata" src="'+url+'"></video>';
+    else mediaHtml='<a class="chat-attachment-file" href="'+url+'" target="_blank" rel="noopener">📄 '+escapeHtml(message.body||'Fur dukumentiga')+' · Fur</a>';
+   }else mediaHtml='<small class="muted">Lifaaqa lama soo rari karin. Mar kale isku day.</small>';
   }
-  const body=message.body?'<p>'+escapeHtml(message.body)+'</p>':'';
-  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+audio+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
+  const body=message.body&&!message.media_path?'<p>'+escapeHtml(message.body)+'</p>':(message.media_path&&message.body?'<p class="chat-file-name">'+escapeHtml(message.body)+'</p>':'');
+  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
  }));
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
@@ -1511,6 +1518,47 @@ async function loadConversation(){
   else loadInbox();
  }
 }
+const chatAttachmentInput=$('chatAttachmentInput');
+$('chatAttachmentButton').addEventListener('click',()=>{
+ if(!currentUser){location.href='./account.html';return}
+ if(!activeChatUser){notice('Marka hore dooro qof aad la sheekaysato.');return}
+ chatAttachmentInput.click();
+});
+chatAttachmentInput.addEventListener('change',async()=>{
+ const file=chatAttachmentInput.files?.[0];chatAttachmentInput.value='';
+ if(!file)return;
+ if(!currentUser||!activeChatUser){notice('Marka hore fur wada sheekaysiga.');return}
+ const allowed=new Set([
+  'image/jpeg','image/png','image/webp','image/gif',
+  'video/mp4','video/webm','video/quicktime',
+  'application/pdf','text/plain','text/csv',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+ ]);
+ if(!allowed.has(file.type)){notice('Nooca faylkan lama taageero.');return}
+ const limit=file.type.startsWith('video/')?100:25;
+ if(file.size>limit*1024*1024){notice('Faylka wuu ka weyn yahay xadka '+limit+' MB.');return}
+ const sender=currentUser.id,recipient=activeChatUser.id;
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100)||'attachment';
+ const path=sender+'/messages/'+Date.now()+'-'+safeName;
+ const button=$('chatAttachmentButton');button.disabled=true;
+ try{
+  const {error:uploadError}=await db.storage.from('madal-chat-files').upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  if(currentUser?.id!==sender||activeChatUser?.id!==recipient)throw new Error('Wada sheekaysigu wuu isbeddelay. Dib u fur chat-ka.');
+  const {error:insertError}=await db.from('madal_messages').insert({
+   sender_id:sender,recipient_id:recipient,body:file.name.slice(0,4000),
+   media_path:path,media_mime_type:file.type
+  });
+  if(insertError)throw insertError;
+  await loadConversation();
+  loadInbox();
+ }catch(error){
+  await db.storage.from('madal-chat-files').remove([path]).catch(()=>{});
+  notice('Lifaaqa lama dirin: '+(error.message||'Mar kale isku day.'));
+ }finally{button.disabled=false}
+});
 $('messageForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!currentUser){location.href='./account.html';return}
  if(!activeChatUser){notice('Marka hore dooro qof aad la sheekaysato.');return}
