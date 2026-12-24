@@ -1353,7 +1353,7 @@ $('userResults').addEventListener('click',e=>{
  const button=e.target.closest('[data-chat-user]');if(button)openConversation(button.dataset.chatUser);
 });
 $('closeConversation').addEventListener('click',()=>{
- conversationOpenToken++;conversationLoadToken++;activeChatUser=null;activeChatGroup=null;$('conversationPanel').dataset.peerId='';$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').classList.add('hidden');
+ conversationOpenToken++;conversationLoadToken++;activeChatUser=null;activeChatGroup=null;$('conversationPanel').dataset.peerId='';$('conversationPanel').dataset.groupId='';$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').classList.add('hidden');
  if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}
 });
 
@@ -1448,7 +1448,7 @@ async function openChatGroup(groupId,knownName){
  const me=currentUser.id;
  const {data:group,error}=await db.from('madal_chat_groups').select('id,name').eq('id',groupId).maybeSingle();
  if(error||!group){notice('Kooxdan lama heli karo.');return}
- activeChatGroup=group;activeChatUser=null;conversationLoadToken++;$('conversationPanel').dataset.peerId='';$('chatAudioCall').classList.add('hidden');$('chatVideoCall').classList.add('hidden');
+ activeChatGroup=group;activeChatUser=null;conversationLoadToken++;$('conversationPanel').dataset.peerId='';$('conversationPanel').dataset.groupId=group.id;$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');
  $('conversationTitle').textContent=group.name||knownName||'Koox';
  $('conversationStreak').classList.add('hidden');
  $('chatAttachmentButton').classList.add('hidden');$('voiceRecordButton').classList.add('hidden');
@@ -1549,7 +1549,7 @@ async function openConversation(userId){
  const {data:user,error}=await db.from('madal_profiles').select('id,username,display_name').eq('id',userId).maybeSingle();
  if(openToken!==conversationOpenToken||currentUser?.id!==me)return;
  if(error||!user){notice('Akoonka lama helin.');return}
- activeChatUser=user;activeChatGroup=null;conversationLoadToken++;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').dataset.peerId=user.id;$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');
+ activeChatUser=user;activeChatGroup=null;conversationLoadToken++;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').dataset.peerId=user.id;$('conversationPanel').dataset.groupId='';$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');
  $('conversationTitle').textContent='@'+user.username;
  $('conversationPanel').classList.remove('hidden');
  await loadConversation();
