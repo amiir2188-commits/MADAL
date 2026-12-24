@@ -1,13 +1,19 @@
-name: Publish MADAL in-app update bundle
+name: Publish Nugaal Secondary Students in-app update bundle
 
 on:
   workflow_dispatch:
   push:
     branches:
       - main
+      - whatsapp-student-ui
     paths:
       - 'index.html'
       - 'gogol-polish.css'
+      - 'whatsapp.css'
+      - 'calls.js'
+      - 'group-calls.js'
+      - 'chat-extras.js'
+      - 'icon-only.png'
       - 'account.html'
       - 'privacy.html'
       - 'community-guidelines.html'
@@ -48,7 +54,7 @@ jobs:
       - name: Build web update bundle
         run: |
           mkdir -p www
-          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js gogol-logo.svg gogol-polish.css www/
+          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js chat-extras.js gogol-logo.svg gogol-polish.css whatsapp.css icon-only.png www/
           cp manifest.webmanifest version.json sw.js www/
           node --check live.js
           cp -r icons www/ 2>/dev/null || true
@@ -86,8 +92,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
-          name: MADAL ${{ steps.version.outputs.version }}
-          target_commitish: main
+          name: Nugaal Secondary Students ${{ steps.version.outputs.version }}
+          target_commitish: whatsapp-student-ui
           make_latest: true
           overwrite_files: true
           files: madal-web.zip
