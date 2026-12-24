@@ -343,10 +343,29 @@
     card.innerHTML='<strong>Message notifications</strong><p class="muted">Allow notifications while the app is open or running in the background where your device supports them.</p><button type="button" id="nugaalEnableNotifications">Enable notifications</button><p id="nugaalNotificationState" class="muted small"></p>';
     settings.append(card);
     const privacy=document.createElement('div');privacy.id='nugaalPrivacyDataSettings';privacy.className='nugaal-settings-card';
-    privacy.innerHTML='<strong>Privacy and data</strong><label class="nugaal-setting-row"><span>Read receipts</span><input id="nugaalReadReceipts" type="checkbox" checked></label><label class="nugaal-setting-row"><span>Show online status</span><input id="nugaalShowOnline" type="checkbox" checked></label><label class="nugaal-setting-row"><span>Data saver</span><input id="nugaalDataSaver" type="checkbox"></label><button type="button" id="nugaalSavePrivacy">Save settings</button>';
+    privacy.innerHTML='<strong>Privacy and data</strong><label class="nugaal-setting-row"><span>Read receipts</span><input id="nugaalReadReceipts" type="checkbox" checked></label><label class="nugaal-setting-row"><span>Show online status</span><input id="nugaalShowOnline" type="checkbox" checked></label><label class="nugaal-setting-row"><span>Data saver</span><input id="nugaalDataSaver" type="checkbox"></label><button type="button" id="nugaalSavePrivacy">Save settings</button><button type="button" id="nugaalStorageCheck">Check storage usage</button><p id="nugaalStorageUsage" class="muted small" aria-live="polite">Storage usage has not been checked.</p>';
     settings.append(privacy);
     ['nugaalReadReceipts','nugaalShowOnline','nugaalDataSaver'].forEach(id=>$(id).addEventListener('change',()=>{if(me())saveUserSettings().catch(e=>notify(e.message||'Settings could not be saved.'))}));
     $('nugaalSavePrivacy').addEventListener('click',()=>saveUserSettings().catch(e=>notify(e.message||'Settings could not be saved.')));
+    $('nugaalStorageCheck').addEventListener('click',async()=>{
+      const uid=me(),label=$('nugaalStorageUsage');if(!uid){label.textContent='Sign in to check storage usage.';return}
+      label.textContent='Checking your uploaded chat files…';
+      try{
+        let total=0,count=0;
+        for(const bucket of ['madal-chat-files','madal-voice-notes']){
+          let offset=0;
+          while(true){
+            const {data,error}=await db.storage.from(bucket).list(uid+'/messages',{limit:100,offset});
+            if(error)throw error;
+            for(const item of data||[]){if(item.id){count++;total+=Number(item.metadata?.size||0)}}
+            if(!data||data.length<100)break;
+            offset+=data.length;
+          }
+        }
+        const size=total<1024*1024?(total/1024).toFixed(1)+' KB':(total/1024/1024).toFixed(2)+' MB';
+        label.textContent=count+' files · '+size+' of your sent chat attachments and voice notes.';
+      }catch(error){label.textContent=error.message||'Storage usage could not be checked.'}
+    });
     const state=$('nugaalNotificationState');
     const refresh=()=>{state.textContent=('Notification' in window)?'Permission: '+Notification.permission:'Notifications are not supported in this browser.'};
     refresh();
