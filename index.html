@@ -1597,7 +1597,8 @@ async function loadConversation(){
   }
   const body=message.body&&!message.media_path?'<p>'+escapeHtml(message.body)+'</p>':(message.media_path&&message.body?'<p class="chat-file-name">'+escapeHtml(message.body)+'</p>':'');
   const copyAction=message.body?'<button type="button" class="message-copy" data-copy-message="'+escapeHtml(message.body)+'" aria-label="Nuqul fariinta">Nuqul</button>':'';
-  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+copyAction+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
+  const deleteAction=mine?'<button type="button" class="message-delete" data-delete-message="'+escapeHtml(message.id)+'" data-delete-media="'+escapeHtml(message.media_path||'')+'" data-delete-mime="'+escapeHtml(message.media_mime_type||'')+'" aria-label="Tirtir fariinta">Tirtir</button>':'';
+  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+copyAction+deleteAction+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
  }));
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
@@ -1611,9 +1612,24 @@ async function loadConversation(){
  }
 }
 $('messageList').addEventListener('click',async event=>{
- const button=event.target.closest('[data-copy-message]');
- if(!button)return;
- try{await navigator.clipboard.writeText(button.dataset.copyMessage||'');notice('Fariinta waa la nuqulay.')}
+ const removeButton=event.target.closest('[data-delete-message]');
+ if(removeButton){
+  if(!currentUser||!window.confirm('Ma tirtiraysaa fariintan aad dirtay?'))return;
+  const messageId=removeButton.dataset.deleteMessage,mediaPath=removeButton.dataset.deleteMedia,mime=removeButton.dataset.deleteMime;
+  removeButton.disabled=true;
+  try{
+   const {data,error}=await db.from('madal_messages').delete().eq('id',messageId).eq('sender_id',currentUser.id).select('id').maybeSingle();
+   if(error)throw error;
+   if(!data){notice('Fariinta lama tirtirin.');return}
+   if(mediaPath){const bucket=String(mime||'').startsWith('audio/')?'madal-voice-notes':'madal-chat-files';const {error:storageError}=await db.storage.from(bucket).remove([mediaPath]);if(storageError)console.warn('Chat attachment cleanup:',storageError.message)}
+   await loadConversation();loadInbox();notice('Fariinta waa la tirtiray.');
+  }catch(error){notice('Fariinta lama tirtirin: '+(error.message||'Mar kale isku day.'))}
+  finally{removeButton.disabled=false}
+  return;
+ }
+ const copyButton=event.target.closest('[data-copy-message]');
+ if(!copyButton)return;
+ try{await navigator.clipboard.writeText(copyButton.dataset.copyMessage||'');notice('Fariinta waa la nuqulay.')}
  catch(_){notice('Nuqulku ma shaqayn. Isku day mar kale.')}
 });
 const chatAttachmentInput=$('chatAttachmentInput');
