@@ -29,18 +29,35 @@ Deno.serve(async (req) => {
   });
   const { data: authData, error: authError } = await auth.auth.getUser();
   if (authError || !authData.user) return reply({ error: "Session-kaagu ma shaqaynayo; dib u gal." }, 401);
-  let body: { call_id?: string };
+  let body: { call_id?: string; group_call_id?: string };
   try { body = await req.json(); } catch { return reply({ error: "Codsi khaldan." }, 400); }
-  if (!body.call_id || !/^[0-9a-f-]{36}$/i.test(body.call_id)) return reply({ error: "Call ID khaldan." }, 400);
+  if ((!body.call_id && !body.group_call_id) || (body.call_id && body.group_call_id)
+      || !/^[0-9a-f-]{36}$/i.test(body.call_id || body.group_call_id || "")) {
+    return reply({ error: "Call ID khaldan." }, 400);
+  }
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data: call, error } = await admin.from("madal_direct_calls")
-    .select("id,caller_id,callee_id,room_name,call_type,status,created_at")
-    .eq("id", body.call_id).maybeSingle();
-  if (error || !call) return reply({ error: "Wicitaankan lama helin." }, 404);
   const userId = authData.user.id;
-  if (userId !== call.caller_id && userId !== call.callee_id) return reply({ error: "Ma lihid oggolaansho wicitaankan." }, 403);
-  if (!["ringing", "accepted"].includes(call.status)) return reply({ error: "Wicitaankan wuu dhammaaday." }, 410);
-  if (Date.now() - new Date(call.created_at).getTime() > 120000) return reply({ error: "Wicitaanku wuu dhacay." }, 410);
+  let call: { id: string; caller_id: string; room_name: string; call_type: string; status: string; created_at: string };
+  if (body.group_call_id) {
+    const { data, error } = await admin.from("madal_chat_group_calls")
+      .select("id,group_id,caller_id,room_name,call_type,status,created_at")
+      .eq("id", body.group_call_id).maybeSingle();
+    if (error || !data) return reply({ error: "Wicitaanka kooxda lama helin." }, 404);
+    const { data: membership, error: memberError } = await admin.from("madal_chat_group_members")
+      .select("group_id").eq("group_id", data.group_id).eq("user_id", userId).maybeSingle();
+    if (memberError || !membership) return reply({ error: "Kooxdan xubin kama tihid." }, 403);
+    if (!["ringing", "active"].includes(data.status)) return reply({ error: "Wicitaanka kooxdu wuu dhammaaday." }, 410);
+    call = data;
+  } else {
+    const { data, error } = await admin.from("madal_direct_calls")
+      .select("id,caller_id,callee_id,room_name,call_type,status,created_at")
+      .eq("id", body.call_id).maybeSingle();
+    if (error || !data) return reply({ error: "Wicitaankan lama helin." }, 404);
+    if (userId !== data.caller_id && userId !== data.callee_id) return reply({ error: "Ma lihid oggolaansho wicitaankan." }, 403);
+    if (!["ringing", "accepted"].includes(data.status)) return reply({ error: "Wicitaankan wuu dhammaaday." }, 410);
+    if (data.status === "ringing" && Date.now() - new Date(data.created_at).getTime() > 120000) return reply({ error: "Wicitaanku wuu dhacay." }, 410);
+    call = data;
+  }
   const token = new AccessToken(livekitKey, livekitSecret, { identity: userId, ttl: "2h" });
   token.addGrant({ roomJoin: true, room: call.room_name, canPublish: true, canSubscribe: true, canPublishData: true });
   return reply({ token: await token.toJwt(), server_url: livekitUrl, call_type: call.call_type });
