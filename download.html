@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="so">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07122f">
-<meta name="description" content="Nugaal Secondary Students — app fariimo, kooxo, codad iyo wicitaanno muuqaal oo ardaydu ku wada xiriiraan.">
+<meta name="description" content="Nugaal Secondary Students — private messages, student groups, voice notes, attachments and voice and video calls.">
 <meta property="og:title" content="Nugaal Secondary Students">
-<meta property="og:description" content="Ku rakib Nugaal Secondary Students telefoonkaaga, kadibna la sheekayso ardayda kale.">
+<meta property="og:description" content="Install Nugaal Secondary Students and connect with other students.">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>Nugaal Secondary Students — Ku rakib</title>
+<title>Nugaal Secondary Students — Install</title>
 <style>
 :root{color-scheme:dark;--bg:#071020;--panel:#101a30;--line:#293d61;--cyan:#19c9ed;--muted:#aab9d3}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;padding:24px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 8%,#153b65 0%,#0b1b35 45%,var(--bg) 100%);color:#fff;font:16px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -24,17 +24,17 @@ h1{font-size:27px;line-height:1.2;margin:0 0 12px}p{color:var(--muted);margin:0 
 <body><main>
 <div class="logo" aria-hidden="true"><img src="./gogol-logo.svg" alt=""></div>
 <h1>Nugaal Secondary Students</h1>
-<p>App-ka ardayda ee fariimaha gaarka ah, kooxaha, cod-duubista, lifaaqyada iyo wicitaannada codka iyo muuqaalka.</p>
-<div class="features"><span>💬 Fariimo gaar ah</span><span>👥 Kooxo arday</span><span>🎙️ Cod-duubis</span><span>📹 Video call</span></div>
-<a class="action" href="./index.html">Fur app-ka</a>
-<button class="action secondary" id="installApp" type="button">Ku rakib telefoonka</button>
-<button class="action secondary" id="shareApp" type="button">La wadaag app-ka</button>
+<p>A student messaging app for private chats, groups, voice notes, file sharing, and voice and video calls.</p>
+<div class="features"><span>💬 Private messages</span><span>👥 Student groups</span><span>🎙️ Voice notes</span><span>📹 Video calls</span></div>
+<a class="action" href="./index.html">Open app</a>
+<button class="action secondary" id="installApp" type="button">Install app</button>
+<button class="action secondary" id="shareApp" type="button">Share app</button>
 <div id="installHelp" role="status" aria-live="polite"></div>
-<p class="note">Marka aad rakibto, astaanta app-ku waxay ka muuqanaysaa shaashadda telefoonkaaga sida app caadi ah. Internet ayaa loo baahan yahay si fariimaha iyo wicitaannadu u shaqeeyaan.</p>
+<p class="note">After installation, the app icon will appear on your phone's home screen. An internet connection is required for messaging and calls.</p>
 </main>
 <script>
 let installPrompt=null;const installButton=document.getElementById('installApp'),help=document.getElementById('installHelp');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
-installButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;help.style.display='block';help.textContent=choice?.outcome==='accepted'?'Rakibidda waa la bilaabay. Ka raadi Nugaal Secondary Students shaashadda telefoonkaaga.':'Rakibidda lama bilaabin. Waxaad mar kale isku dayi kartaa.';return}help.style.display='block';help.textContent='Android: ku fur linkigan Chrome, taabo menu-ga ⋮, kadib dooro Install app ama Add to Home screen. iPhone: Safari ka fur, taabo Share, kadib Add to Home Screen.'});
-document.getElementById('shareApp').addEventListener('click',async()=>{const data={title:'Nugaal Secondary Students',text:'Ku rakib Nugaal Secondary Students si aan fariimo iyo wicitaanno ugu wada xiriirno.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);help.style.display='block';help.textContent='Linkiga app-ka waa la koobiyeeyay.'}}catch(error){if(error.name!=='AbortError'){help.style.display='block';help.textContent='Linkigan u dir qofka: '+location.href}}});
+installButton.addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;help.style.display='block';help.textContent=choice?.outcome==='accepted'?'Installation has started. Look for Nugaal Secondary Students on your home screen.':'Installation was not started. You can try again.';return}help.style.display='block';help.textContent='Android: open this page in Chrome, tap the ⋮ menu, then choose Install app or Add to Home screen. iPhone: open this page in Safari, tap Share, then Add to Home Screen. The direct install prompt appears only when your browser supports it.'});
+document.getElementById('shareApp').addEventListener('click',async()=>{const data={title:'Nugaal Secondary Students',text:'Install Nugaal Secondary Students so we can chat and call each other.',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);help.style.display='block';help.textContent='App link copied.'}}catch(error){if(error.name!=='AbortError'){help.style.display='block';help.textContent='Share this link: '+location.href}}});
 </script></body></html>
