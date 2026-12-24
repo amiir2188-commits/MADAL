@@ -1615,8 +1615,12 @@ async function loadConversation(){
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
  $('messageList').scrollTop=$('messageList').scrollHeight;
  await loadChatStreak(other);
+ if(visibleMessages.some(message=>message.recipient_id===me&&!message.delivered_at)){
+  const {error:deliveryError}=await db.from('madal_messages').update({delivered_at:new Date().toISOString()}).eq('sender_id',other).eq('recipient_id',me).is('delivered_at',null);
+  if(deliveryError)console.warn('Nugaal Secondary Students delivery receipt:',deliveryError.message);
+ }
  if(window.__nugaalReadReceiptsEnabled!==false&&visibleMessages.some(message=>message.recipient_id===me&&!message.read_at)){
-  const {error:readError}=await db.from('madal_messages').update({delivered_at:new Date().toISOString(),read_at:new Date().toISOString()}).eq('sender_id',other).eq('recipient_id',me).is('read_at',null);
+  const {error:readError}=await db.from('madal_messages').update({read_at:new Date().toISOString()}).eq('sender_id',other).eq('recipient_id',me).is('read_at',null);
   if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
   if(readError)console.warn('Nugaal Secondary Students read receipt:',readError.message);
   else loadInbox();
