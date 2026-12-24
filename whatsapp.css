@@ -194,3 +194,20 @@ main{max-width:760px!important;padding:0 0 calc(72px + env(safe-area-inset-botto
 #conversationPanel .message-copy,#conversationPanel .message-delete{display:inline-block;margin:5px 0 0 6px;padding:3px 8px;border:1px solid var(--wa-line);border-radius:8px;background:transparent;color:var(--wa-muted);font-size:11px}
 #conversationPanel .message-copy:active,#conversationPanel .message-delete:active{background:var(--wa-panel-2);color:var(--wa-text)}
 #conversationPanel .message-delete{color:#f29b9b}
+
+
+/* Nugaal private-messenger mode: remove the short-video/social product surfaces. */
+#home,#upload,#profile,#publicProfile,#notifications{display:none!important}
+.bottom button[data-page="profile"],.bottom button[data-page="notifications"],.bottom #statusTabButton{display:none!important}
+#discover .tabs button[data-discover-tab="all"],#discover .tabs button[data-discover-tab="videos"]{display:none!important}
+#discover .tabs button[data-discover-tab="people"]{display:inline-flex!important}
+#messages .inbox-activity,#messages .inbox-story-row .profile-story:not(.create-story){display:none!important}
+#messages .story-tray{display:none!important}
+#messages .inbox-heading{background:var(--wa-panel)!important}
+#messages .inbox-conversations{padding:4px 12px 18px}
+#messages .inbox-filters button{background:var(--wa-panel-2)!important;color:var(--wa-text)!important;border-radius:20px!important}
+#messages .inbox-filters button.active{background:#075e54!important;color:#fff!important}
+#messages .chat-groups-section h3{font-size:14px;color:var(--wa-muted)}
+#settings .feed-card:has(#autoplaySetting){display:none!important}
+#settings .feed-card:has(#languageSetting)~.feed-card:last-child{display:none!important}
+#settings .feed-card:has(#settingsVersion) p:last-of-type{color:var(--wa-muted)}
