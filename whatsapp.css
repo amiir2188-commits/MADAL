@@ -80,3 +80,15 @@ main{background:var(--wa-bg)!important}
 #conversationPanel .chat-attachment-video{display:block;width:min(72vw,320px);max-height:360px;margin:6px 0;border-radius:10px;background:#000}
 #conversationPanel .chat-attachment-file{display:block;max-width:min(72vw,300px);margin:6px 0;padding:12px;border-radius:10px;background:#ffffff12;color:inherit;text-decoration:none;overflow-wrap:anywhere}
 #conversationPanel .chat-file-name{font-size:12px;opacity:.8;margin:4px 0}
+
+#messages .chat-groups-section{padding:12px 14px;background:var(--wa-bg);border-bottom:1px solid var(--wa-line)}
+#messages .chat-groups-section h3{margin:0 0 8px;font-size:13px;color:var(--wa-muted);font-weight:650}
+#messages .chat-group-row{display:flex;width:100%;align-items:center;gap:12px;padding:9px 0;border:0;border-bottom:1px solid var(--wa-line);background:transparent;color:var(--wa-text);text-align:left}
+#messages .chat-group-row>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+#messages .chat-group-row strong{font-size:14px}
+#messages .chat-group-row small{font-size:11px;color:var(--wa-muted)}
+#messages .chat-group-avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--wa-panel-2);font-size:21px}
+#messages #createGroupToggle{color:var(--wa-green);font-weight:800}
+#messages #createGroupPanel{display:grid;gap:8px;margin:10px 12px!important}
+#messages #createGroupPanel input{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--wa-line);border-radius:10px;background:var(--wa-panel-2);color:var(--wa-text)}
+#messages #createGroupPanel button{padding:11px;border:0;border-radius:10px;background:var(--wa-green);color:white;font-weight:700}
