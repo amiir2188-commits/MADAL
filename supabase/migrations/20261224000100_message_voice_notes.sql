@@ -1,4 +1,4 @@
--- Nugaal schondreyy private voice notes for direct messages.
+-- Nugaal Secondary Students private voice notes for direct messages.
 -- Additive only: existing message rows and storage objects are preserved.
 begin;
 
