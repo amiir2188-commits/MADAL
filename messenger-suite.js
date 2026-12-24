@@ -313,6 +313,7 @@
     window.__nugaalShowOnlineStatus=row.show_online_status;
     window.__nugaalDataSaverEnabled=row.data_saver_enabled;
     if(typeof savePreference==='function')savePreference('data_saver',row.data_saver_enabled);
+    window.dispatchEvent(new Event('nugaal-privacy-settings-updated'));
     notify('Privacy and data settings saved.');
   }
   const settings=document.getElementById('settings');
