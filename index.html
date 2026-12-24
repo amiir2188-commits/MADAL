@@ -1615,6 +1615,28 @@ async function loadConversation(){
  }
 }
 $('messageList').addEventListener('click',async event=>{
+ const oneTimeButton=event.target.closest('[data-open-one-time]');
+ if(oneTimeButton){
+  oneTimeButton.disabled=true;
+  try{
+   const {data,error}=await db.rpc('madal_open_one_time_message',{p_message_id:oneTimeButton.dataset.openOneTime});
+   if(error)throw error;
+   let mediaHtml='';
+   if(data?.media_path){
+    const mime=String(data.media_mime_type||''),bucket=mime.startsWith('audio/')?'madal-voice-notes':'madal-chat-files';
+    const {data:asset,error:assetError}=await db.storage.from(bucket).createSignedUrl(data.media_path,60);
+    if(assetError)throw assetError;
+    const url=escapeHtml(asset.signedUrl);
+    if(mime.startsWith('audio/'))mediaHtml='<audio controls preload="none" src="'+url+'"></audio>';
+    else if(mime.startsWith('image/'))mediaHtml='<img style="max-width:100%;border-radius:12px" src="'+url+'" alt="Fariin sawir ah">';
+    else if(mime.startsWith('video/'))mediaHtml='<video controls playsinline style="max-width:100%" src="'+url+'"></video>';
+    else mediaHtml='<a href="'+url+'" target="_blank" rel="noopener">Fur lifaaqa (60 ilbiriqsi)</a>';
+   }
+   const bubble=oneTimeButton.closest('.message-bubble');
+   bubble.innerHTML='<strong>Fariin hal mar ah</strong><p>'+escapeHtml(data?.body||'')+'</p>'+mediaHtml+'<small>Hal mar ayaa la furay</small>';
+  }catch(error){notice(error.message||'Fariinta lama furi karin.');oneTimeButton.textContent='Horay loo furay';}
+  return;
+ }
  const removeButton=event.target.closest('[data-delete-message]');
  if(removeButton){
   if(!currentUser||!window.confirm('Ma tirtiraysaa fariintan aad dirtay?'))return;
