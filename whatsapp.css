@@ -73,3 +73,10 @@ main{background:var(--wa-bg)!important}
 .bottom button{color:var(--wa-muted)!important}
 .bottom button.active{color:var(--wa-green)!important}
 @media(min-width:720px){#messages.page:not(.hidden){max-width:620px;margin:0 auto!important}.bottom{max-width:620px}}
+
+#conversationPanel .chat-attach-button{font-size:24px!important;font-weight:400}
+#conversationPanel .chat-attachment-image{display:block;max-width:min(72vw,300px);margin:6px 0;border-radius:10px;overflow:hidden}
+#conversationPanel .chat-attachment-image img{display:block;width:100%;max-height:360px;object-fit:cover}
+#conversationPanel .chat-attachment-video{display:block;width:min(72vw,320px);max-height:360px;margin:6px 0;border-radius:10px;background:#000}
+#conversationPanel .chat-attachment-file{display:block;max-width:min(72vw,300px);margin:6px 0;padding:12px;border-radius:10px;background:#ffffff12;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+#conversationPanel .chat-file-name{font-size:12px;opacity:.8;margin:4px 0}
