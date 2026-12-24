@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "GoGol — Bulsho iyo Madadaalo",
-  "short_name": "GoGol",
-  "description": "La wadaag fiidiyowyo, sawirro iyo daqiiqadaha noloshaada; la xiriir bulshada GoGol.",
+  "name": "Nugaal schondreyy",
+  "short_name": "Nugaal",
+  "description": "La wadaag fiidiyowyo, sawirro iyo daqiiqadaha noloshaada; la xiriir bulshada Nugaal.",
   "lang": "so",
   "start_url": "./",
   "scope": "./",
