@@ -36,12 +36,14 @@ on:
     paths:
       - 'index.html'
       - 'gogol-polish.css'
+      - 'whatsapp.css'
       - 'account.html'
       - 'privacy.html'
       - 'community-guidelines.html'
       - 'terms.html'
       - 'update.js'
       - 'live.js'
+      - 'calls.js'
       - 'manifest.webmanifest'
       - 'version.json'
       - 'sw.js'
@@ -280,6 +282,7 @@ jobs:
             if (!liveTokenFunction.includes(marker)) throw new Error('GoGol LIVE token security is missing: ' + marker);
           }
           if (!supabaseConfig.includes('[functions.live-token]') || !supabaseConfig.includes('verify_jwt = true')) throw new Error('GoGol LIVE token function must require JWT verification');
+          if (!supabaseConfig.includes('[functions.call-token]') || !supabaseConfig.includes('verify_jwt = true')) throw new Error('Direct call token function must require JWT verification');
           console.log('GoGol version, safety migrations, account deletion, Stories, LIVE, controls and accessibility labels are consistent.');
           NODE
 
