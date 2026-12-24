@@ -1476,7 +1476,8 @@ async function loadGroupConversation(){
   if(m.one_time_id){return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(profile?.username||'xubin'))+'</strong><p>👁️ Fariin hal mar ah</p>'+(mine?'<small>Waa la diray · qof walba hal aragti</small>':'<button type="button" class="secondary" data-open-one-time="'+escapeHtml(m.one_time_id)+'">Hal mar fur</button>')+'<small>'+new Date(m.created_at).toLocaleString('so-SO')+'</small></div>'}
   let media='';
   if(m.media_path){
-   const {data:asset,error:assetError}=await db.storage.from('madal-chat-files').createSignedUrl(m.media_path,3600);
+   const mediaBucket=String(m.media_mime_type||'').startsWith('audio/')?'madal-voice-notes':'madal-chat-files';
+   const {data:asset,error:assetError}=await db.storage.from(mediaBucket).createSignedUrl(m.media_path,3600);
    if(!assetError&&asset?.signedUrl){
     const url=escapeHtml(asset.signedUrl),mime=String(m.media_mime_type||'');
     if(mime.startsWith('image/'))media='<a class="chat-attachment-image" href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="Sawir kooxeed" loading="lazy"></a>';
