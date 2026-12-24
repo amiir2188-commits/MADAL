@@ -125,7 +125,7 @@
     if(!currentUserId)return;
     channel=db.channel("nugaal-group-calls-"+currentUserId)
       .on("postgres_changes",{event:"INSERT",schema:"public",table:"madal_chat_group_calls"},payload=>{
-        if(payload.new?.group_id===groupId())refreshActiveCall(payload.new.group_id);
+        if(payload.new?.group_id===groupId()&&payload.new?.caller_id!==currentUserId)refreshActiveCall(payload.new.group_id);
       })
       .on("postgres_changes",{event:"UPDATE",schema:"public",table:"madal_chat_group_calls"},payload=>{
         if(activeCall?.id===payload.new?.id&&payload.new.status==="ended")leaveLocal(false);
