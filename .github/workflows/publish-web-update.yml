@@ -8,6 +8,7 @@ on:
       - whatsapp-student-ui
     paths:
       - 'index.html'
+      - 'download.html'
       - 'gogol-polish.css'
       - 'whatsapp.css'
       - 'calls.js'
@@ -37,10 +38,10 @@ concurrency:
 
 jobs:
   bundle:
-    name: Build and publish MADAL web update
+    name: Build and publish Nugaal Secondary Students web update
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout MADAL
+      - name: Checkout Nugaal Secondary Students
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -54,7 +55,7 @@ jobs:
       - name: Build web update bundle
         run: |
           mkdir -p www
-          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js chat-extras.js gogol-logo.svg gogol-polish.css whatsapp.css icon-only.png www/
+          cp index.html download.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js chat-extras.js gogol-logo.svg gogol-polish.css whatsapp.css icon-only.png www/
           cp manifest.webmanifest version.json sw.js www/
           node --check live.js
           cp -r icons www/ 2>/dev/null || true
