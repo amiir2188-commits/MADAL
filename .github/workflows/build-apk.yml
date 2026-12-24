@@ -96,7 +96,7 @@ jobs:
           cp icon-foreground.png assets/icon-foreground.png
           cp icon-background.png assets/icon-background.png
           cp splash.png assets/splash.png
-          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js gogol-logo.svg gogol-polish.css whatsapp.css www/
+          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js chat-extras.js gogol-logo.svg gogol-polish.css whatsapp.css www/
           cp manifest.webmanifest version.json www/ 2>/dev/null || true
           cp sw.js www/ 2>/dev/null || true
           cp -r icons www/ 2>/dev/null || true
@@ -153,6 +153,7 @@ jobs:
           node --check live.js
           node --check calls.js
           node --check group-calls.js
+          node --check chat-extras.js
           node <<'NODE'
           const fs = require('fs');
           for (const file of ['index.html', 'account.html']) {
@@ -244,6 +245,9 @@ jobs:
           }
           for (const marker of ['madal_chat_groups', 'madal_chat_group_members', 'madal_chat_group_messages', 'madal_create_chat_group', 'madal_is_chat_group_member']) {
             if (!groupChatsMigration.includes(marker)) throw new Error('Private group chat migration is missing: ' + marker);
+          }
+          for (const marker of ['nugaalStickers', 'nugaalFlags', 'Stickers', 'Calamada']) {
+            if (!fs.readFileSync('chat-extras.js', 'utf8').includes(marker)) throw new Error('Chat stickers/flags picker is missing: ' + marker);
           }
           for (const marker of ['id="createGroupToggle"', 'id="chatGroupsList"', 'madal_create_chat_group', "db.from('madal_chat_group_messages').insert", 'async function loadGroupConversation']) {
             if (!html.includes(marker)) throw new Error('Group chat client feature is missing: ' + marker);
@@ -351,7 +355,7 @@ jobs:
           test -s "$APK"
           "$AAPT" dump badging "$APK" | grep "package: name='com.madal.app'"
           "$APKSIGNER" verify --verbose "$APK"
-          unzip -l madal-web.zip | grep -E 'index.html|account.html|privacy.html|community-guidelines.html|terms.html|update.js|version.json|live.js|calls.js|group-calls.js|gogol-logo.svg|gogol-polish.css|whatsapp.css'
+          unzip -l madal-web.zip | grep -E 'index.html|account.html|privacy.html|community-guidelines.html|terms.html|update.js|version.json|live.js|calls.js|group-calls.js|chat-extras.js|gogol-logo.svg|gogol-polish.css|whatsapp.css'
 
       - name: Read MADAL version
         id: version
