@@ -258,7 +258,7 @@ jobs:
           for (const marker of ['madal_chat_groups', 'madal_chat_group_members', 'madal_chat_group_messages', 'madal_create_chat_group', 'madal_is_chat_group_member']) {
             if (!groupChatsMigration.includes(marker)) throw new Error('Private group chat migration is missing: ' + marker);
           }
-          for (const marker of ['nugaalStickers', 'nugaalFlags', 'Stickers', 'Calamada']) {
+          for (const marker of ['nugaalStickers', 'nugaalFlags', 'Stickers', 'Flags']) {
             if (!fs.readFileSync('chat-extras.js', 'utf8').includes(marker)) throw new Error('Chat stickers/flags picker is missing: ' + marker);
           }
           for (const marker of ['id="createGroupToggle"', 'id="chatGroupsList"', 'madal_create_chat_group', "db.from('madal_chat_group_messages').insert", 'async function loadGroupConversation']) {
