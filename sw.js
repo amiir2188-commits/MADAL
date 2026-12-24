@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gogol-app-v1.11.38';
+const CACHE_NAME = 'gogol-app-v1.11.38-photo-tools';
 const APP_FILES = ['./','./index.html','./download.html','./account.html','./privacy.html','./community-guidelines.html','./terms.html','./manifest.webmanifest','./version.json','./gogol-logo.svg','./gogol-polish.css','./whatsapp.css','./icons/icon-192.svg','./icons/icon-512.svg','./live.js','./calls.js','./group-calls.js','./chat-extras.js','./messenger-actions.js','./messenger-suite.js','./update.js'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_FILES)).catch(error=>console.warn('Nugaal Secondary Students cache install:',error)));
