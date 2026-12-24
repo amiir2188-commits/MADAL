@@ -33,39 +33,42 @@ alter table public.madal_chat_groups enable row level security;
 alter table public.madal_chat_group_members enable row level security;
 alter table public.madal_chat_group_messages enable row level security;
 
+create or replace function public.madal_is_chat_group_member(p_group_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path=public
+as $
+  select exists (
+    select 1 from public.madal_chat_group_members gm
+    where gm.group_id=p_group_id and gm.user_id=auth.uid()
+  );
+$;
+revoke all on function public.madal_is_chat_group_member(uuid) from public;
+grant execute on function public.madal_is_chat_group_member(uuid) to authenticated;
+
 drop policy if exists "Nugaal members read their groups" on public.madal_chat_groups;
 create policy "Nugaal members read their groups"
 on public.madal_chat_groups for select to authenticated
-using (exists (
-  select 1 from public.madal_chat_group_members gm
-  where gm.group_id=id and gm.user_id=auth.uid()
-));
+using (public.madal_is_chat_group_member(id));
 
 drop policy if exists "Nugaal group members read member list" on public.madal_chat_group_members;
 create policy "Nugaal group members read member list"
 on public.madal_chat_group_members for select to authenticated
-using (exists (
-  select 1 from public.madal_chat_group_members mine
-  where mine.group_id=group_id and mine.user_id=auth.uid()
-));
+using (public.madal_is_chat_group_member(madal_chat_group_members.group_id));
 
 drop policy if exists "Nugaal group members read messages" on public.madal_chat_group_messages;
 create policy "Nugaal group members read messages"
 on public.madal_chat_group_messages for select to authenticated
-using (exists (
-  select 1 from public.madal_chat_group_members gm
-  where gm.group_id=madal_chat_group_messages.group_id and gm.user_id=auth.uid()
-));
+using (public.madal_is_chat_group_member(madal_chat_group_messages.group_id));
 
 drop policy if exists "Nugaal group members send messages" on public.madal_chat_group_messages;
 create policy "Nugaal group members send messages"
 on public.madal_chat_group_messages for insert to authenticated
 with check (
   sender_id=auth.uid()
-  and exists (
-    select 1 from public.madal_chat_group_members gm
-    where gm.group_id=madal_chat_group_messages.group_id and gm.user_id=auth.uid()
-  )
+  and public.madal_is_chat_group_member(madal_chat_group_messages.group_id)
 );
 
 revoke all on public.madal_chat_groups,public.madal_chat_group_members,public.madal_chat_group_messages from anon,authenticated;
