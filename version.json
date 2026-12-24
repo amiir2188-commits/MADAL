@@ -1,7 +1,7 @@
 {
-  "version": "1.11.29",
+  "version": "1.11.30",
   "name": "Nugaal Secondary Students",
-  "message": "Privacy controls, saved messages, reply previews, typing and chat management",
+  "message": "Messenger privacy controls, saved messages, attachments forwarding and black theme",
   "updated_at": "2026-12-24",
-  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.29/madal-web.zip"
+  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.30/madal-web.zip"
 }
