@@ -764,7 +764,7 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 <header><div class="brand">Nugaal Secondary Students</div><div class="row" style="flex:0 0 auto;gap:6px"><button id="shareButton" class="secondary" type="button">La wadaag</button><button id="installButton" class="secondary hidden" type="button">Ku rakib</button><a class="secondary" href="./account.html" style="text-decoration:none">Soo gal</a></div></header>
 <main>
 <div id="notice" class="status hidden" role="status"></div>
-<section id="home" class="page hidden"><div class="tabs feed-tabs" aria-label="Home feed"><button id="liveEntry" type="button" class="home-live" aria-label="LIVE" title="Nugaal Secondary Students LIVE">LIVE</button><button type="button" data-feed-tab="following">Following</button><button type="button" class="active" data-feed-tab="for_you">For You</button><button id="headerSearch" class="feed-search" type="button" aria-label="Search" title="Search">⌕</button></div><input id="videoSearch" type="search" placeholder="Raadi fiidiyow ama sawir..." aria-label="Raadi fiidiyow ama sawir"><div id="allFeed" class="empty">Waa la soo rarayaa...</div></section>
+<section id="home" class="page hidden"><div class="tabs feed-tabs" aria-label="Home feed"><button type="button" data-feed-tab="following">Following</button><button type="button" class="active" data-feed-tab="for_you">For You</button><button id="headerSearch" class="feed-search" type="button" aria-label="Search" title="Search">⌕</button></div><input id="videoSearch" type="search" placeholder="Raadi fiidiyow ama sawir..." aria-label="Raadi fiidiyow ama sawir"><div id="allFeed" class="empty">Waa la soo rarayaa...</div></section>
 <section id="discover" class="page hidden"><h2 class="section-title">Raadi Nugaal Secondary Students</h2><div class="feed-card"><label for="discoverSearch">Raadi dad, username-yo, sawirro iyo fiidiyowyo</label><input id="discoverSearch" type="search" placeholder="Qor magac ama cinwaan..." aria-label="Raadi akoon ama cinwaan"><div class="tabs"><button type="button" class="active" data-discover-tab="all">Dhammaan</button><button type="button" data-discover-tab="people">Dadka</button><button type="button" data-discover-tab="videos">Sawirro &amp; Fiidiyowyo</button></div></div><div id="discoverResults"><div class="empty">Bilow raadinta Nugaal Secondary Students.</div></div></section>
 <section id="upload" class="page hidden">
 <h2 class="section-title">➕ Soo geli Nugaal Secondary Students</h2>
@@ -2508,7 +2508,7 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
 
 </script>
 <script type="module" src="./update.js"></script>
-<script type="module" src="./live.js"></script>
+
 <script src="./calls.js"></script>
 
 <script id="gogol-profile-first-visit-logic">
