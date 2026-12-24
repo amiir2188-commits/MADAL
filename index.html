@@ -1451,7 +1451,7 @@ async function openChatGroup(groupId,knownName){
  activeChatGroup=group;activeChatUser=null;conversationLoadToken++;$('conversationPanel').dataset.peerId='';$('conversationPanel').dataset.groupId=group.id;$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');
  $('conversationTitle').textContent=group.name||knownName||'Koox';
  $('conversationStreak').classList.add('hidden');
- $('chatAttachmentButton').classList.add('hidden');$('voiceRecordButton').classList.add('hidden');
+ $('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.add('hidden');
  $('conversationPanel').classList.remove('hidden');
  if(chatChannel){await db.removeChannel(chatChannel);chatChannel=null}
  await loadGroupConversation();
@@ -1463,17 +1463,28 @@ async function openChatGroup(groupId,knownName){
 async function loadGroupConversation(){
  if(!activeChatGroup||!currentUser)return;
  const token=++conversationLoadToken,groupId=activeChatGroup.id,me=currentUser.id;
- const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha kooxda lama soo rari karin: '+error.message;return}
  const ids=[...new Set((data||[]).map(m=>m.sender_id))];
  let profiles=[];
  if(ids.length){const r=await db.from('madal_profiles').select('id,username,display_name').in('id',ids);if(!r.error)profiles=r.data||[]}
  const byId=new Map(profiles.map(p=>[p.id,p]));
- const html=(data||[]).slice().reverse().map(m=>{
+ const html=(data||[]).slice().reverse().map(async m=>{
   const mine=m.sender_id===me,profile=byId.get(m.sender_id);
-  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(profile?.username||'xubin'))+'</strong><p>'+escapeHtml(m.body)+'</p><small>'+new Date(m.created_at).toLocaleString('so-SO')+'</small></div>';
- }).join('');
+  let media='';
+  if(m.media_path){
+   const {data:asset,error:assetError}=await db.storage.from('madal-chat-files').createSignedUrl(m.media_path,3600);
+   if(!assetError&&asset?.signedUrl){
+    const url=escapeHtml(asset.signedUrl),mime=String(m.media_mime_type||'');
+    if(mime.startsWith('image/'))media='<a class="chat-attachment-image" href="'+url+'" target="_blank" rel="noopener"><img src="'+url+'" alt="Sawir kooxeed" loading="lazy"></a>';
+    else if(mime.startsWith('video/'))media='<video class="chat-attachment-video" controls preload="metadata" src="'+url+'"></video>';
+    else media='<a class="chat-attachment-file" href="'+url+'" target="_blank" rel="noopener">📎 '+escapeHtml(m.body||'Fayl')+'</a>';
+   }
+  }
+  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(profile?.username||'xubin'))+'</strong>'+media+(m.media_path?'':'<p>'+escapeHtml(m.body)+'</p>')+'<small>'+new Date(m.created_at).toLocaleString('so-SO')+'</small></div>';
+ });
+ const rendered=await Promise.all(html);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId)return;
  $('messageList').innerHTML=html||'<p class="muted">Kooxdu waa cusub tahay. Dir fariinta koowaad.</p>';
  $('messageList').scrollTop=$('messageList').scrollHeight;
@@ -1607,7 +1618,7 @@ $('chatAttachmentButton').addEventListener('click',()=>{
 chatAttachmentInput.addEventListener('change',async()=>{
  const file=chatAttachmentInput.files?.[0];chatAttachmentInput.value='';
  if(!file)return;
- if(!currentUser||!activeChatUser){notice('Marka hore fur wada sheekaysiga.');return}
+ if(!currentUser||(!activeChatUser&&!activeChatGroup)){notice('Marka hore fur wada sheekaysiga.');return}
  const allowed=new Set([
   'image/jpeg','image/png','image/webp','image/gif',
   'video/mp4','video/webm','video/quicktime',
@@ -1619,21 +1630,22 @@ chatAttachmentInput.addEventListener('change',async()=>{
  if(!allowed.has(file.type)){notice('Nooca faylkan lama taageero.');return}
  const limit=file.type.startsWith('video/')?100:25;
  if(file.size>limit*1024*1024){notice('Faylka wuu ka weyn yahay xadka '+limit+' MB.');return}
- const sender=currentUser.id,recipient=activeChatUser.id;
+ const sender=currentUser.id,recipient=activeChatUser?.id,groupId=activeChatGroup?.id;
  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100)||'attachment';
  const path=sender+'/messages/'+Date.now()+'-'+safeName;
  const button=$('chatAttachmentButton');button.disabled=true;
  try{
   const {error:uploadError}=await db.storage.from('madal-chat-files').upload(path,file,{contentType:file.type,upsert:false});
   if(uploadError)throw uploadError;
-  if(currentUser?.id!==sender||activeChatUser?.id!==recipient)throw new Error('Wada sheekaysigu wuu isbeddelay. Dib u fur chat-ka.');
-  const {error:insertError}=await db.from('madal_messages').insert({
-   sender_id:sender,recipient_id:recipient,body:file.name.slice(0,4000),
-   media_path:path,media_mime_type:file.type
-  });
+  if(currentUser?.id!==sender||activeChatUser?.id!==recipient||activeChatGroup?.id!==groupId)throw new Error('Wada sheekaysigu wuu isbeddelay. Dib u fur chat-ka.');
+  let insertError;
+  if(groupId){
+   ({error:insertError}=await db.from('madal_chat_group_messages').insert({group_id:groupId,sender_id:sender,body:file.name.slice(0,4000),media_path:path,media_mime_type:file.type}));
+  }else{
+   ({error:insertError}=await db.from('madal_messages').insert({sender_id:sender,recipient_id:recipient,body:file.name.slice(0,4000),media_path:path,media_mime_type:file.type}));
+  }
   if(insertError)throw insertError;
-  await loadConversation();
-  loadInbox();
+  if(groupId)await loadGroupConversation();else{await loadConversation();loadInbox();}
  }catch(error){
   await db.storage.from('madal-chat-files').remove([path]).catch(()=>{});
   notice('Lifaaqa lama dirin: '+(error.message||'Mar kale isku day.'));
