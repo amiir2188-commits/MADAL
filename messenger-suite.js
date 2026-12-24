@@ -234,19 +234,57 @@
     notificationChannel=db.channel('nugaal-notifications-'+uid)
       .on('postgres_changes',{event:'INSERT',schema:'public',table:'madal_notifications',filter:'user_id=eq.'+uid},payload=>{
         const row=payload.new;if(!row||document.visibilityState==='visible')return;
-        if('Notification' in window&&Notification.permission==='granted'){
+        if(row.chat_type&&row.chat_id){
+          db.from('madal_chat_preferences').select('muted_until').eq('user_id',uid).eq('chat_type',row.chat_type).eq('chat_id',row.chat_id).maybeSingle().then(({data})=>{
+            if(data?.muted_until&&new Date(data.muted_until).getTime()>Date.now())return;
+            if(typeof preference==='function'&&!preference('app_alerts',true))return;
+            if('Notification' in window&&Notification.permission==='granted'){try{new Notification('Nugaal Secondary Students',{body:row.message||'New message'});}catch(_){}}
+          });
+        }else if('Notification' in window&&Notification.permission==='granted'){
           try{new Notification('Nugaal Secondary Students',{body:row.message||'New message'});}catch(_){}
         }
       }).subscribe();
   }
-  db.auth.onAuthStateChange(()=>{startNotifications().catch(()=>{});refreshPrefs().then(renderInboxPrefs).catch(()=>{})});
-  db.auth.getUser().then(()=>{startNotifications().catch(()=>{});refreshPrefs().then(renderInboxPrefs).catch(()=>{})});
+  db.auth.onAuthStateChange(()=>{startNotifications().catch(()=>{});refreshPrefs().then(renderInboxPrefs).catch(()=>{});loadUserSettings().catch(()=>{})});
+  db.auth.getUser().then(()=>{startNotifications().catch(()=>{});refreshPrefs().then(renderInboxPrefs).catch(()=>{});loadUserSettings().catch(()=>{})});
 
+  async function loadUserSettings(){
+    const uid=me();if(!uid)return;
+    let {data,error}=await db.from('madal_user_settings').select('read_receipts_enabled,show_online_status,data_saver_enabled').eq('user_id',uid).maybeSingle();
+    if(error){console.warn('Privacy settings:',error.message);return}
+    if(!data){
+      const result=await db.from('madal_user_settings').upsert({user_id:uid,read_receipts_enabled:true,show_online_status:true,data_saver_enabled:false},{onConflict:'user_id'});
+      if(result.error)console.warn('Create privacy settings:',result.error.message);
+      data={read_receipts_enabled:true,show_online_status:true,data_saver_enabled:false};
+    }
+    window.__nugaalReadReceiptsEnabled=data.read_receipts_enabled!==false;
+    window.__nugaalShowOnlineStatus=data.show_online_status!==false;
+    window.__nugaalDataSaverEnabled=data.data_saver_enabled===true;
+    const read=$('nugaalReadReceipts'),online=$('nugaalShowOnline'),saver=$('nugaalDataSaver');
+    if(read)read.checked=window.__nugaalReadReceiptsEnabled;
+    if(online)online.checked=window.__nugaalShowOnlineStatus;
+    if(saver)saver.checked=window.__nugaalDataSaverEnabled;
+  }
+  async function saveUserSettings(){
+    const uid=me();if(!uid)return notify('Sign in to save privacy settings.');
+    const row={user_id:uid,read_receipts_enabled:$('nugaalReadReceipts').checked,show_online_status:$('nugaalShowOnline').checked,data_saver_enabled:$('nugaalDataSaver').checked,updated_at:new Date().toISOString()};
+    const {error}=await db.from('madal_user_settings').upsert(row,{onConflict:'user_id'});
+    if(error){notify(error.message||'Settings could not be saved.');return}
+    window.__nugaalReadReceiptsEnabled=row.read_receipts_enabled;
+    window.__nugaalShowOnlineStatus=row.show_online_status;
+    window.__nugaalDataSaverEnabled=row.data_saver_enabled;
+    notify('Privacy and data settings saved.');
+  }
   const settings=document.getElementById('settings');
   if(settings&&!$('nugaalNotificationSettings')){
     const card=document.createElement('div');card.id='nugaalNotificationSettings';card.className='nugaal-settings-card';
     card.innerHTML='<strong>Message notifications</strong><p class="muted">Allow notifications while the app is open or running in the background where your device supports them.</p><button type="button" id="nugaalEnableNotifications">Enable notifications</button><p id="nugaalNotificationState" class="muted small"></p>';
     settings.append(card);
+    const privacy=document.createElement('div');privacy.id='nugaalPrivacyDataSettings';privacy.className='nugaal-settings-card';
+    privacy.innerHTML='<strong>Privacy and data</strong><label class="nugaal-setting-row"><span>Read receipts</span><input id="nugaalReadReceipts" type="checkbox" checked></label><label class="nugaal-setting-row"><span>Show online status</span><input id="nugaalShowOnline" type="checkbox" checked></label><label class="nugaal-setting-row"><span>Data saver</span><input id="nugaalDataSaver" type="checkbox"></label><button type="button" id="nugaalSavePrivacy">Save settings</button>';
+    settings.append(privacy);
+    ['nugaalReadReceipts','nugaalShowOnline','nugaalDataSaver'].forEach(id=>$(id).addEventListener('change',()=>{if(me())saveUserSettings().catch(e=>notify(e.message||'Settings could not be saved.'))}));
+    $('nugaalSavePrivacy').addEventListener('click',()=>saveUserSettings().catch(e=>notify(e.message||'Settings could not be saved.')));
     const state=$('nugaalNotificationState');
     const refresh=()=>{state.textContent=('Notification' in window)?'Permission: '+Notification.permission:'Notifications are not supported in this browser.'};
     refresh();
