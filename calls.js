@@ -135,6 +135,10 @@
         const call=payload.new;
         if(currentCall?.id===call.id&&["ended","missed"].includes(call.status))finishLocal("Qofka kale ayaa dhammeeyey wicitaanka.");
       })
+      .on("postgres_changes",{event:"UPDATE",schema:"public",table:"madal_direct_calls",filter:"callee_id=eq."+userId},payload=>{
+        const call=payload.new;
+        if(currentCall?.id===call.id&&["ended","missed"].includes(call.status))finishLocal("Qofka kale ayaa dhammeeyey wicitaanka.");
+      })
       .subscribe();
   }
   db.auth.getUser().then(({data})=>{userId=data.user?.id||null;subscribe()});
