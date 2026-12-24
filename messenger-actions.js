@@ -28,6 +28,7 @@
       const id = bubble.dataset.messageId;
       const kind = bubble.dataset.messageKind;
       const mine = bubble.classList.contains('mine');
+      if(bubble.dataset.deletedForEveryone==='true') continue;
       const tools = document.createElement('div');
       tools.className = 'nugaal-message-tools';
       const actions = [
@@ -116,7 +117,8 @@
         const table = kind === 'group' ? 'madal_chat_group_messages' : 'madal_messages';
         const {error} = await db.from(table).update({body:'This message was deleted.',deleted_for_everyone_at:new Date().toISOString()}).eq('id',id).eq('sender_id',userId);
         if (error) throw error;
-        bubble.querySelectorAll('p,a,video,audio').forEach(node=>node.remove());
+        bubble.dataset.deletedForEveryone='true';
+        bubble.querySelectorAll('p,a,video,audio,.nugaal-message-tools,.nugaal-reactions,.nugaal-message-reaction,.message-copy').forEach(node=>node.remove());
         const deleted=document.createElement('p');deleted.className='nugaal-message-deleted';deleted.textContent='This message was deleted.';bubble.insertBefore(deleted,bubble.querySelector('.nugaal-message-tools'));
         notify('Message deleted for everyone.');
       } else if (action === 'star') {
