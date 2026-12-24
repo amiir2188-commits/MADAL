@@ -1472,7 +1472,7 @@ async function loadConversation(){
   const mine=message.sender_id===me;
   let audio='';
   if(message.media_path){
-   const {data:media,error:mediaError}=await db.storage.from('madal-media').createSignedUrl(message.media_path,3600);
+   const {data:media,error:mediaError}=await db.storage.from('madal-voice-notes').createSignedUrl(message.media_path,3600);
    if(!mediaError&&media?.signedUrl)audio='<audio class="message-audio" controls preload="none" src="'+escapeHtml(media.signedUrl)+'" aria-label="Dhageyso fariinta codka"></audio>';
    else audio='<small class="muted">Codka lama soo rari karin. Mar kale isku day.</small>';
   }
@@ -1569,10 +1569,10 @@ $('sendVoiceButton').addEventListener('click',async()=>{
   const ext=pendingVoiceMime.includes('ogg')?'ogg':pendingVoiceMime.includes('mp4')?'m4a':'webm';
   path=senderId+'/messages/'+crypto.randomUUID()+'.'+ext;
   const uploadMime=pendingVoiceMime.split(';')[0].toLowerCase();
-  const {error:uploadError}=await db.storage.from('madal-media').upload(path,pendingVoiceBlob,{contentType:uploadMime,upsert:false,cacheControl:'3600'});
+  const {error:uploadError}=await db.storage.from('madal-voice-notes').upload(path,pendingVoiceBlob,{contentType:uploadMime,upsert:false,cacheControl:'3600'});
   if(uploadError)throw uploadError;
   const {error}=await db.from('madal_messages').insert({sender_id:senderId,recipient_id:recipientId,body:'🎙 Cod la duubay',media_path:path,media_mime_type:uploadMime});
-  if(error){await db.storage.from('madal-media').remove([path]);throw error}
+  if(error){await db.storage.from('madal-voice-notes').remove([path]);throw error}
   if(currentUser?.id!==senderId||activeChatUser?.id!==recipientId)return;
   clearVoicePreview();await loadConversation();
  }catch(error){notice('Codka lama dirin: '+(error.message||'Hubi in migration-ka codka la rakibay.'))}
