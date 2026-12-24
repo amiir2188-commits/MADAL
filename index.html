@@ -799,6 +799,24 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 #conversationPanel .message-audio{display:block;width:min(100%,280px);max-width:100%;height:42px;margin:7px 0}
 </style>
   <link rel="stylesheet" href="./whatsapp.css">
+<style id="nugaal-whatsapp-tabs">
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
+.bottom.nugaal-whatsapp-nav{height:calc(64px + env(safe-area-inset-bottom));padding:6px 4px calc(6px + env(safe-area-inset-bottom));display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:0;background:#0b141a!important;border-top:1px solid #263238!important;backdrop-filter:none!important}
+.bottom.nugaal-whatsapp-nav button{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:48px!important;padding:3px 0!important;color:#8696a0!important;font-size:11px!important;font-weight:600!important;line-height:1.15!important;background:transparent!important}
+.bottom.nugaal-whatsapp-nav button svg{display:block!important;width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.bottom.nugaal-whatsapp-nav button span{display:block!important;font-size:11px!important;line-height:1.15!important;white-space:nowrap!important;color:inherit!important}
+.bottom.nugaal-whatsapp-nav button.active{color:#25d366!important;background:transparent!important}
+.bottom.nugaal-whatsapp-nav button.active:after{display:none!important}
+.nugaal-tab-page{min-height:calc(100dvh - 64px - env(safe-area-inset-bottom));padding-bottom:18px}
+.nugaal-tab-page .inbox-heading{position:sticky;top:0;z-index:5;background:#0b141a!important;padding:14px 16px!important;border-bottom:1px solid #202c33}
+.nugaal-tab-page .inbox-heading h2{font-size:22px!important;font-weight:700!important}
+.nugaal-tab-page .feed-card{background:#111b21!important;border:1px solid #202c33!important;border-radius:14px!important}
+#updates .profile-story-row{margin:12px 0!important;padding:8px 12px!important}#updates #storyTray{padding:8px 12px!important}
+#communities #chatGroupsSection{margin:0!important;padding:12px!important}#communities #createGroupPanel{margin:12px!important}
+.nugaal-call-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid #263238}
+.nugaal-call-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1f6b52;color:#e9edef;font-size:18px;flex:none}
+.nugaal-call-copy{flex:1;min-width:0}.nugaal-call-copy strong,.nugaal-call-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nugaal-call-copy small{color:#8696a0;font-size:12px}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#messages">U gudub wada sheekaysiga</a>
@@ -882,13 +900,15 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 </div>
 </section>
 </main>
-<nav class="bottom" aria-label="Nugaal Secondary Students navigation">
-<button data-page="messages" class="active" aria-label="Chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5A2.5 2.5 0 0 1 4 13z"/></svg><span>Chats</span></button>
-<button data-page="discover" aria-label="Contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V21M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 4.2a4 4 0 0 1 0 7.6M18 15.5a4 4 0 0 1 3 3.9V21"/></svg><span>Contacts</span></button>
-<button data-page="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9L16 20.5h-2.8l-.3-1.8a8 8 0 0 1-1.7 0l-.3 1.8H8.1l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 0l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8z"/></svg><span>Settings</span></button>
-<button id="statusTabButton" class="create-tab" aria-label="Status" title="Status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M7 12h10"/></svg><span>Status</span></button>
-<button data-page="notifications" aria-label="Activity" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg><span>Activity</span></button>
-<button data-page="profile" aria-label="Profile" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg><span>Profile</span></button>
+<section id="updates" class="page hidden nugaal-tab-page"><div class="inbox-heading"><h2>Updates</h2><button id="updatesCreateStatus" type="button" aria-label="Add status">＋</button></div><div id="nugaalUpdatesContent"><p class="muted">Your status and recent updates.</p></div></section>
+<section id="communities" class="page hidden nugaal-tab-page"><div class="inbox-heading"><h2>Communities</h2><button id="communitiesCreateGroup" type="button" aria-label="Create group">＋</button></div><div id="nugaalCommunitiesContent"><p class="muted">Your communities and groups.</p></div></section>
+<section id="calls" class="page hidden nugaal-tab-page"><div class="inbox-heading"><h2>Calls</h2><button id="callsFindContact" type="button" aria-label="Find a contact">⌕</button></div><div class="feed-card"><p class="muted">Recent voice and video calls. Open a chat to start a new call.</p><div id="nugaalCallHistory" aria-live="polite"><p class="muted">Loading calls…</p></div></div></section>
+<nav class="bottom nugaal-whatsapp-nav" aria-label="Nugaal Secondary Students navigation">
+<button data-page="messages" class="active" aria-label="Chats"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4v-4.5A2.5 2.5 0 0 1 4 13z"/></svg><span>Chats</span></button>
+<button data-nugaal-tab="updates" aria-label="Updates"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Updates</span></button>
+<button data-nugaal-tab="communities" aria-label="Communities"><svg viewBox="0 0 24 24"><path d="M16 21v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V21M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM17 4.2a4 4 0 0 1 0 7.6M18 15.5a4 4 0 0 1 3 3.9V21"/></svg><span>Communities</span></button>
+<button data-nugaal-tab="calls" aria-label="Calls"><svg viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z"/></svg><span>Calls</span></button>
+<button data-page="discover" hidden aria-label="Contacts"></button><button data-page="settings" hidden aria-label="Settings"></button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -2636,6 +2656,38 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
 </script>
 <script type="module" src="./update.js"></script>
 
+<script id="nugaal-whatsapp-tab-routing">
+(()=>{
+ const $=id=>document.getElementById(id),nav=document.querySelector('.nugaal-whatsapp-nav');
+ if(!nav||nav.dataset.ready==='1')return;nav.dataset.ready='1';
+ const updates=$('nugaalUpdatesContent'),communities=$('nugaalCommunitiesContent');
+ const storyRow=document.querySelector('#messages .inbox-story-row'),storyTray=$('storyTray');
+ if(storyRow)updates.append(storyRow);if(storyTray)updates.append(storyTray);
+ const groups=$('chatGroupsSection'),createGroup=$('createGroupPanel');
+ if(createGroup)communities.append(createGroup);if(groups)communities.append(groups);
+ $('updatesCreateStatus')?.addEventListener('click',()=>$('profileCreate')?.click());
+ $('communitiesCreateGroup')?.addEventListener('click',()=>{$('createGroupPanel')?.classList.remove('hidden');$('newGroupName')?.focus()});
+ $('callsFindContact')?.addEventListener('click',()=>{showPage('messages');$('messageSearch')?.focus()});
+ nav.querySelectorAll('[data-nugaal-tab]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.nugaalTab)));
+ const originalShowPage=showPage;
+ showPage=function(page){originalShowPage(page);nav.querySelectorAll('[data-nugaal-tab]').forEach(b=>b.classList.toggle('active',b.dataset.nugaalTab===page));nav.querySelectorAll('[data-page="messages"]').forEach(b=>b.classList.toggle('active',page==='messages'));if(page==='calls')loadNugaalCallHistory()};
+ async function loadNugaalCallHistory(){
+  const host=$('nugaalCallHistory');if(!host)return;
+  if(!currentUser){host.innerHTML='<p class="muted">Log in to view your call history.</p>';return}
+  host.innerHTML='<p class="muted">Loading calls…</p>';
+  try{
+   const {data,error}=await db.from('madal_direct_calls').select('id,caller_id,callee_id,call_type,status,created_at').or('caller_id.eq.'+currentUser.id+',callee_id.eq.'+currentUser.id).order('created_at',{ascending:false}).limit(50);
+   if(error)throw error;const rows=data||[];
+   if(!rows.length){host.innerHTML='<p class="muted">No calls yet. Open a chat and tap the phone or video icon to call.</p>';return}
+   const ids=[...new Set(rows.map(r=>r.caller_id===currentUser.id?r.callee_id:r.caller_id).filter(Boolean))];
+   const p=ids.length?await db.from('madal_profiles').select('id,username,display_name').in('id',ids):{data:[],error:null};if(p.error)throw p.error;
+   const names=new Map((p.data||[]).map(x=>[x.id,x]));
+   host.innerHTML=rows.map(r=>{const peer=r.caller_id===currentUser.id?r.callee_id:r.caller_id,x=names.get(peer),name=x?.display_name||x?.username||'Contact',out=r.caller_id===currentUser.id,kind=r.call_type==='video'?'Video call':'Voice call',state=r.status==='missed'?'Missed':r.status==='ended'?'Ended':r.status||'Call',when=r.created_at?new Date(r.created_at).toLocaleString():'';return '<div class="nugaal-call-row"><div class="nugaal-call-avatar">'+(r.call_type==='video'?'▣':'☎')+'</div><div class="nugaal-call-copy"><strong>'+escapeHtml(name)+'</strong><small>'+escapeHtml((out?'Outgoing':'Incoming')+' · '+kind+' · '+state+' · '+when)+'</small></div></div>'}).join('');
+  }catch(e){host.innerHTML='<p class="muted">Call history is unavailable. You can still start voice or video calls from an open chat.</p>';console.warn('Call history:',e)}
+ }
+ window.loadNugaalCallHistory=loadNugaalCallHistory;
+})();
+</script>
 <script src="./calls.js"></script>
 <script src="./group-calls.js"></script>
 <script src="./chat-extras.js"></script>
