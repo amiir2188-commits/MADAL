@@ -14,7 +14,7 @@ alter table public.madal_messages
     (media_path is null and media_mime_type is null)
     or (
       media_path is not null
-      and media_path like sender_id::text || '/messages/%'
+      and media_path like (sender_id::text || '/messages/%')
       and media_mime_type in ('audio/webm','audio/ogg','audio/mp4','audio/mpeg','audio/wav')
     )
   );
