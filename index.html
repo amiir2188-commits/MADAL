@@ -860,7 +860,7 @@ const GOGOL_LANGUAGES={
 let gogolLanguage='so';
 try{const saved=localStorage.getItem('gogol_language');if(GOGOL_LANGUAGES[saved])gogolLanguage=saved}catch(_){}
 const gogolOriginalText=new WeakMap();
-function translateNugaal schondreyyText(root=document.body){
+function translateGoGolText(root=document.body){
  const dict=GOGOL_LANGUAGES[gogolLanguage]?.t||{};
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
@@ -875,31 +875,31 @@ function translateNugaal schondreyyText(root=document.body){
   el.placeholder=dict[original]||original;
  });
 }
-function applyNugaal schondreyyLanguage(){
+function applyGoGolLanguage(){
  const lang=GOGOL_LANGUAGES[gogolLanguage]||GOGOL_LANGUAGES.so;
  document.documentElement.lang=gogolLanguage;
  document.documentElement.dir=lang.dir;
  const picker=$('languageSetting');if(picker)picker.value=gogolLanguage;
  const label=$('languageCurrent');if(label)label.textContent=lang.name;
- translateNugaal schondreyyText();
+ translateGoGolText();
 }
 const languagePicker=$('languageSetting');
 if(languagePicker)languagePicker.addEventListener('change',()=>{
  const next=languagePicker.value;if(!GOGOL_LANGUAGES[next])return;
  gogolLanguage=next;
  try{localStorage.setItem('gogol_language',next)}catch(_){}
- applyNugaal schondreyyLanguage();
+ applyGoGolLanguage();
  const msg={so:'Luqadda Nugaal schondreyy waa la beddelay.',en:'Nugaal schondreyy language updated.',ar:'تم تغيير لغة Nugaal schondreyy.',om:'Afaan Nugaal schondreyy jijjiirameera.',sw:'Lugha ya Nugaal schondreyy imebadilishwa.',fr:'La langue de Nugaal schondreyy a été modifiée.'};
  if(typeof notice==='function'){const old=preference('app_alerts',true);if(old){$('notice').textContent=msg[next];$('notice').classList.remove('hidden')}}
 });
-applyNugaal schondreyyLanguage();
+applyGoGolLanguage();
 const languageObserver=new MutationObserver(records=>{
  for(const record of records)for(const node of record.addedNodes){
   if(node.nodeType===Node.TEXT_NODE){
    if(!gogolOriginalText.has(node))gogolOriginalText.set(node,node.nodeValue);
    const original=gogolOriginalText.get(node),trim=original.trim(),dict=GOGOL_LANGUAGES[gogolLanguage]?.t||{};
    node.nodeValue=dict[trim]?original.replace(trim,dict[trim]):original;
-  }else if(node.nodeType===Node.ELEMENT_NODE)translateNugaal schondreyyText(node);
+  }else if(node.nodeType===Node.ELEMENT_NODE)translateGoGolText(node);
  }
 });
 languageObserver.observe(document.body,{childList:true,subtree:true});
@@ -1183,8 +1183,8 @@ async function loadSocialData(posts,renderToken=null){
 
 /* TikTok-style full-screen photo viewer */
 let gogolPhotoViewerIndex=0,gogolPhotoViewerItems=[];
-function closeNugaal schondreyyPhotoViewer(){const viewer=document.getElementById('gogolPhotoViewer');if(viewer){viewer.classList.remove('is-open');viewer.setAttribute('aria-hidden','true');document.body.classList.remove('photo-viewer-open');}}
-function showNugaal schondreyyPhotoViewer(index){
+function closeGoGolPhotoViewer(){const viewer=document.getElementById('gogolPhotoViewer');if(viewer){viewer.classList.remove('is-open');viewer.setAttribute('aria-hidden','true');document.body.classList.remove('photo-viewer-open');}}
+function showGoGolPhotoViewer(index){
  const viewer=document.getElementById('gogolPhotoViewer');if(!viewer||!gogolPhotoViewerItems.length)return;
  gogolPhotoViewerIndex=(index+gogolPhotoViewerItems.length)%gogolPhotoViewerItems.length;
  const item=gogolPhotoViewerItems[gogolPhotoViewerIndex];
@@ -1195,16 +1195,16 @@ function showNugaal schondreyyPhotoViewer(index){
  viewer.querySelector('.gogol-photo-next').hidden=gogolPhotoViewerItems.length<2;
  viewer.classList.add('is-open');viewer.setAttribute('aria-hidden','false');document.body.classList.add('photo-viewer-open');
 }
-(function setupNugaal schondreyyPhotoViewer(){
+(function setupGoGolPhotoViewer(){
  if(document.getElementById('gogolPhotoViewer'))return;
  const viewer=document.createElement('div');viewer.id='gogolPhotoViewer';viewer.className='gogol-photo-viewer';viewer.setAttribute('aria-hidden','true');
  viewer.innerHTML='<button type="button" class="gogol-photo-close" aria-label="Xir sawirka">×</button><div class="gogol-photo-top"><span class="gogol-photo-count"></span><span class="gogol-photo-caption"></span></div><button type="button" class="gogol-photo-arrow gogol-photo-prev" aria-label="Sawirkii hore">‹</button><img class="gogol-photo-main" alt="Sawir Nugaal schondreyy" draggable="false"><button type="button" class="gogol-photo-arrow gogol-photo-next" aria-label="Sawirka xiga">›</button>';
  document.body.appendChild(viewer);
- viewer.addEventListener('click',event=>{if(event.target===viewer||event.target.closest('.gogol-photo-close'))closeNugaal schondreyyPhotoViewer();else if(event.target.closest('.gogol-photo-prev'))showNugaal schondreyyPhotoViewer(gogolPhotoViewerIndex-1);else if(event.target.closest('.gogol-photo-next'))showNugaal schondreyyPhotoViewer(gogolPhotoViewerIndex+1)});
+ viewer.addEventListener('click',event=>{if(event.target===viewer||event.target.closest('.gogol-photo-close'))closeGoGolPhotoViewer();else if(event.target.closest('.gogol-photo-prev'))showGoGolPhotoViewer(gogolPhotoViewerIndex-1);else if(event.target.closest('.gogol-photo-next'))showGoGolPhotoViewer(gogolPhotoViewerIndex+1)});
  let touchStartX=0,touchStartY=0;
  viewer.addEventListener('touchstart',event=>{touchStartX=event.changedTouches[0].clientX;touchStartY=event.changedTouches[0].clientY},{passive:true});
- viewer.addEventListener('touchend',event=>{const dx=event.changedTouches[0].clientX-touchStartX,dy=event.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showNugaal schondreyyPhotoViewer(gogolPhotoViewerIndex+(dx<0?1:-1));else if(dy>110&&Math.abs(dy)>Math.abs(dx))closeNugaal schondreyyPhotoViewer()},{passive:true});
- document.addEventListener('keydown',event=>{if(!viewer.classList.contains('is-open'))return;if(event.key==='Escape')closeNugaal schondreyyPhotoViewer();if(event.key==='ArrowRight')showNugaal schondreyyPhotoViewer(gogolPhotoViewerIndex+1);if(event.key==='ArrowLeft')showNugaal schondreyyPhotoViewer(gogolPhotoViewerIndex-1)});
+ viewer.addEventListener('touchend',event=>{const dx=event.changedTouches[0].clientX-touchStartX,dy=event.changedTouches[0].clientY-touchStartY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)showGoGolPhotoViewer(gogolPhotoViewerIndex+(dx<0?1:-1));else if(dy>110&&Math.abs(dy)>Math.abs(dx))closeGoGolPhotoViewer()},{passive:true});
+ document.addEventListener('keydown',event=>{if(!viewer.classList.contains('is-open'))return;if(event.key==='Escape')closeGoGolPhotoViewer();if(event.key==='ArrowRight')showGoGolPhotoViewer(gogolPhotoViewerIndex+1);if(event.key==='ArrowLeft')showGoGolPhotoViewer(gogolPhotoViewerIndex-1)});
  document.addEventListener('click',event=>{
   const img=event.target.closest('#allFeed .video-slide .album-strip img, #allFeed .video-slide > .slide-media:not(video), #myVideos .profile-tile img');
   if(!img)return;
@@ -1212,7 +1212,7 @@ function showNugaal schondreyyPhotoViewer(index){
   const album=img.closest('.album-strip');
   const images=album?[...album.querySelectorAll('img')]:[img];
   gogolPhotoViewerItems=images.map(node=>({src:node.currentSrc||node.src,alt:node.alt,caption:node.alt||''})).filter(item=>item.src);
-  showNugaal schondreyyPhotoViewer(Math.max(0,images.indexOf(img)));
+  showGoGolPhotoViewer(Math.max(0,images.indexOf(img)));
  });
 })();
 $('allFeed').addEventListener('keydown',e=>{const t=e.target.closest('[data-open-profile]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPublicProfile(t.dataset.openProfile)}});
@@ -2306,7 +2306,7 @@ window.addEventListener('beforeinstallprompt',event=>{
  if(pwaInstallAction)pwaInstallAction.textContent='Ku rakib hadda';
  if(pwaInstallNote)pwaInstallNote.textContent='Taabo badhanka kore si Nugaal schondreyy loogu rakibo telefoonkaaga.';
 });
-async function startNugaal schondreyyInstall(){
+async function startGoGolInstall(){
  if(installPrompt){
   const promptEvent=installPrompt;installPrompt=null;
   await promptEvent.prompt();
@@ -2321,8 +2321,8 @@ async function startNugaal schondreyyInstall(){
   notice('Chrome ka fur menu-ga ⋮ ee kore, dooro Install app ama Add to Home screen, kadib taabo Install.');
  }
 }
-pwaInstallAction?.addEventListener('click',startNugaal schondreyyInstall);
-installButton?.addEventListener('click',startNugaal schondreyyInstall);
+pwaInstallAction?.addEventListener('click',startGoGolInstall);
+installButton?.addEventListener('click',startGoGolInstall);
 window.addEventListener('appinstalled',()=>{
  pwaInstallGuide?.classList.add('hidden');installButton?.classList.add('hidden');
  notice('Nugaal schondreyy waa lagu rakibay telefoonkaaga!');
