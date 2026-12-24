@@ -1689,7 +1689,8 @@ chatAttachmentInput.addEventListener('change',async()=>{
   if(uploadError)throw uploadError;
   if(currentUser?.id!==sender||activeChatUser?.id!==recipient||activeChatGroup?.id!==groupId)throw new Error('Wada sheekaysigu wuu isbeddelay. Dib u fur chat-ka.');
   let insertError;
-  if(groupId){
+  if(oneTimeMode){({error:insertError}=await db.rpc('madal_send_one_time_message',{p_recipient_id:recipient||null,p_group_id:groupId||null,p_body:file.name.slice(0,4000),p_media_path:path,p_media_mime_type:file.type}));if(!insertError){oneTimeMode=false;$('oneTimeToggle').setAttribute('aria-pressed','false');$('oneTimeToggle').classList.remove('active');}}
+  else if(groupId){
    ({error:insertError}=await db.from('madal_chat_group_messages').insert({group_id:groupId,sender_id:sender,body:file.name.slice(0,4000),media_path:path,media_mime_type:file.type}));
   }else{
    ({error:insertError}=await db.from('madal_messages').insert({sender_id:sender,recipient_id:recipient,body:file.name.slice(0,4000),media_path:path,media_mime_type:file.type}));
