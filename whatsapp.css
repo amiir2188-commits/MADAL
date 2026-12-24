@@ -186,3 +186,7 @@ main{max-width:760px!important;padding:0 0 calc(72px + env(safe-area-inset-botto
 #messages .inbox-search-card{background:#111b21!important;color:#e9edef!important}
 #messages .inbox-search-card label{color:#cbd5da!important}
 #messages .inbox-search-card input{background:#202c33!important;color:#e9edef!important}
+
+/* Per-message copy action */
+#conversationPanel .message-copy{display:block;margin:5px 0 0 auto;padding:3px 8px;border:1px solid var(--wa-line);border-radius:8px;background:transparent;color:var(--wa-muted);font-size:11px}
+#conversationPanel .message-copy:active{background:var(--wa-panel-2);color:var(--wa-text)}
