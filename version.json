@@ -1,7 +1,7 @@
 {
-  "version": "1.11.32",
+  "version": "1.11.33",
   "name": "Nugaal Secondary Students",
-  "message": "Message privacy, archive, saved items, typing, status and data saver",
+  "message": "Storage usage, chat privacy, disappearing messages and saved chats",
   "updated_at": "2026-12-24",
-  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.32/madal-web.zip"
+  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.33/madal-web.zip"
 }
