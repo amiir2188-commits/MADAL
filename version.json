@@ -1,7 +1,7 @@
 {
-  "version": "1.11.19",
+  "version": "1.11.20",
   "name": "Nugaal Secondary Students",
-  "message": "Nugaal branding cleanup and one-tap install/share page",
+  "message": "Nugaal install prompt and branding release",
   "updated_at": "2026-12-24",
-  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.19/madal-web.zip"
+  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.20/madal-web.zip"
 }
