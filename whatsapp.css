@@ -1,10 +1,10 @@
 /* WhatsApp-inspired conversation experience for Nugaal Secondary Students.
    This stylesheet changes presentation only; existing chat and status handlers remain in use. */
 :root{
-  --wa-bg:#0b141a;
-  --wa-panel:#111b21;
-  --wa-panel-2:#202c33;
-  --wa-line:#26343b;
+  --wa-bg:#000000;
+  --wa-panel:#0b0b0b;
+  --wa-panel-2:#171717;
+  --wa-line:#292929;
   --wa-green:#00a884;
   --wa-text:#e9edef;
   --wa-muted:#8696a0;
