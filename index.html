@@ -2541,6 +2541,7 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
   const user=data?.user;
   if(!user)return;
   window.__nugaalPresenceUser=user.id;
+  if(typeof loadInbox==='function')loadInbox();
   if(presenceChannel)await client.removeChannel(presenceChannel);
   presenceChannel=client.channel('nugaal-live-presence',{config:{presence:{key:user.id}}});
   presenceChannel.on('presence',{event:'sync'},()=>{
