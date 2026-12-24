@@ -71,7 +71,7 @@
     inbox.querySelectorAll('.inbox-conversation[data-pref-ready]').forEach(n=>n.removeAttribute('data-pref-ready'));
     const directRows=[...inbox.querySelectorAll('[data-inbox-user]')];
     for(const openButton of directRows){
-      const id=openButton.dataset.inboxUser,wrap=openButton.closest('.inbox-conversation');if(!wrap)continue;
+      const id=openButton.dataset.inboxUser,wrap=openButton.parentElement?.classList.contains('inbox-conversation')?openButton.parentElement:openButton.closest('div.inbox-conversation');if(!wrap)continue;
       const pref=getPref('direct',id),archived=!!pref.archived_at,pinned=!!pref.pinned_at;
       wrap.style.display=activeInboxFilter==='archived'?!archived:(archived?'none':'');
       if(wrap.dataset.prefReady==='1')continue;
