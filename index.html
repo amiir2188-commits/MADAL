@@ -1465,7 +1465,7 @@ async function openChatGroup(groupId,knownName){
 async function loadGroupConversation(){
  if(!activeChatGroup||!currentUser)return;
  const token=++conversationLoadToken,groupId=activeChatGroup.id,me=currentUser.id;
- const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type,one_time_id').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type,one_time_id,edited_at,expires_at,reply_to_id,forwarded_from_id,deleted_for_everyone_at').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha kooxda lama soo rari karin: '+error.message;return}
  const ids=[...new Set((data||[]).map(m=>m.sender_id))];
@@ -1581,7 +1581,7 @@ async function loadConversation(){
  const token=++conversationLoadToken;
  const me=currentUser.id,other=activeChatUser.id;
  const filter='and(sender_id.eq.'+me+',recipient_id.eq.'+other+'),and(sender_id.eq.'+other+',recipient_id.eq.'+me+')';
- const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,media_path,media_mime_type,one_time_id').or(filter).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,media_path,media_mime_type,one_time_id,edited_at,expires_at,reply_to_id,forwarded_from_id,deleted_for_everyone_at').or(filter).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha lama soo rari karin: '+error.message;return}
  const rendered=await Promise.all((data||[]).slice().reverse().map(async message=>{
