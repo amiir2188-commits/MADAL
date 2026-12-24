@@ -30,6 +30,18 @@
     .nugaal-settings-card button{border:0;border-radius:10px;padding:10px 14px;background:var(--wa-green);color:#fff;font-weight:700}
     .nugaal-status-check{color:#53bdeb;font-size:11px;margin-left:5px}
     .nugaal-message-deleted{font-style:italic;color:var(--wa-muted)}
+    .nugaal-reply-quote{padding:6px 9px;margin:3px 0 7px;border-left:3px solid var(--wa-green);border-radius:6px;background:#ffffff0c;color:var(--wa-muted);font-size:12px;overflow-wrap:anywhere}
+    .nugaal-saved-layer{position:fixed;inset:0;z-index:9800;display:grid;place-items:center;padding:18px;background:#000b}
+    .nugaal-saved-layer.hidden{display:none}
+    .nugaal-saved-panel{width:min(100%,560px);max-height:78dvh;overflow:auto;border:1px solid var(--wa-line);border-radius:18px;background:var(--wa-panel);padding:14px}
+    .nugaal-saved-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .nugaal-saved-head button{width:36px;height:36px;border:0;border-radius:50%;background:var(--wa-panel-2);color:var(--wa-text);font-size:24px}
+    .nugaal-saved-item{padding:10px 2px;border-bottom:1px solid var(--wa-line)}
+    .nugaal-saved-item small{color:var(--wa-muted)}
+    .nugaal-saved-item p{margin:5px 0;overflow-wrap:anywhere}
+    #nugaalSavedMessagesButton{border-radius:50%;width:40px;height:40px;color:var(--wa-green);font-size:21px}
+    .nugaal-setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--wa-line);color:var(--wa-text)}
+    .nugaal-setting-row input{width:22px;height:22px;flex:none;accent-color:var(--wa-green)}
     #messages [data-inbox-filter="archived"]{border:1px solid var(--wa-line)}
   `;
   document.head.append(style);
@@ -114,6 +126,33 @@
     }catch(error){notify(error.message||'Could not update chat settings.')}
     finally{button.disabled=false}
   });
+
+  const inboxHeading=document.querySelector('#messages .inbox-heading');
+  if(inboxHeading&&!$('nugaalSavedMessagesButton')){
+    const savedButton=document.createElement('button');savedButton.id='nugaalSavedMessagesButton';savedButton.type='button';savedButton.title='Saved messages';savedButton.setAttribute('aria-label','Saved messages');savedButton.textContent='★';inboxHeading.append(savedButton);
+    const savedLayer=document.createElement('div');savedLayer.id='nugaalSavedMessagesLayer';savedLayer.className='nugaal-saved-layer hidden';savedLayer.setAttribute('role','dialog');savedLayer.setAttribute('aria-modal','true');savedLayer.innerHTML='<div class="nugaal-saved-panel"><div class="nugaal-saved-head"><strong>Starred messages</strong><button type="button" id="nugaalSavedClose" aria-label="Close">×</button></div><div id="nugaalSavedList" class="nugaal-saved-list">Loading…</div></div>';document.body.append(savedLayer);
+    savedButton.addEventListener('click',async()=>{
+      const uid=me();if(!uid)return notify('Sign in to view saved messages.');
+      savedLayer.classList.remove('hidden');$('nugaalSavedList').textContent='Loading saved messages…';
+      try{
+        const [directStars,groupStars]=await Promise.all([
+          db.from('madal_starred_messages').select('message_id,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100),
+          db.from('madal_starred_group_messages').select('message_id,group_id,created_at').eq('user_id',uid).order('created_at',{ascending:false}).limit(100)
+        ]);
+        if(directStars.error)throw directStars.error;if(groupStars.error)throw groupStars.error;
+        const directIds=(directStars.data||[]).map(x=>x.message_id),groupIds=(groupStars.data||[]).map(x=>x.message_id);
+        const [directMessages,groupMessages]=await Promise.all([
+          directIds.length?db.from('madal_messages').select('id,body,created_at,deleted_for_everyone_at').in('id',directIds):Promise.resolve({data:[],error:null}),
+          groupIds.length?db.from('madal_chat_group_messages').select('id,body,created_at,deleted_for_everyone_at').in('id',groupIds):Promise.resolve({data:[],error:null})
+        ]);
+        if(directMessages.error)throw directMessages.error;if(groupMessages.error)throw groupMessages.error;
+        const rows=[...(directMessages.data||[]).map(x=>({...x,kind:'Chat'})),...(groupMessages.data||[]).map(x=>({...x,kind:'Group'}))].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+        $('nugaalSavedList').innerHTML=rows.map(x=>'<article class="nugaal-saved-item"><small>'+x.kind+' · '+new Date(x.created_at).toLocaleString('en-GB')+'</small><p>'+esc(x.deleted_for_everyone_at?'This message was deleted.':x.body||'Attachment')+'</p></article>').join('')||'<p class="muted">No starred messages yet.</p>';
+      }catch(error){$('nugaalSavedList').textContent=error.message||'Saved messages could not be loaded.'}
+    });
+    $('nugaalSavedClose').addEventListener('click',()=>savedLayer.classList.add('hidden'));
+    savedLayer.addEventListener('click',event=>{if(event.target===savedLayer)savedLayer.classList.add('hidden')});
+  }
 
   const topbar=panel.querySelector('.chat-topbar');
   const tools=document.createElement('div');tools.className='nugaal-chat-tools';tools.innerHTML='<input id="nugaalMessageSearch" type="search" placeholder="Search in this chat" aria-label="Search in this chat"><button id="nugaalSearchButton" type="button">Search</button><select id="nugaalDisappearTimer" aria-label="Disappearing messages"><option value="0">Timer off</option><option value="86400">24 hours</option><option value="604800">7 days</option><option value="7776000">90 days</option></select><button id="nugaalTimerSave" type="button">Save</button>';
