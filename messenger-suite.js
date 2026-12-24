@@ -211,7 +211,7 @@
     const ids=[...list.querySelectorAll('.message-bubble[data-message-id]')].map(x=>x.dataset.messageId);
     if(!ids.length)return;
     const incoming=[...list.querySelectorAll('.message-bubble[data-message-id]:not(.mine)')].map(x=>x.dataset.messageId);
-    if(incoming.length){
+    if(incoming.length&&window.__nugaalReadReceiptsEnabled!==false){
       const now=new Date().toISOString();
       const rows=incoming.map(message_id=>({message_id,group_id:g.id,user_id:uid,delivered_at:now,read_at:now}));
       const {error}=await db.from('madal_group_message_receipts').upsert(rows,{onConflict:'message_id,user_id',ignoreDuplicates:true});
@@ -273,6 +273,7 @@
     window.__nugaalReadReceiptsEnabled=row.read_receipts_enabled;
     window.__nugaalShowOnlineStatus=row.show_online_status;
     window.__nugaalDataSaverEnabled=row.data_saver_enabled;
+    if(typeof savePreference==='function')savePreference('data_saver',row.data_saver_enabled);
     notify('Privacy and data settings saved.');
   }
   const settings=document.getElementById('settings');
