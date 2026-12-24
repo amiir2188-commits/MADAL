@@ -17,7 +17,7 @@
   document.head.append(style);
   const tools=document.createElement("div");
   tools.id="nugaalChatEmojiTools";
-  tools.innerHTML='<button type="button" id="nugaalStickers" aria-label="Stickers" title="Stickers">☺</button><button type="button" id="nugaalFlags" aria-label="Calamo" title="Calamo">🌍</button><div id="nugaalEmojiPicker" role="dialog" aria-label="Stickers iyo calamo"></div>';
+  tools.innerHTML='<button type="button" id="nugaalStickers" aria-label="Stickers" title="Stickers">☺</button><button type="button" id="nugaalFlags" aria-label="Flags" title="Flags">🌍</button><div id="nugaalEmojiPicker" role="dialog" aria-label="Stickers and flags"></div>';
   const attach=document.getElementById("chatAttachmentButton");
   form.insertBefore(tools,attach||form.firstChild);
   const picker=document.getElementById("nugaalEmojiPicker");
@@ -29,7 +29,7 @@
     picker.classList.add("open");
   }
   document.getElementById("nugaalStickers").addEventListener("click",()=>render("Stickers",stickerSet));
-  document.getElementById("nugaalFlags").addEventListener("click",()=>render("Calamada",flagSet));
+  document.getElementById("nugaalFlags").addEventListener("click",()=>render("Flags",flagSet));
   picker.addEventListener("click",event=>{
     const button=event.target.closest("[data-chat-emoji]");if(!button)return;
     const items=JSON.parse(picker.dataset.items||"[]"),emoji=items[Number(button.dataset.chatEmoji)];
