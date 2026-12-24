@@ -14,12 +14,14 @@ on:
     paths:
       - 'index.html'
       - 'gogol-polish.css'
+      - 'whatsapp.css'
       - 'account.html'
       - 'privacy.html'
       - 'community-guidelines.html'
       - 'terms.html'
       - 'update.js'
       - 'live.js'
+      - 'calls.js'
       - 'manifest.webmanifest'
       - 'version.json'
       - 'sw.js'
@@ -34,12 +36,14 @@ on:
     paths:
       - 'index.html'
       - 'gogol-polish.css'
+      - 'whatsapp.css'
       - 'account.html'
       - 'privacy.html'
       - 'community-guidelines.html'
       - 'terms.html'
       - 'update.js'
       - 'live.js'
+      - 'calls.js'
       - 'manifest.webmanifest'
       - 'version.json'
       - 'sw.js'
@@ -53,7 +57,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: madal-android-build
+  group: nugaal-secondary-whatsapp-build
   cancel-in-progress: true
 
 jobs:
@@ -92,7 +96,7 @@ jobs:
           cp icon-foreground.png assets/icon-foreground.png
           cp icon-background.png assets/icon-background.png
           cp splash.png assets/splash.png
-          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js gogol-logo.svg gogol-polish.css www/
+          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js gogol-logo.svg gogol-polish.css whatsapp.css www/
           cp manifest.webmanifest version.json www/ 2>/dev/null || true
           cp sw.js www/ 2>/dev/null || true
           cp -r icons www/ 2>/dev/null || true
@@ -100,7 +104,7 @@ jobs:
           npm install @capacitor/core@8.6.2 @capacitor/android@8.6.2 @capawesome/capacitor-live-update@8.8.1
           npm install --save-dev esbuild@0.28.2
           npm install --save-dev @capacitor/cli@8.6.2 @capacitor/assets@4.0.0 sharp
-          npx cap init GoGol com.madal.app --web-dir www
+          npx cap init "Nugaal Secondary Students" com.madal.app --web-dir www
           node -e "const fs=require('fs');const p=JSON.parse(fs.readFileSync('capacitor.config.json','utf8'));p.plugins={...(p.plugins||{}),LiveUpdate:{autoUpdateStrategy:'none',readyTimeout:10000}};fs.writeFileSync('capacitor.config.json',JSON.stringify(p,null,2));"
           npx cap add android
           node <<'NODE'
@@ -147,6 +151,7 @@ jobs:
       - name: Validate app JavaScript
         run: |
           node --check live.js
+          node --check calls.js
           node <<'NODE'
           const fs = require('fs');
           for (const file of ['index.html', 'account.html']) {
@@ -171,6 +176,7 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           const sw = fs.readFileSync('sw.js', 'utf8');
           if (!fs.existsSync('gogol-polish.css') || !html.includes('href="./gogol-polish.css"')) throw new Error('GoGol visual stylesheet must exist and be linked from index.html');
+          if (!fs.existsSync('whatsapp.css') || !html.includes('href="./whatsapp.css"')) throw new Error('WhatsApp stylesheet must exist and be linked from index.html');
           const migration = fs.readFileSync('supabase/migrations/20261116000300_user_safety_moderation.sql', 'utf8');
           const account = fs.readFileSync('account.html', 'utf8');
           if (!html.includes("const MADAL_VERSION='" + version + "'")) throw new Error('App version does not match version.json');
@@ -209,6 +215,10 @@ jobs:
           const usernameMigration = fs.readFileSync('supabase/migrations/20261117000100_profile_username_conflicts.sql', 'utf8');
           const socialCompatibilityMigration = fs.readFileSync('supabase/migrations/20261117000200_social_client_compatibility.sql', 'utf8');
           const storiesMigration = fs.readFileSync('supabase/migrations/20261116000800_stories.sql', 'utf8');
+          const chatAttachmentsMigration = fs.readFileSync('supabase/migrations/20261224000300_private_chat_attachments.sql', 'utf8');
+          const groupChatsMigration = fs.readFileSync('supabase/migrations/20261224000400_private_group_chats.sql', 'utf8');
+          const directCallsMigration = fs.readFileSync('supabase/migrations/20261224000500_direct_audio_video_calls.sql', 'utf8');
+          const groupCallsMigration = fs.readFileSync('supabase/migrations/20261224000600_group_audio_video_calls.sql', 'utf8');
           const deletionFunction = fs.readFileSync('supabase/functions/delete-account/index.ts', 'utf8');
           const storyCleanupFunction = fs.readFileSync('supabase/functions/cleanup-expired-stories/index.ts', 'utf8');
           const supabaseConfig = fs.readFileSync('supabase/config.toml', 'utf8');
@@ -217,6 +227,30 @@ jobs:
           const liveLimitsMigration = fs.readFileSync('supabase/migrations/20261116001000_live_session_limits.sql', 'utf8');
           const liveGiftsMigration = fs.readFileSync('supabase/migrations/20261117000300_live_gifts_wallet_comments.sql', 'utf8');
           const liveTokenFunction = fs.readFileSync('supabase/functions/live-token/index.ts', 'utf8');
+          for (const marker of ['madal_chat_group_calls', 'madal_start_group_call', 'madal_update_group_call', 'Nugaal group members read group calls']) {
+            if (!groupCallsMigration.includes(marker)) throw new Error('Group call migration is missing: ' + marker);
+          }
+          for (const marker of ['madal_start_group_call', 'madal_update_group_call', 'group_call_id', 'handleGroupIncoming']) {
+            if (!fs.readFileSync('calls.js', 'utf8').includes(marker) && !fs.readFileSync('supabase/functions/call-token/index.ts', 'utf8').includes(marker)) throw new Error('Group call client/token support is missing: ' + marker);
+          }
+          for (const marker of ['madal_direct_calls', 'madal_create_direct_call', 'madal_update_direct_call', 'Nugaal call participants read calls']) {
+            if (!directCallsMigration.includes(marker)) throw new Error('Direct audio/video call migration is missing: ' + marker);
+          }
+          for (const marker of ['id="chatAudioCall"', 'id="chatVideoCall"', 'madal_create_direct_call', 'db.functions.invoke("call-token"', 'madal_update_direct_call']) {
+            if (!html.includes(marker) && !fs.readFileSync('calls.js', 'utf8').includes(marker)) throw new Error('Direct call client is missing: ' + marker);
+          }
+          for (const marker of ['madal_chat_groups', 'madal_chat_group_members', 'madal_chat_group_messages', 'madal_create_chat_group', 'madal_is_chat_group_member']) {
+            if (!groupChatsMigration.includes(marker)) throw new Error('Private group chat migration is missing: ' + marker);
+          }
+          for (const marker of ['id="createGroupToggle"', 'id="chatGroupsList"', 'madal_create_chat_group', "db.from('madal_chat_group_messages').insert", 'async function loadGroupConversation']) {
+            if (!html.includes(marker)) throw new Error('Group chat client feature is missing: ' + marker);
+          }
+          for (const marker of ['madal-chat-files', 'Nugaal chat files readable by participants', 'Nugaal users upload own chat files', 'Nugaal users delete own chat files', 'madal_messages_chat_media_check']) {
+            if (!chatAttachmentsMigration.includes(marker)) throw new Error('Private chat attachment migration is missing: ' + marker);
+          }
+          for (const marker of ['id="chatAttachmentInput"', 'id="chatAttachmentButton"', "db.storage.from('madal-chat-files').upload", "media_path:path,media_mime_type:file.type"]) {
+            if (!html.includes(marker)) throw new Error('Private chat attachment client is missing: ' + marker);
+          }
           if (!html.includes("db.functions.invoke('delete-account')")) throw new Error('Settings must call the secure account-deletion Edge Function');
           if (!deletionMigration.includes('create table if not exists public.madal_account_deletion_requests')) throw new Error('Account-deletion request migration is missing');
           for (const marker of ['authClient.auth.getUser()', 'SUPABASE_SERVICE_ROLE_KEY', 'admin.auth.admin.deleteUser(userId, false)', 'madal-media', 'madal-avatars']) {
@@ -255,6 +289,7 @@ jobs:
             if (!liveTokenFunction.includes(marker)) throw new Error('GoGol LIVE token security is missing: ' + marker);
           }
           if (!supabaseConfig.includes('[functions.live-token]') || !supabaseConfig.includes('verify_jwt = true')) throw new Error('GoGol LIVE token function must require JWT verification');
+          if (!supabaseConfig.includes('[functions.call-token]') || !supabaseConfig.includes('verify_jwt = true')) throw new Error('Direct call token function must require JWT verification');
           console.log('GoGol version, safety migrations, account deletion, Stories, LIVE, controls and accessibility labels are consistent.');
           NODE
 
@@ -326,7 +361,7 @@ jobs:
           test -s "$APK"
           "$AAPT" dump badging "$APK" | grep "package: name='com.madal.app'"
           "$APKSIGNER" verify --verbose "$APK"
-          unzip -l madal-web.zip | grep -E 'index.html|account.html|privacy.html|community-guidelines.html|terms.html|update.js|version.json|live.js|gogol-logo.svg|gogol-polish.css'
+          unzip -l madal-web.zip | grep -E 'index.html|account.html|privacy.html|community-guidelines.html|terms.html|update.js|version.json|live.js|calls.js|gogol-logo.svg|gogol-polish.css|whatsapp.css'
 
       - name: Read MADAL version
         id: version
