@@ -1489,7 +1489,7 @@ async function loadGroupConversation(){
   }
   const deleted=m.deleted_for_everyone_at?'<p class="nugaal-message-deleted">This message was deleted.</p>':(m.media_path?'':'<p>'+escapeHtml(m.body)+'</p>');
   const forwarded=m.forwarded_from_id?'<small class="muted">↪ Forwarded</small>':'';
-  return '<div class="message-bubble '+(mine?'mine':'')+'" data-message-id="'+escapeHtml(m.id)+'" data-message-kind="group"><strong>'+(mine?'You':'@'+escapeHtml(profile?.username||'member'))+'</strong>'+forwarded+media+deleted+'<small>'+new Date(m.created_at).toLocaleString('en-GB')+(m.edited_at?' · edited':'')+'</small></div>';
+  return '<div class="message-bubble '+(mine?'mine':'')+'" data-message-id="'+escapeHtml(m.id)+'" data-message-kind="group" data-reply-to-id="'+escapeHtml(m.reply_to_id||'')+'"><strong>'+(mine?'You':'@'+escapeHtml(profile?.username||'member'))+'</strong>'+forwarded+media+deleted+'<small>'+new Date(m.created_at).toLocaleString('en-GB')+(m.edited_at?' · edited':'')+'</small></div>';
  });
  const rendered=await Promise.all(html);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId)return;
@@ -1609,7 +1609,7 @@ async function loadConversation(){
   const deleteAction='';
   const delivery=mine?'<small class="nugaal-status-check">'+(message.read_at?'✓✓ Seen':message.delivered_at?'✓✓ Delivered':'✓ Sent')+'</small>':'';
   const forwarded=message.forwarded_from_id?'<small class="muted">↪ Forwarded</small>':'';
-  return '<div class="message-bubble '+(mine?'mine':'')+'" data-message-id="'+escapeHtml(message.id)+'" data-message-kind="direct"><strong>'+(mine?'You':'@'+escapeHtml(activeChatUser.username))+'</strong>'+forwarded+body+mediaHtml+copyAction+deleteAction+'<small>'+new Date(message.created_at).toLocaleString('en-GB')+(message.edited_at?' · edited':'')+'</small>'+delivery+'</div>';
+  return '<div class="message-bubble '+(mine?'mine':'')+'" data-message-id="'+escapeHtml(message.id)+'" data-message-kind="direct" data-reply-to-id="'+escapeHtml(message.reply_to_id||'')+'"><strong>'+(mine?'You':'@'+escapeHtml(activeChatUser.username))+'</strong>'+forwarded+body+mediaHtml+copyAction+deleteAction+'<small>'+new Date(message.created_at).toLocaleString('en-GB')+(message.edited_at?' · edited':'')+'</small>'+delivery+'</div>';
  }));
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
