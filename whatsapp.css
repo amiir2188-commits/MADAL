@@ -235,3 +235,8 @@ html,body,main,#messages,#conversationPanel:not(.hidden),#conversationPanel .mes
 #storyViewer:not(.hidden){display:flex!important}
 #storyViewer .story-viewer-panel{background:#080808!important;color:#f1f3f4!important}
 #storyViewer .story-viewer-head,#storyViewer .story-viewer-actions{color:#f1f3f4!important}
+
+/* Final messenger controls and call surfaces. */
+#nugaalCallLayer,#nugaalGroupCallLayer{background:#000!important}
+.nugaal-load-media{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--wa-line);border-radius:12px;background:var(--wa-panel-2);color:var(--wa-text);font-size:12px}
+.nugaal-load-media:active{background:var(--wa-green);color:#fff}
