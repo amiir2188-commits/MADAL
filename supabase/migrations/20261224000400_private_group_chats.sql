@@ -130,4 +130,18 @@ revoke all on function public.madal_add_chat_group_member(uuid,uuid) from public
 grant execute on function public.madal_create_chat_group(text,uuid[]) to authenticated;
 grant execute on function public.madal_add_chat_group_member(uuid,uuid) to authenticated;
 
+do $$
+begin
+  if exists (select 1 from pg_publication where pubname='supabase_realtime')
+     and not exists (
+       select 1 from pg_publication_tables
+       where pubname='supabase_realtime'
+         and schemaname='public'
+         and tablename='madal_chat_group_messages'
+     ) then
+    alter publication supabase_realtime add table public.madal_chat_group_messages;
+  end if;
+end;
+$$;
+
 commit;
