@@ -160,6 +160,13 @@
       .on("postgres_changes",{event:"UPDATE",schema:"public",table:"madal_direct_calls",filter:"callee_id=eq."+userId},payload=>{
         const call=payload.new;
         if(currentCall?.id===call.id&&["ended","missed"].includes(call.status))finishLocal("Qofka kale ayaa dhammeeyey wicitaanka.");
+        if(incomingCall?.id===call.id&&["ended","missed"].includes(call.status)){
+          incomingCall=null;
+          el("nugaalCallStage").replaceChildren();
+          status("Wicitaanku waa la joojiyey.");
+          actions('<button type="button" id="nugaalCallClose">Xir</button>');
+          el("nugaalCallClose").onclick=hide;
+        }
       })
       .on("postgres_changes",{event:"INSERT",schema:"public",table:"madal_chat_group_calls"},payload=>handleGroupIncoming(payload.new))
       .on("postgres_changes",{event:"UPDATE",schema:"public",table:"madal_chat_group_calls"},payload=>{
