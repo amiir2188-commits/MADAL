@@ -1486,7 +1486,7 @@ async function loadGroupConversation(){
  });
  const rendered=await Promise.all(html);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId)return;
- $('messageList').innerHTML=html||'<p class="muted">Kooxdu waa cusub tahay. Dir fariinta koowaad.</p>';
+ $('messageList').innerHTML=rendered.join('')||'<p class="muted">Kooxdu waa cusub tahay. Dir fariinta koowaad.</p>';
  $('messageList').scrollTop=$('messageList').scrollHeight;
 }
 async function loadInbox(){
