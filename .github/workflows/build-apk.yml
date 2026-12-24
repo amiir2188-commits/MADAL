@@ -218,6 +218,7 @@ jobs:
           const chatAttachmentsMigration = fs.readFileSync('supabase/migrations/20261224000300_private_chat_attachments.sql', 'utf8');
           const groupChatsMigration = fs.readFileSync('supabase/migrations/20261224000400_private_group_chats.sql', 'utf8');
           const directCallsMigration = fs.readFileSync('supabase/migrations/20261224000500_direct_audio_video_calls.sql', 'utf8');
+          const groupCallsMigration = fs.readFileSync('supabase/migrations/20261224000600_group_audio_video_calls.sql', 'utf8');
           const deletionFunction = fs.readFileSync('supabase/functions/delete-account/index.ts', 'utf8');
           const storyCleanupFunction = fs.readFileSync('supabase/functions/cleanup-expired-stories/index.ts', 'utf8');
           const supabaseConfig = fs.readFileSync('supabase/config.toml', 'utf8');
@@ -226,6 +227,12 @@ jobs:
           const liveLimitsMigration = fs.readFileSync('supabase/migrations/20261116001000_live_session_limits.sql', 'utf8');
           const liveGiftsMigration = fs.readFileSync('supabase/migrations/20261117000300_live_gifts_wallet_comments.sql', 'utf8');
           const liveTokenFunction = fs.readFileSync('supabase/functions/live-token/index.ts', 'utf8');
+          for (const marker of ['madal_chat_group_calls', 'madal_start_group_call', 'madal_update_group_call', 'Nugaal group members read group calls']) {
+            if (!groupCallsMigration.includes(marker)) throw new Error('Group call migration is missing: ' + marker);
+          }
+          for (const marker of ['madal_start_group_call', 'madal_update_group_call', 'group_call_id', 'handleGroupIncoming']) {
+            if (!fs.readFileSync('calls.js', 'utf8').includes(marker) && !fs.readFileSync('supabase/functions/call-token/index.ts', 'utf8').includes(marker)) throw new Error('Group call client/token support is missing: ' + marker);
+          }
           for (const marker of ['madal_direct_calls', 'madal_create_direct_call', 'madal_update_direct_call', 'Nugaal call participants read calls']) {
             if (!directCallsMigration.includes(marker)) throw new Error('Direct audio/video call migration is missing: ' + marker);
           }
