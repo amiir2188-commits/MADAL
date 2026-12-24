@@ -567,6 +567,61 @@ body{padding-bottom:var(--gogol-bottom-nav-height)}
  .bottom button svg{width:23px;height:23px}
 }
 
+
+/* WhatsApp-inspired Nugaal messenger visual pass — keeps existing chat logic intact */
+:root{--wa-green:#00a884;--wa-green-deep:#005c4b;--wa-bg:#0b141a;--wa-panel:#111b21;--wa-panel2:#202c33;--wa-line:#26343d;--wa-muted:#8696a0}
+#messages{background:var(--wa-bg)!important;color:#e9edef!important;padding:0 14px 22px!important;min-height:calc(100dvh - 70px)}
+#messages .inbox-heading{position:sticky;top:0;z-index:40;margin:0 -14px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:var(--wa-panel);border-bottom:1px solid var(--wa-line);gap:10px}
+#messages .inbox-heading h2{font-size:22px;font-weight:750;letter-spacing:-.3px;color:#e9edef}
+#messages .inbox-heading button{width:40px;height:40px;border-radius:50%;color:#d1d7db;font-size:23px}
+#messages .inbox-heading button:active{background:#26343d}
+#messages .inbox-story-row{margin:0 -14px;padding:13px 14px 12px;background:var(--wa-panel);gap:16px}
+#messages .profile-story{flex-basis:74px;gap:5px;color:#e9edef}
+#messages .story-ring{width:62px;height:62px;border:2px solid var(--wa-green)!important;background:#202c33!important}
+#messages .profile-story:nth-child(2) .story-ring,#messages .profile-story:nth-child(3) .story-ring{border-color:#8696a0!important}
+#messages .profile-story strong{font-size:11px;font-weight:550;color:#c7d0d5}
+#messages .story-tray{margin:0 -14px;padding:8px 14px 12px;background:var(--wa-panel);border-bottom:1px solid var(--wa-line)}
+#messages .story-chip .story-ring{border-color:var(--wa-green)}
+#messages .inbox-filters{margin:0 -14px;padding:10px 14px 12px;background:var(--wa-panel);border-bottom:1px solid var(--wa-line);gap:8px}
+#messages .inbox-filters button{border:1px solid #34434b;border-radius:20px;background:#202c33;color:#cbd5da;padding:7px 13px;font-size:12px;font-weight:600}
+#messages .inbox-filters button.active{background:#064e43;border-color:#064e43;color:#d9fdd3}
+#messages .chat-groups-section{padding:12px 0 4px;color:#e9edef}
+#messages .chat-groups-section h3{font-size:13px;color:#8696a0;font-weight:650;margin:4px 0 8px}
+#messages .inbox-conversations{gap:0;margin:0 -14px 12px}
+#messages .inbox-conversation{min-height:76px;padding:10px 14px;border-bottom:1px solid #202c33;background:transparent;gap:12px}
+#messages .inbox-conversation:active{background:#202c33}
+#messages .inbox-person-avatar{width:52px;height:52px;border:0;background:#26343d;color:#e9edef}
+#messages .inbox-person-avatar.is-online:after{border-color:var(--wa-bg)}
+#messages .inbox-conversation-copy strong{font-size:15px;font-weight:650;color:#e9edef}
+#messages .inbox-conversation-copy small{font-size:13px;color:#8696a0;margin-top:4px}
+#messages .inbox-conversation-meta{font-size:11px;color:#8696a0}
+#messages .inbox-unread-dot{background:var(--wa-green);width:9px;height:9px}
+#messages .inbox-star{color:#8696a0}
+#messages .inbox-empty{color:#8696a0}
+#messages .inbox-activity{margin:8px 0;padding:12px 4px;border-bottom:1px solid var(--wa-line);color:#e9edef}
+#messages .inbox-activity-icon{width:46px;height:46px;background:#075e54;color:#d9fdd3;border-radius:50%;font-size:22px}
+#messages .inbox-activity small{color:#8696a0}
+#messages .inbox-search-card{margin:12px 0;padding:14px;border:1px solid var(--wa-line);border-radius:14px;background:var(--wa-panel)}
+#messages input,#messages textarea,#messages select{background:#202c33!important;border:1px solid #34434b!important;color:#e9edef!important}
+#messages .primary,#messages .tabs button.active{background:var(--wa-green)!important;color:#062b24!important;border:0!important}
+#messages .secondary,#messages .action{background:#202c33!important;border:1px solid #34434b!important;color:#d1d7db!important}
+#conversationPanel:not(.hidden){background:var(--wa-bg)!important}
+#conversationPanel .chat-topbar{background:var(--wa-panel)!important;border-bottom:1px solid var(--wa-line)!important}
+#conversationPanel .chat-topbar>button{color:#d1d7db!important}
+#conversationPanel .chat-contact-mark{background:#26343d!important;border:0!important;color:#d9fdd3!important}
+#conversationPanel .chat-contact-copy small{color:#8696a0!important}
+#conversationPanel .message-list{background-color:var(--wa-bg)!important;background-image:radial-gradient(#ffffff08 .7px,transparent .7px)!important;background-size:12px 12px!important}
+#conversationPanel .message-bubble{background:#202c33!important;color:#e9edef!important;border-radius:4px 14px 14px 14px!important}
+#conversationPanel .message-bubble.mine{background:#005c4b!important;color:#e9edef!important;border-radius:14px 4px 14px 14px!important}
+#conversationPanel .message-bubble small{color:#c4d8d2!important}
+#conversationPanel .chat-composer{background:var(--wa-panel)!important;border-top:1px solid var(--wa-line)!important}
+#conversationPanel .chat-composer textarea{background:#202c33!important;border:0!important;border-radius:24px!important;color:#e9edef!important}
+#conversationPanel .chat-composer button{background:var(--wa-green)!important;color:#062b24!important}
+.bottom{background:var(--wa-panel)!important;border-top:1px solid var(--wa-line)!important}
+.bottom button{color:#8696a0!important}
+.bottom button.active,.bottom button.active svg{color:var(--wa-green)!important;stroke:var(--wa-green)!important;filter:none!important}
+@media(max-width:480px){#messages{padding-left:12px!important;padding-right:12px!important}#messages .inbox-heading{margin-left:-12px;margin-right:-12px;padding-left:14px;padding-right:14px}#messages .inbox-story-row,#messages .inbox-filters,#messages .story-tray,#messages .inbox-conversations{margin-left:-12px;margin-right:-12px}#messages .inbox-story-row,#messages .inbox-filters,#messages .story-tray{padding-left:12px;padding-right:12px}}
+
 </style>
 
 <style id="gogol-tiktok-reference-refresh">
