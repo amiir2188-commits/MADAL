@@ -226,3 +226,12 @@ html,body,main,#messages,#conversationPanel:not(.hidden),#conversationPanel .mes
 #conversationPanel .message-bubble{background:#151515!important}
 #conversationPanel .message-bubble.mine{background:#064e40!important}
 #conversationPanel .chat-composer textarea{background:#171717!important}
+
+/* WhatsApp-style Status row, reusing the existing 24-hour status service. */
+#messages .inbox-story-row{display:flex!important;gap:12px!important;padding:10px 12px!important;background:#000!important}
+#messages .inbox-story-row .profile-story.create-story{display:flex!important}
+#messages .inbox-story-row .profile-story:not(.create-story){display:none!important}
+#messages .story-tray{display:flex!important;gap:12px!important;overflow-x:auto!important;padding:8px 12px 12px!important;background:#000!important}
+#storyViewer:not(.hidden){display:flex!important}
+#storyViewer .story-viewer-panel{background:#080808!important;color:#f1f3f4!important}
+#storyViewer .story-viewer-head,#storyViewer .story-viewer-actions{color:#f1f3f4!important}
