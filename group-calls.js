@@ -117,7 +117,7 @@
       if(choice==="audio"||choice==="video")startCall(choice);
     };
     const video=document.getElementById("chatVideoCall");top.insertBefore(button,video||null);
-    const sync=()=>{button.classList.toggle("hidden",!groupId())};
+    const sync=()=>{const inGroup=!!groupId();button.classList.toggle("hidden",!inGroup);document.getElementById("chatAudioCall")?.classList.toggle("hidden",inGroup);document.getElementById("chatVideoCall")?.classList.toggle("hidden",inGroup)};
     new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:["data-group-id"]});sync();
   }
   function subscribe(){
