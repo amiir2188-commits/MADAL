@@ -375,7 +375,7 @@ jobs:
           set -euo pipefail
           TAG="v${{ steps.version.outputs.version }}"
           if git rev-parse --verify "refs/tags/$TAG" >/dev/null 2>&1; then
-            if ! git diff --quiet "$TAG"...HEAD -- index.html account.html privacy.html community-guidelines.html terms.html update.js live.js manifest.webmanifest sw.js gogol-logo.svg gogol-polish.css; then
+            if ! git diff --quiet "$TAG"...HEAD -- index.html download.html account.html privacy.html community-guidelines.html terms.html update.js live.js manifest.webmanifest sw.js gogol-logo.svg gogol-polish.css; then
               echo "Client files changed but version.json was not bumped. Increase the app version before publishing."
               exit 1
             fi
