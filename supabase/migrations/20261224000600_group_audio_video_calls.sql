@@ -13,6 +13,8 @@ create table if not exists public.madal_chat_group_calls (
 );
 create index if not exists madal_chat_group_calls_group_recent_idx
   on public.madal_chat_group_calls(group_id,created_at desc);
+create unique index if not exists madal_chat_group_calls_one_active_per_group_idx
+  on public.madal_chat_group_calls(group_id) where status in ('ringing','active');
 alter table public.madal_chat_group_calls enable row level security;
 revoke all on public.madal_chat_group_calls from anon,authenticated;
 grant select on public.madal_chat_group_calls to authenticated;
