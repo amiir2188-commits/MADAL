@@ -158,12 +158,22 @@
         const {data:profile,error:profileError} = await db.from('madal_profiles').select('id,username').eq('username',username.trim().replace(/^@/,'')).maybeSingle();
         if (profileError) throw profileError;
         if (!profile) throw new Error('User not found.');
-        const text = bubble.querySelector('p')?.textContent || '';
-        if (!text) throw new Error('Only text messages can be forwarded right now.');
-        const {error} = await db.from('madal_messages').insert({
-          sender_id:userId,recipient_id:profile.id,body:text,forwarded_from_id:kind==='direct'?id:null
-        });
-        if (error) throw error;
+        const sourceTable=kind==='group'?'madal_chat_group_messages':'madal_messages';
+        const {data:source,error:sourceError}=await db.from(sourceTable).select('body,media_path,media_mime_type').eq('id',id).maybeSingle();
+        if(sourceError)throw sourceError;
+        if(!source)throw new Error('The original message is no longer available.');
+        let copiedPath=null;
+        const row={sender_id:userId,recipient_id:profile.id,body:source.body||'',forwarded_from_id:kind==='direct'?id:null};
+        if(source.media_path){
+          const bucket=String(source.media_mime_type||'').startsWith('audio/')?'madal-voice-notes':'madal-chat-files';
+          const filename=String(source.media_path).split('/').pop().replace(/[^a-zA-Z0-9._-]/g,'_');
+          copiedPath=userId+'/messages/'+Date.now()+'-forwarded-'+filename;
+          const {error:copyError}=await db.storage.from(bucket).copy(source.media_path,copiedPath);
+          if(copyError)throw copyError;
+          row.media_path=copiedPath;row.media_mime_type=source.media_mime_type;
+        }
+        const {error}=await db.from('madal_messages').insert(row);
+        if(error){if(copiedPath){const bucket=String(source.media_mime_type||'').startsWith('audio/')?'madal-voice-notes':'madal-chat-files';await db.storage.from(bucket).remove([copiedPath]).catch(()=>{})}throw error}
         notify('Message forwarded.');
       }
     } catch(error) {
