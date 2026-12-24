@@ -96,7 +96,7 @@ jobs:
           cp icon-foreground.png assets/icon-foreground.png
           cp icon-background.png assets/icon-background.png
           cp splash.png assets/splash.png
-          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js gogol-logo.svg gogol-polish.css whatsapp.css www/
+          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js gogol-logo.svg gogol-polish.css whatsapp.css www/
           cp manifest.webmanifest version.json www/ 2>/dev/null || true
           cp sw.js www/ 2>/dev/null || true
           cp -r icons www/ 2>/dev/null || true
@@ -152,6 +152,7 @@ jobs:
         run: |
           node --check live.js
           node --check calls.js
+          node --check group-calls.js
           node <<'NODE'
           const fs = require('fs');
           for (const file of ['index.html', 'account.html']) {
@@ -223,13 +224,17 @@ jobs:
           const storyCleanupFunction = fs.readFileSync('supabase/functions/cleanup-expired-stories/index.ts', 'utf8');
           const supabaseConfig = fs.readFileSync('supabase/config.toml', 'utf8');
           const liveClient = fs.readFileSync('live.js', 'utf8');
+          const groupCallClient = fs.readFileSync('group-calls.js', 'utf8');
           const liveMigration = fs.readFileSync('supabase/migrations/20261116000900_live_streaming.sql', 'utf8');
           const liveLimitsMigration = fs.readFileSync('supabase/migrations/20261116001000_live_session_limits.sql', 'utf8');
           const liveGiftsMigration = fs.readFileSync('supabase/migrations/20261117000300_live_gifts_wallet_comments.sql', 'utf8');
           const liveTokenFunction = fs.readFileSync('supabase/functions/live-token/index.ts', 'utf8');
-          // Keep historical group-call schema intact; group-call UI/client stays disabled by product scope.
+          // Group audio/video calls are enabled for members of private chat groups.
           for (const marker of ['madal_chat_group_calls', 'madal_start_group_call', 'madal_update_group_call', 'Nugaal group members read group calls']) {
             if (!groupCallsMigration.includes(marker)) throw new Error('Group call migration is missing: ' + marker);
+          }
+          for (const marker of ['madal_start_group_call', 'madal_update_group_call', 'group_call_id', 'madal_chat_group_calls', 'setCameraEnabled', 'setMicrophoneEnabled']) {
+            if (!groupCallClient.includes(marker) && !fs.readFileSync('supabase/functions/call-token/index.ts', 'utf8').includes(marker)) throw new Error('Group call client/token support is missing: ' + marker);
           }
           for (const marker of ['madal_direct_calls', 'madal_create_direct_call', 'madal_update_direct_call', 'Nugaal call participants read calls']) {
             if (!directCallsMigration.includes(marker)) throw new Error('Direct audio/video call migration is missing: ' + marker);
@@ -346,7 +351,7 @@ jobs:
           test -s "$APK"
           "$AAPT" dump badging "$APK" | grep "package: name='com.madal.app'"
           "$APKSIGNER" verify --verbose "$APK"
-          unzip -l madal-web.zip | grep -E 'index.html|account.html|privacy.html|community-guidelines.html|terms.html|update.js|version.json|live.js|calls.js|gogol-logo.svg|gogol-polish.css|whatsapp.css'
+          unzip -l madal-web.zip | grep -E 'index.html|account.html|privacy.html|community-guidelines.html|terms.html|update.js|version.json|live.js|calls.js|group-calls.js|gogol-logo.svg|gogol-polish.css|whatsapp.css'
 
       - name: Read MADAL version
         id: version
