@@ -820,7 +820,7 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 <div class="row"><input id="messageSearch" placeholder="Tusaale: amiir01" aria-label="Raadi fariimaha ama dadka"><button id="searchUsers" class="secondary" type="button">Raadi</button></div>
 <div id="userResults" class="muted small">Search for someone to start a conversation.</div>
 <div id="conversationPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Wada sheekaysi">
-<div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small id="conversationStreak" aria-live="polite">🔥 Streak-ka wada sheekaysiga</small></div><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
+<div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small id="conversationStreak" aria-live="polite">🔥 Streak-ka wada sheekaysiga</small></div><button id="chatAudioCall" type="button" aria-label="Wicitaan cod" title="Wicitaan cod">☎</button><button id="chatVideoCall" type="button" aria-label="Wicitaan muuqaal" title="Wicitaan muuqaal">▣</button><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
 <div id="messageList" class="message-list" aria-live="polite"></div>
 <div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><input id="chatAttachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden aria-label="Dooro lifaaq"><form id="messageForm" class="comment-form chat-composer"><button id="chatAttachmentButton" class="secondary chat-attach-button" type="button" aria-label="Ku lifaaq sawir, muuqaal ama dukumenti" title="Lifaaq">＋</button><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
 </div>
@@ -1353,7 +1353,7 @@ $('userResults').addEventListener('click',e=>{
  const button=e.target.closest('[data-chat-user]');if(button)openConversation(button.dataset.chatUser);
 });
 $('closeConversation').addEventListener('click',()=>{
- conversationOpenToken++;conversationLoadToken++;activeChatUser=null;activeChatGroup=null;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').classList.add('hidden');
+ conversationOpenToken++;conversationLoadToken++;activeChatUser=null;activeChatGroup=null;$('conversationPanel').dataset.peerId='';$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').classList.add('hidden');
  if(chatChannel){db.removeChannel(chatChannel);chatChannel=null}
 });
 
@@ -1448,7 +1448,7 @@ async function openChatGroup(groupId,knownName){
  const me=currentUser.id;
  const {data:group,error}=await db.from('madal_chat_groups').select('id,name').eq('id',groupId).maybeSingle();
  if(error||!group){notice('Kooxdan lama heli karo.');return}
- activeChatGroup=group;activeChatUser=null;conversationLoadToken++;
+ activeChatGroup=group;activeChatUser=null;conversationLoadToken++;$('conversationPanel').dataset.peerId='';$('chatAudioCall').classList.add('hidden');$('chatVideoCall').classList.add('hidden');
  $('conversationTitle').textContent=group.name||knownName||'Koox';
  $('conversationStreak').classList.add('hidden');
  $('chatAttachmentButton').classList.add('hidden');$('voiceRecordButton').classList.add('hidden');
@@ -1549,7 +1549,7 @@ async function openConversation(userId){
  const {data:user,error}=await db.from('madal_profiles').select('id,username,display_name').eq('id',userId).maybeSingle();
  if(openToken!==conversationOpenToken||currentUser?.id!==me)return;
  if(error||!user){notice('Akoonka lama helin.');return}
- activeChatUser=user;activeChatGroup=null;conversationLoadToken++;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');
+ activeChatUser=user;activeChatGroup=null;conversationLoadToken++;$('conversationStreak').classList.remove('hidden');$('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');$('conversationPanel').dataset.peerId=user.id;$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');
  $('conversationTitle').textContent='@'+user.username;
  $('conversationPanel').classList.remove('hidden');
  await loadConversation();
@@ -2497,6 +2497,7 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
 </script>
 <script type="module" src="./update.js"></script>
 <script type="module" src="./live.js"></script>
+<script src="./calls.js"></script>
 
 <script id="gogol-profile-first-visit-logic">
 (function(){
