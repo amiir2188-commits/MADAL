@@ -34,9 +34,10 @@
         ['reply','Reply'],
         ['forward','Forward'],
         ['star','☆ Star'],
-        ['react','React']
+        ['react','React'],
+        ['copy','Copy']
       ];
-      if (mine) actions.splice(2,0,['edit','Edit']);
+      if (mine) actions.splice(2,0,['edit','Edit'],['delete','Delete for everyone']);
       for (const [action,label] of actions) {
         const button = document.createElement('button');
         button.type = 'button';
@@ -94,6 +95,20 @@
         const stamp = bubble.querySelector('small');
         if (stamp && !stamp.textContent.includes('edited')) stamp.textContent += ' · edited';
         notify('Message updated.');
+      } else if (action === 'copy') {
+        const text = bubble.querySelector('p')?.textContent || '';
+        if (!text) throw new Error('There is no text to copy.');
+        await navigator.clipboard.writeText(text);
+        notify('Message copied.');
+      } else if (action === 'delete') {
+        if (!bubble.classList.contains('mine')) return;
+        if (!window.confirm('Delete this message for everyone?')) return;
+        const table = kind === 'group' ? 'madal_chat_group_messages' : 'madal_messages';
+        const {error} = await db.from(table).update({body:'',deleted_for_everyone_at:new Date().toISOString()}).eq('id',id).eq('sender_id',userId);
+        if (error) throw error;
+        bubble.querySelectorAll('p,a,video,audio').forEach(node=>node.remove());
+        const deleted=document.createElement('p');deleted.className='nugaal-message-deleted';deleted.textContent='This message was deleted.';bubble.insertBefore(deleted,bubble.querySelector('.nugaal-message-tools'));
+        notify('Message deleted for everyone.');
       } else if (action === 'star') {
         const table = kind === 'group' ? 'madal_starred_group_messages' : 'madal_starred_messages';
         let q = db.from(table).select('message_id').eq('user_id',userId).eq('message_id',id);
@@ -133,9 +148,10 @@
         const {data:profile,error:profileError} = await db.from('madal_profiles').select('id,username').eq('username',username.trim().replace(/^@/,'')).maybeSingle();
         if (profileError) throw profileError;
         if (!profile) throw new Error('User not found.');
-        const text = bubble.querySelector('p')?.textContent || '[Attachment or media message]';
+        const text = bubble.querySelector('p')?.textContent || '';
+        if (!text) throw new Error('Only text messages can be forwarded right now.');
         const {error} = await db.from('madal_messages').insert({
-          sender_id:userId,recipient_id:profile.id,body:text,forwarded_from_id:id
+          sender_id:userId,recipient_id:profile.id,body:text,forwarded_from_id:kind==='direct'?id:null
         });
         if (error) throw error;
         notify('Message forwarded.');
