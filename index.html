@@ -822,7 +822,7 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 <div id="conversationPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Wada sheekaysi">
 <div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small id="conversationStreak" aria-live="polite">🔥 Streak-ka wada sheekaysiga</small></div><button id="chatAudioCall" type="button" aria-label="Wicitaan cod" title="Wicitaan cod">☎</button><button id="chatVideoCall" type="button" aria-label="Wicitaan muuqaal" title="Wicitaan muuqaal">▣</button><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
 <div id="messageList" class="message-list" aria-live="polite"></div>
-<div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><input id="chatAttachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden aria-label="Dooro lifaaq"><form id="messageForm" class="comment-form chat-composer"><button id="chatAttachmentButton" class="secondary chat-attach-button" type="button" aria-label="Ku lifaaq sawir, muuqaal ama dukumenti" title="Lifaaq">＋</button><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
+<div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><input id="chatAttachmentInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime,application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden aria-label="Dooro lifaaq"><form id="messageForm" class="comment-form chat-composer"><button id="chatAttachmentButton" class="secondary chat-attach-button" type="button" aria-label="Ku lifaaq sawir, muuqaal ama dukumenti" title="Lifaaq">＋</button><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><button id="oneTimeToggle" class="secondary" type="button" aria-pressed="false" title="Fariin hal mar ah">1×</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
 </div>
 </div>
 </section>
@@ -1464,7 +1464,7 @@ async function openChatGroup(groupId,knownName){
 async function loadGroupConversation(){
  if(!activeChatGroup||!currentUser)return;
  const token=++conversationLoadToken,groupId=activeChatGroup.id,me=currentUser.id;
- const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_chat_group_messages').select('id,group_id,sender_id,body,created_at,media_path,media_mime_type,one_time_id').eq('group_id',groupId).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatGroup?.id!==groupId||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha kooxda lama soo rari karin: '+error.message;return}
  const ids=[...new Set((data||[]).map(m=>m.sender_id))];
@@ -1578,7 +1578,7 @@ async function loadConversation(){
  const token=++conversationLoadToken;
  const me=currentUser.id,other=activeChatUser.id;
  const filter='and(sender_id.eq.'+me+',recipient_id.eq.'+other+'),and(sender_id.eq.'+other+',recipient_id.eq.'+me+')';
- const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,media_path,media_mime_type').or(filter).order('created_at',{ascending:false}).limit(300);
+ const {data,error}=await db.from('madal_messages').select('id,sender_id,recipient_id,body,created_at,read_at,media_path,media_mime_type,one_time_id').or(filter).order('created_at',{ascending:false}).limit(300);
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  if(error){$('messageList').textContent='Fariimaha lama soo rari karin: '+error.message;return}
  const rendered=await Promise.all((data||[]).slice().reverse().map(async message=>{
@@ -1633,6 +1633,8 @@ $('messageList').addEventListener('click',async event=>{
  try{await navigator.clipboard.writeText(copyButton.dataset.copyMessage||'');notice('Fariinta waa la nuqulay.')}
  catch(_){notice('Nuqulku ma shaqayn. Isku day mar kale.')}
 });
+let oneTimeMode=false;
+$('oneTimeToggle').addEventListener('click',()=>{oneTimeMode=!oneTimeMode;$('oneTimeToggle').setAttribute('aria-pressed',String(oneTimeMode));$('oneTimeToggle').classList.toggle('active',oneTimeMode);notice(oneTimeMode?'Fariinta xigta waa hal mar oo keliya.':'One-time waa la damiyey.');});
 const chatAttachmentInput=$('chatAttachmentInput');
 $('chatAttachmentButton').addEventListener('click',()=>{
  if(!currentUser){location.href='./account.html';return}
