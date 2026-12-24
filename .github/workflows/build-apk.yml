@@ -57,7 +57,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: madal-android-build
+  group: nugaal-secondary-whatsapp-build
   cancel-in-progress: true
 
 jobs:
