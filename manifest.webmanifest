@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Nugaal Secondary Students",
   "short_name": "Nugaal Students",
-  "description": "A private messenger for Nugaal students with chats, groups, voice notes, file sharing, and audio or video calls.",
+  "description": "A messenger for Nugaal students with private chats, groups, 24-hour Status updates, disappearing messages, voice notes, file sharing, and voice or video calls.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
