@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="so">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
-<title>Nugaal Secondary Students - Isdiiwaangeli ama Soo gal</title>
+<title>Nugaal Secondary Students - Sign up or Log in</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;padding:25px;display:grid;place-items:center;background:#000;color:white;font-family:Arial,sans-serif}
@@ -25,26 +25,26 @@ a{color:#c4a5ff}
 <body>
 <main>
 <h1>Nugaal Secondary Students</h1>
-<p>Halkan kula wadaag sawirro, fiidiyowyo iyo daqiiqadaha noloshaada; kuna xirnow bulshada Nugaal Secondary Students.</p>
+<p>Share photos, videos, and moments from your life; connect with the Nugaal Secondary Students community.</p>
 <div class="tabs">
-<button type="button" onclick="mode('signup')">Isdiiwaangeli</button>
-<button type="button" onclick="mode('login')">Soo gal</button>
+<button type="button" onclick="mode('signup')">Sign up</button>
+<button type="button" onclick="mode('login')">Log in</button>
 </div>
-<h2 id="heading">Ku biir Nugaal Secondary Students</h2>
+<h2 id="heading">Join Nugaal Secondary Students</h2>
 <form id="form">
 <div id="extra">
-<input id="name" placeholder="Magacaaga" autocomplete="name" required aria-label="Magacaaga">
-<input id="username" placeholder="Magaca isticmaalaha (tusaale: amiir01)" autocomplete="username" required aria-label="Magaca isticmaalaha">
+<input id="name" placeholder="Your name" autocomplete="name" required aria-label="Your name">
+<input id="username" placeholder="Username (example: student01)" autocomplete="username" required aria-label="Username">
 </div>
-<input id="identity" type="text" placeholder="Email ama telefoon (+252...)" autocomplete="username" required aria-label="Email ama lambarka telefoonka">
-<div id="emailVerify" style="display:none"><p>Koodh xaqiijin oo 6 lambar ah ayaa emailkaaga loo diray.</p><input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Geli koodhka 6-da lambar ah ee emailka" aria-label="Koodhka xaqiijinta emailka"><button id="verifyEmail" type="button">Xaqiiji emailka</button><button id="resendEmail" type="button" style="background:#352344">Mar kale dir koodhka</button></div>
-<div id="phoneVerify" style="display:none"><p>Koodh xaqiijin oo 6 lambar ah ayaa SMS lagugu soo diray.</p><input id="phoneCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Geli koodhka 6-da lambar ah ee SMS-ka" aria-label="Koodhka xaqiijinta SMS-ka"><button id="verifyPhone" type="button">Xaqiiji telefoonka</button><button id="resendPhone" type="button" style="background:#352344">Mar kale dir SMS-ka</button></div>
-<input id="password" type="password" placeholder="Furaha sirta ah (ugu yaraan 8 xaraf)" minlength="8" autocomplete="new-password" required aria-label="Furaha sirta ah">
-<div id="policyConsentWrap" style="margin:12px 0;display:flex;align-items:flex-start;gap:10px;text-align:left"><input id="policyConsent" type="checkbox" required style="width:20px;min-width:20px;margin:3px 0" aria-label="Aqbal shuruudaha iyo siyaasadda asturnaanta"><label for="policyConsent" style="font-size:14px;line-height:1.5">Waxaan aqbalay <a href="./terms.html" target="_blank" rel="noopener">Shuruudaha Isticmaalka</a> iyo <a href="./privacy.html" target="_blank" rel="noopener">Siyaasadda Asturnaanta</a>.</label></div>
-<button id="submit" type="submit">Isdiiwaangeli</button>
+<input id="identity" type="text" placeholder="Email or phone (+252...)" autocomplete="username" required aria-label="Email ama lambarka telefoonka">
+<div id="emailVerify" style="display:none"><p>A 6-digit verification code has been sent to your email.</p><input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter the 6-digit email code" aria-label="Email verification code"><button id="verifyEmail" type="button">Verify email</button><button id="resendEmail" type="button" style="background:#352344">Resend code</button></div>
+<div id="phoneVerify" style="display:none"><p>A 6-digit verification code has been sent by SMS.</p><input id="phoneCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="Enter the 6-digit SMS code" aria-label="SMS verification code"><button id="verifyPhone" type="button">Verify phone</button><button id="resendPhone" type="button" style="background:#352344">Resend SMS</button></div>
+<input id="password" type="password" placeholder="Password (at least 8 characters)" minlength="8" autocomplete="new-password" required aria-label="Furaha sirta ah">
+<div id="policyConsentWrap" style="margin:12px 0;display:flex;align-items:flex-start;gap:10px;text-align:left"><input id="policyConsent" type="checkbox" required style="width:20px;min-width:20px;margin:3px 0" aria-label="Accept the terms and privacy policy"><label for="policyConsent" style="font-size:14px;line-height:1.5">I agree to the <a href="./terms.html" target="_blank" rel="noopener">Terms of Use</a> iyo <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label></div>
+<button id="submit" type="submit">Sign up</button>
 </form>
 <p id="status" role="status" aria-live="polite"></p>
-<p><a href="./index.html">Ku noqo Nugaal Secondary Students</a></p>
+<p><a href="./index.html">Back to Nugaal Secondary Students</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -55,8 +55,8 @@ let currentMode="signup";
 function mode(value){
  currentMode=value;
  document.getElementById("extra").style.display=value==="signup"?"block":"none";
- document.getElementById("heading").textContent=value==="signup"?"Ku biir Nugaal Secondary Students":"Ku soo dhawoow mar kale Nugaal Secondary Students";
- document.getElementById("submit").textContent=value==="signup"?"Isdiiwaangeli":"Soo gal";
+ document.getElementById("heading").textContent=value==="signup"?"Join Nugaal Secondary Students":"Welcome back to Nugaal Secondary Students";
+ document.getElementById("submit").textContent=value==="signup"?"Sign up":"Log in";
  document.getElementById("status").textContent="";
  document.getElementById("phoneVerify").style.display="none";
  document.getElementById("emailVerify").style.display="none";
@@ -83,20 +83,20 @@ async function resendVerification(channel){
  const button=document.getElementById(channel==="email"?"resendEmail":"resendPhone");
  let payload;
  if(channel==="email"){
-  if(!identity.includes("@")){status.textContent="Marka hore geli Gmail/email sax ah.";return}
+  if(!identity.includes("@")){status.textContent="Enter a valid email address first.";return}
   payload={type:"signup",email:identity};
  }else{
   const phone=normalizeSomaliPhone(identity);
-  if(!phone){status.textContent="Marka hore geli SIM number sax ah, tusaale +252612345678.";return}
+  if(!phone){status.textContent="Enter a valid phone number first, for example +252612345678.";return}
   payload={type:"sms",phone};
  }
- button.disabled=true;status.textContent=channel==="email"?"Koodh cusub ayaa emailka loo dirayaa...":"Koodh cusub ayaa SMS ahaan loo dirayaa...";
+ button.disabled=true;status.textContent=channel==="email"?"Sending a new email code...":"Sending a new SMS code...";
  try{
   const {error}=await db.auth.resend(payload);
   if(error)throw error;
-  status.textContent=channel==="email"?"Koodh cusub ayaa Gmail/emailkaaga loo diray.":"Koodh cusub ayaa SMS ahaan loogu diray SIM-kaaga.";
+  status.textContent=channel==="email"?"A new code has been sent to your email.":"A new code has been sent by SMS.";
  }catch(error){
-  status.textContent="Koodhka dib looma diri karin: "+(error.message||"Mar kale isku day.");
+  status.textContent="Could not resend code: "+(error.message||"Please try again.");
  }finally{button.disabled=false}
 }
 document.getElementById("resendEmail").addEventListener("click",()=>resendVerification("email"));
@@ -106,15 +106,15 @@ document.getElementById("verifyEmail").addEventListener("click",async()=>{
  const email=document.getElementById("identity").value.trim();
  const token=document.getElementById("emailCode").value.trim();
  const status=document.getElementById("status"),btn=document.getElementById("verifyEmail");
- if(!email.includes("@")||!/^\d{6}$/.test(token)){status.textContent="Geli email sax ah iyo koodhka 6-da lambar ah.";return}
- btn.disabled=true;status.textContent="Emailka waa la xaqiijinayaa...";
+ if(!email.includes("@")||!/^\d{6}$/.test(token)){status.textContent="Enter a valid email and the 6-digit code.";return}
+ btn.disabled=true;status.textContent="Verifying email...";
  try{
   const {data,error}=await db.auth.verifyOtp({email,token,type:"signup"});
   if(error)throw error;
-  if(!data.session)throw new Error("Xaqiijintu ma dhammaan. Fadlan mar kale isku day.");
-  status.textContent="Emailka waa la xaqiijiyey. Nugaal Secondary Students ayaa furmaya...";
+  if(!data.session)throw new Error("Verification is incomplete. Please try again.");
+  status.textContent="Email verified. Opening Nugaal Secondary Students...";
   setTimeout(()=>location.replace("./index.html"),800);
- }catch(error){status.textContent="Khalad: "+(error.message||"Koodhka lama xaqiijin karin.");}
+ }catch(error){status.textContent="Error: "+(error.message||"The code could not be verified.");}
  finally{btn.disabled=false;}
 });
 
@@ -123,60 +123,60 @@ document.getElementById("verifyPhone").addEventListener("click",async()=>{
  const phone=normalizeSomaliPhone(identity);
  const token=document.getElementById("phoneCode").value.trim();
  const status=document.getElementById("status"),btn=document.getElementById("verifyPhone");
- if(!phone||!/^[0-9]{6}$/.test(token)){status.textContent="Hubi lambarka telefoonka iyo koodhka SMS-ka ee 6-da lambar ah.";return}
- btn.disabled=true;status.textContent="Telefoonka waa la xaqiijinayaa...";
+ if(!phone||!/^[0-9]{6}$/.test(token)){status.textContent="Check your phone number and 6-digit SMS code.";return}
+ btn.disabled=true;status.textContent="Verifying phone number...";
  try{
   const {data,error}=await db.auth.verifyOtp({phone,token,type:"sms"});
   if(error)throw error;
-  if(!data.session)throw new Error("Xaqiijintu ma dhammaan. Fadlan mar kale isku day.");
-  status.textContent="Telefoonka waa la xaqiijiyey. Nugaal Secondary Students ayaa furmaya...";
+  if(!data.session)throw new Error("Verification is incomplete. Please try again.");
+  status.textContent="Phone verified. Opening Nugaal Secondary Students...";
   setTimeout(()=>location.replace("./index.html"),800);
- }catch(error){status.textContent="Khalad: "+(error.message||"Koodhka lama xaqiijin karin.");}
+ }catch(error){status.textContent="Error: "+(error.message||"The code could not be verified.");}
  finally{btn.disabled=false;}
 });
 
 document.getElementById("form").addEventListener("submit",async e=>{
  e.preventDefault();
  const status=document.getElementById("status"),btn=document.getElementById("submit");
- btn.disabled=true;status.textContent="Fadlan sug...";
+ btn.disabled=true;status.textContent="Please wait...";
  try{
   const identity=document.getElementById("identity").value.trim();
   const isEmail=identity.includes("@");
   const phone=normalizeSomaliPhone(identity);
   const password=document.getElementById("password").value;
   if(currentMode==="signup"){
-   if(!document.getElementById("policyConsent").checked)throw new Error("Waa inaad aqbashaa shuruudaha isticmaalka iyo siyaasadda asturnaanta.");
+   if(!document.getElementById("policyConsent").checked)throw new Error("You must accept the Terms of Use and Privacy Policy.");
    const name=document.getElementById("name").value.trim();
    const username=document.getElementById("username").value.trim().toLowerCase().replace(/^@/,"");
-   if(!/^[a-z0-9_]{3,24}$/.test(username))throw new Error("Magaca isticmaaluhu waa inuu ka koobnaadaa 3–24 xaraf, tirooyin ama _.");
+   if(!/^[a-z0-9_]{3,24}$/.test(username))throw new Error("Username must be 3–24 characters and may contain letters, numbers, or underscores.");
    let data,error;
    if(isEmail){
     ({data,error}=await db.auth.signUp({email:identity,password,options:{data:{display_name:name,username}}}));
    }else{
-    if(!phone)throw new Error("Geli email sax ah ama lambar Soomaali ah sida +252612345678.");
+    if(!phone)throw new Error("Enter a valid email or Somali phone number such as +252612345678.");
     ({data,error}=await db.auth.signUp({phone,password,options:{data:{display_name:name,username},channel:"sms"}}));
    }
    if(error)throw error;
    if(data.session){
-    status.textContent="Akoonkaagu waa diyaar! Nugaal Secondary Students ayaa furmaya...";
+    status.textContent="Your account is ready! Opening Nugaal Secondary Students...";
     setTimeout(()=>location.replace("./index.html"),900);
    }else if(!isEmail){
     document.getElementById("phoneVerify").style.display="block";
-    status.textContent="Koodh SMS ah ayaa laguu diray. Geli si aad u xaqiijiso akoonkaaga.";
+    status.textContent="An SMS code has been sent. Enter it to verify your account.";
    }else{
     document.getElementById("emailVerify").style.display="block";
-    status.textContent="Koodh 6 lambar ah ayaan emailkaaga u dirnay. Geli si aad u hawlgeliso akoonkaaga.";
+    status.textContent="A 6-digit code has been sent to your email. Enter it to activate your account.";
    }
   }else{
-   if(!isEmail&&!phone)throw new Error("Geli email sax ah ama lambar telefoon oo +252 ah.");
+   if(!isEmail&&!phone)throw new Error("Enter a valid email or a phone number starting with +252.");
    const credentials=isEmail?{email:identity,password}:{phone,password};
    const {data,error}=await db.auth.signInWithPassword(credentials);
    if(error)throw error;
-   if(!data.session)throw new Error("Soo geliddu ma dhammaystirmin. Mar kale isku day.");
-   status.textContent="Waad soo gashay! Nugaal Secondary Students ayaa furmaya...";
+   if(!data.session)throw new Error("Soo geliddu ma dhammaystirmin. Please try again.");
+   status.textContent="You are logged in! Opening Nugaal Secondary Students...";
    setTimeout(()=>location.replace("./index.html"),700);
   }
- }catch(error){status.textContent="Khalad: "+(error.message||"Fadlan mar kale isku day.");}
+ }catch(error){status.textContent="Error: "+(error.message||"Please try again.");}
  finally{btn.disabled=false;}
 });
 </script>
