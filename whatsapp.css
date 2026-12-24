@@ -218,3 +218,11 @@ main{max-width:760px!important;padding:0 0 calc(72px + env(safe-area-inset-botto
 header #shareButton{display:none!important}
 #messages .inbox-heading h2{font-size:23px;letter-spacing:-.4px}
 #messages .inbox-heading #createGroupToggle,#messages .inbox-heading #inboxSearchFocus{border-radius:50%;width:40px;height:40px}
+
+/* Pure black theme requested for Nugaal Secondary Students. */
+:root{--wa-bg:#000000;--wa-panel:#080808;--wa-panel-2:#141414;--wa-line:#252525;--wa-green:#00a884;--wa-text:#f1f3f4;--wa-muted:#9aa0a6}
+html,body,main,#messages,#conversationPanel:not(.hidden),#conversationPanel .message-list{background:#000!important}
+#conversationPanel .chat-topbar,#conversationPanel .chat-composer,#messages .inbox-heading{background:#080808!important}
+#conversationPanel .message-bubble{background:#151515!important}
+#conversationPanel .message-bubble.mine{background:#064e40!important}
+#conversationPanel .chat-composer textarea{background:#171717!important}
