@@ -1,4 +1,4 @@
-name: Build GoGol Android APK
+name: Build Nugaal Secondary Students Android APK
 
 on:
   workflow_dispatch:
@@ -13,6 +13,9 @@ on:
       - main
     paths:
       - 'index.html'
+      - 'download.html'
+      - 'group-calls.js'
+      - 'chat-extras.js'
       - 'gogol-polish.css'
       - 'whatsapp.css'
       - 'account.html'
@@ -35,6 +38,9 @@ on:
       - main
     paths:
       - 'index.html'
+      - 'download.html'
+      - 'group-calls.js'
+      - 'chat-extras.js'
       - 'gogol-polish.css'
       - 'whatsapp.css'
       - 'account.html'
@@ -62,11 +68,11 @@ concurrency:
 
 jobs:
   build:
-    name: Build GoGol APK
+    name: Build Nugaal Secondary Students APK
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout GoGol
+      - name: Checkout Nugaal Secondary Students
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -83,7 +89,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Prepare GoGol
+      - name: Prepare Nugaal Secondary Students
         run: |
           test -f index.html
           test -f account.html
@@ -96,7 +102,7 @@ jobs:
           cp icon-foreground.png assets/icon-foreground.png
           cp icon-background.png assets/icon-background.png
           cp splash.png assets/splash.png
-          cp index.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js chat-extras.js gogol-logo.svg gogol-polish.css whatsapp.css www/
+          cp index.html download.html account.html privacy.html community-guidelines.html terms.html update.js live.js calls.js group-calls.js chat-extras.js gogol-logo.svg gogol-polish.css whatsapp.css www/
           cp manifest.webmanifest version.json www/ 2>/dev/null || true
           cp sw.js www/ 2>/dev/null || true
           cp -r icons www/ 2>/dev/null || true
@@ -384,16 +390,16 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.version }}
-          name: GoGol ${{ steps.version.outputs.version }}
+          name: Nugaal Secondary Students ${{ steps.version.outputs.version }}
           target_commitish: main
           generate_release_notes: true
           make_latest: true
           overwrite_files: true
           files: ${{ steps.signing.outputs.apk_path }}
 
-      - name: Upload GoGol APK
+      - name: Upload Nugaal Secondary Students APK
         uses: actions/upload-artifact@v7
         with:
-          name: GoGol-Android-APK
+          name: Nugaal-Secondary-Students-APK
           path: ${{ steps.signing.outputs.apk_path }}
           if-no-files-found: error
