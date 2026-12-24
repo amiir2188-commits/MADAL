@@ -2,8 +2,8 @@
   "id": "./",
   "name": "Nugaal Secondary Students",
   "short_name": "Nugaal Students",
-  "description": "App fariimo oo ardayda Nugaal ku wada xiriiraan, kooxo, codad iyo wicitaanno muuqaal.",
-  "lang": "so",
+  "description": "A private messenger for Nugaal students with chats, groups, voice notes, file sharing, and audio or video calls.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,8 +11,8 @@
   "background_color": "#07122f",
   "theme_color": "#07122f",
   "categories": [
-    "entertainment",
-    "education"
+    "communication",
+    "social"
   ],
   "icons": [
     {
