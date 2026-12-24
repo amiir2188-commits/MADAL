@@ -813,7 +813,7 @@ body{padding-bottom:var(--gogol-bottom-nav-height)!important}
 <div class="row"><input id="messageSearch" placeholder="Tusaale: amiir01" aria-label="Raadi fariimaha ama dadka"><button id="searchUsers" class="secondary" type="button">Raadi</button></div>
 <div id="userResults" class="muted small">Search for someone to start a conversation.</div>
 <div id="conversationPanel" class="hidden" role="dialog" aria-modal="true" aria-label="Wada sheekaysi">
-<div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small>Nugaal Secondary Students messages</small></div><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
+<div class="chat-topbar"><button id="closeConversation" type="button" aria-label="Ku noqo Inbox">‹</button><div class="chat-contact-mark">G</div><div class="chat-contact-copy"><strong id="conversationTitle">Wada sheekaysi</strong><small id="conversationStreak" aria-live="polite">🔥 Streak-ka wada sheekaysiga</small></div><button class="chat-more" type="button" aria-label="Faahfaahin">•••</button></div>
 <div id="messageList" class="message-list" aria-live="polite"></div>
 <div id="voicePreview" class="voice-preview hidden"><audio id="voicePreviewAudio" controls preload="metadata" aria-label="Dhageyso codka aad duubtay"></audio><div class="voice-preview-actions"><button id="discardVoiceButton" class="secondary" type="button">Ka noqo</button><button id="sendVoiceButton" class="primary" type="button">Dir codka</button></div></div><form id="messageForm" class="comment-form chat-composer"><button id="voiceRecordButton" class="secondary voice-record-button" type="button" aria-label="Duub cod" title="Duub cod">🎙</button><textarea id="messageBody" maxlength="2000" placeholder="Fariin qor..." required aria-label="Qor fariinta" rows="1"></textarea><button class="primary" type="submit" aria-label="Dir fariinta">➤</button></form>
 </div>
@@ -1442,6 +1442,26 @@ async function loadInbox(){
   return '<div class="inbox-conversation" role="group"><button type="button" class="inbox-conversation" data-inbox-user="'+escapeHtml(row.id)+'"><span class="inbox-person-avatar">'+avatar+'</span><span class="inbox-conversation-copy"><strong>'+escapeHtml(profile.display_name||('@'+profile.username))+'</strong><small>'+escapeHtml(preview)+'</small></span><span class="inbox-conversation-meta">'+(unread?'<i class="inbox-unread-dot"></i>':'')+'<small>'+new Date(message.created_at).toLocaleDateString()+'</small></span></button><button type="button" class="inbox-star '+(stars.has(row.id)?'is-starred':'')+'" data-inbox-star="'+escapeHtml(row.id)+'" aria-label="'+(stars.has(row.id)?'Remove star':'Star conversation')+'">'+(stars.has(row.id)?'★':'☆')+'</button></div>';
  }).join('')||'<p class="inbox-empty">No conversations in this filter yet.</p>';
 }
+async function loadChatStreak(otherUserId){
+ const label=$('conversationStreak');
+ if(!label||!currentUser||!otherUserId)return;
+ const ids=[String(currentUser.id),String(otherUserId)].sort();
+ const {data,error}=await db.from('madal_chat_streaks')
+  .select('current_streak,best_streak,last_activity_date')
+  .eq('user_low',ids[0]).eq('user_high',ids[1]).maybeSingle();
+ if(!label.isConnected||activeChatUser?.id!==otherUserId||currentUser?.id==null)return;
+ if(error){
+  label.textContent='🔥 Streak-ku wuxuu shaqayn doonaa marka migration-ka la hawlgeliyo.';
+  console.warn('Nugaal Secondary Students chat streak:',error.message);
+  return;
+ }
+ if(!data){label.textContent='🔥 Dirtaan fariimo maalin kasta si streak u bilowdo';return}
+ const today=new Date().toISOString().slice(0,10);
+ const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+ const active=data.last_activity_date===today||data.last_activity_date===yesterday;
+ const count=active?Number(data.current_streak||0):0;
+ label.textContent='🔥 '+count+' maalmood · Rekoodh: '+Number(data.best_streak||0);
+}
 async function openConversation(userId){
  if(!currentUser)return;
  const me=currentUser.id,openToken=++conversationOpenToken;
@@ -1482,6 +1502,7 @@ async function loadConversation(){
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
  $('messageList').scrollTop=$('messageList').scrollHeight;
+ await loadChatStreak(other);
  if((data||[]).some(message=>message.recipient_id===me&&!message.read_at)){
   const {error:readError}=await db.from('madal_messages').update({read_at:new Date().toISOString()}).eq('sender_id',other).eq('recipient_id',me).is('read_at',null);
   if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
