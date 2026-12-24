@@ -1452,7 +1452,7 @@ async function openChatGroup(groupId,knownName){
  activeChatGroup=group;activeChatUser=null;conversationLoadToken++;$('conversationPanel').dataset.peerId='';$('conversationPanel').dataset.groupId=group.id;$('chatAudioCall').classList.remove('hidden');$('chatVideoCall').classList.remove('hidden');
  $('conversationTitle').textContent=group.name||knownName||'Koox';
  $('conversationStreak').classList.add('hidden');
- $('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.add('hidden');
+ $('chatAttachmentButton').classList.remove('hidden');$('voiceRecordButton').classList.remove('hidden');
  $('conversationPanel').classList.remove('hidden');
  if(chatChannel){await db.removeChannel(chatChannel);chatChannel=null}
  await loadGroupConversation();
@@ -1704,7 +1704,7 @@ chatAttachmentInput.addEventListener('change',async()=>{
 });
 $('messageForm').addEventListener('submit',async e=>{
  e.preventDefault();if(!currentUser){location.href='./account.html';return}
- if(!activeChatUser){notice('Marka hore dooro qof aad la sheekaysato.');return}
+ if(!activeChatUser&&!activeChatGroup){notice('Marka hore dooro qof ama koox aad la sheekaysato.');return}
  const body=$('messageBody').value.trim().slice(0,4000);if(!body&&!oneTimeMode)return;
  const button=e.submitter||$('messageForm').querySelector('button[type="submit"]');
  button.disabled=true;
@@ -1744,7 +1744,7 @@ function stopVoiceStream(){
 }
 async function beginVoiceRecording(){
  if(!currentUser){location.href='./account.html';return}
- if(!activeChatUser){notice('Marka hore dooro qof aad la sheekaysato.');return}
+ if(!activeChatUser&&!activeChatGroup){notice('Marka hore dooro qof ama koox aad la sheekaysato.');return}
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){notice('Telefoonkan ma taageerayo cod duubista browser-ka.');return}
  try{
   clearVoicePreview();
@@ -1786,8 +1786,8 @@ voiceRecordButton.addEventListener('click',()=>{
 });
 $('discardVoiceButton').addEventListener('click',()=>{clearVoicePreview();notice('Codkii waa laga noqday.')});
 $('sendVoiceButton').addEventListener('click',async()=>{
- if(!pendingVoiceBlob||!currentUser||!activeChatUser)return;
- const button=$('sendVoiceButton'),senderId=currentUser.id,recipientId=activeChatUser.id;
+ if(!pendingVoiceBlob||!currentUser||(!activeChatUser&&!activeChatGroup))return;
+ const button=$('sendVoiceButton'),senderId=currentUser.id,recipientId=activeChatUser?.id,groupId=activeChatGroup?.id;
  button.disabled=true;button.textContent='Waa la dirayaa...';
  let path=null;
  try{
@@ -1796,10 +1796,13 @@ $('sendVoiceButton').addEventListener('click',async()=>{
   const uploadMime=pendingVoiceMime.split(';')[0].toLowerCase();
   const {error:uploadError}=await db.storage.from('madal-voice-notes').upload(path,pendingVoiceBlob,{contentType:uploadMime,upsert:false,cacheControl:'3600'});
   if(uploadError)throw uploadError;
-  const {error}=await db.from('madal_messages').insert({sender_id:senderId,recipient_id:recipientId,body:'🎙 Cod la duubay',media_path:path,media_mime_type:uploadMime});
+  let error;
+  if(oneTimeMode){({error}=await db.rpc('madal_send_one_time_message',{p_recipient_id:recipientId||null,p_group_id:groupId||null,p_body:'🎙 Cod hal mar ah',p_media_path:path,p_media_mime_type:uploadMime}));oneTimeMode=false;$('oneTimeToggle').setAttribute('aria-pressed','false');$('oneTimeToggle').classList.remove('active');}
+  else if(groupId)({error}=await db.from('madal_chat_group_messages').insert({group_id:groupId,sender_id:senderId,body:'🎙 Cod la duubay',media_path:path,media_mime_type:uploadMime}));
+  else ({error}=await db.from('madal_messages').insert({sender_id:senderId,recipient_id:recipientId,body:'🎙 Cod la duubay',media_path:path,media_mime_type:uploadMime}));
   if(error){await db.storage.from('madal-voice-notes').remove([path]);throw error}
-  if(currentUser?.id!==senderId||activeChatUser?.id!==recipientId)return;
-  clearVoicePreview();await loadConversation();
+  if(currentUser?.id!==senderId||activeChatUser?.id!==recipientId||activeChatGroup?.id!==groupId)return;
+  clearVoicePreview();if(groupId)await loadGroupConversation();else await loadConversation();
  }catch(error){notice('Codka lama dirin: '+(error.message||'Hubi in migration-ka codka la rakibay.'))}
  finally{button.disabled=false;button.textContent='Dir codka'}
 });
