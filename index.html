@@ -1615,7 +1615,7 @@ async function loadConversation(){
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
  $('messageList').scrollTop=$('messageList').scrollHeight;
  await loadChatStreak(other);
- if(visibleMessages.some(message=>message.recipient_id===me&&!message.read_at)){
+ if(window.__nugaalReadReceiptsEnabled!==false&&visibleMessages.some(message=>message.recipient_id===me&&!message.read_at)){
   const {error:readError}=await db.from('madal_messages').update({delivered_at:new Date().toISOString(),read_at:new Date().toISOString()}).eq('sender_id',other).eq('recipient_id',me).is('read_at',null);
   if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
   if(readError)console.warn('Nugaal Secondary Students read receipt:',readError.message);
@@ -2618,13 +2618,15 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
   window.__nugaalPresenceUser=user.id;
   if(typeof loadInbox==='function')loadInbox();
   if(presenceChannel)await client.removeChannel(presenceChannel);
+  const {data:privacySettings}=await client.from('madal_user_settings').select('show_online_status').eq('user_id',user.id).maybeSingle();
+  const allowOnline=privacySettings?.show_online_status!==false;
   presenceChannel=client.channel('nugaal-live-presence',{config:{presence:{key:user.id}}});
   presenceChannel.on('presence',{event:'sync'},()=>{
    const state=presenceChannel.presenceState();
    onlineIds=new Set(Object.keys(state));
    paint();
   }).subscribe(async status=>{
-   if(status==='SUBSCRIBED'){
+   if(status==='SUBSCRIBED'&&allowOnline){
     await presenceChannel.track({user_id:user.id,online_at:new Date().toISOString()});
    }
   });
