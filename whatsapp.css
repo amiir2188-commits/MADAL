@@ -190,3 +190,7 @@ main{max-width:760px!important;padding:0 0 calc(72px + env(safe-area-inset-botto
 /* Per-message copy action */
 #conversationPanel .message-copy{display:block;margin:5px 0 0 auto;padding:3px 8px;border:1px solid var(--wa-line);border-radius:8px;background:transparent;color:var(--wa-muted);font-size:11px}
 #conversationPanel .message-copy:active{background:var(--wa-panel-2);color:var(--wa-text)}
+
+#conversationPanel .message-copy,#conversationPanel .message-delete{display:inline-block;margin:5px 0 0 6px;padding:3px 8px;border:1px solid var(--wa-line);border-radius:8px;background:transparent;color:var(--wa-muted);font-size:11px}
+#conversationPanel .message-copy:active,#conversationPanel .message-delete:active{background:var(--wa-panel-2);color:var(--wa-text)}
+#conversationPanel .message-delete{color:#f29b9b}
