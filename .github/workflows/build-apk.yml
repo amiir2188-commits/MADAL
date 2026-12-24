@@ -227,7 +227,7 @@ jobs:
           const liveLimitsMigration = fs.readFileSync('supabase/migrations/20261116001000_live_session_limits.sql', 'utf8');
           const liveGiftsMigration = fs.readFileSync('supabase/migrations/20261117000300_live_gifts_wallet_comments.sql', 'utf8');
           const liveTokenFunction = fs.readFileSync('supabase/functions/live-token/index.ts', 'utf8');
-          # Keep historical group-call schema intact; group-call UI/client stays disabled by product scope.
+          // Keep historical group-call schema intact; group-call UI/client stays disabled by product scope.
           for (const marker of ['madal_chat_group_calls', 'madal_start_group_call', 'madal_update_group_call', 'Nugaal group members read group calls']) {
             if (!groupCallsMigration.includes(marker)) throw new Error('Group call migration is missing: ' + marker);
           }
