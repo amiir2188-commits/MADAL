@@ -817,6 +817,67 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
 .nugaal-call-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#1f6b52;color:#e9edef;font-size:18px;flex:none}
 .nugaal-call-copy{flex:1;min-width:0}.nugaal-call-copy strong,.nugaal-call-copy small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nugaal-call-copy small{color:#8696a0;font-size:12px}
 </style>
+<style id="nugaal-whatsapp-full-layout">
+:root{--wa-bg:#0b141a;--wa-panel:#111b21;--wa-line:#263238;--wa-green:#25d366;--wa-muted:#8696a0}
+html,body{background:var(--wa-bg)!important;color:#e9edef!important}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+main{width:100%!important;max-width:760px!important;margin:0 auto!important;padding:0 0 calc(70px + env(safe-area-inset-bottom))!important;background:var(--wa-bg)!important}
+.page{background:var(--wa-bg)!important;color:#e9edef!important}
+#messages{padding:0!important;min-height:calc(100dvh - 64px - env(safe-area-inset-bottom))}
+#messages .inbox-heading{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:60px;margin:0;padding:calc(8px + env(safe-area-inset-top)) 14px 8px!important;background:#0b141a!important;border:0!important}
+#messages .inbox-heading h2{flex:1;margin:0!important;color:#e9edef!important;font-size:23px!important;font-weight:750!important;letter-spacing:-.35px}
+#messages .inbox-heading button{width:40px;height:40px;min-width:40px;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#d1d7db!important;font-size:23px!important;display:grid;place-items:center}
+#messages .inbox-heading button:active{background:#263238!important}
+#messages .inbox-filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0!important;padding:8px 14px 12px!important;background:#0b141a!important;border:0!important}
+#messages .inbox-filters::-webkit-scrollbar{display:none}
+#messages .inbox-filters button{flex:none;border:1px solid #34434b!important;border-radius:20px!important;background:#202c33!important;color:#d1d7db!important;padding:7px 13px!important;font-size:12px!important;font-weight:600}
+#messages .inbox-filters button.active{background:#064e43!important;border-color:#064e43!important;color:#d9fdd3!important}
+#messages .chat-groups-section{padding:12px 14px 8px!important;background:var(--wa-bg)!important}
+#messages .chat-groups-section h3{margin:0 0 8px!important;color:#8696a0!important;font-size:13px!important;font-weight:650!important}
+#messages .inbox-conversations{display:flex;flex-direction:column;gap:0!important;margin:0!important;padding:0!important;background:var(--wa-bg)!important}
+#messages .inbox-conversation{display:flex;align-items:center;gap:12px;min-height:76px;padding:10px 14px!important;border:0!important;border-bottom:1px solid #202c33!important;border-radius:0!important;background:transparent!important}
+#messages .inbox-conversation:active{background:#202c33!important}
+#messages .inbox-person-avatar{width:52px!important;height:52px!important;min-width:52px!important;border:0!important;border-radius:50%!important;background:#26343d!important;color:#e9edef!important}
+#messages .inbox-conversation-copy{flex:1;min-width:0}
+#messages .inbox-conversation-copy strong{display:block;color:#e9edef!important;font-size:15px!important;font-weight:650!important}
+#messages .inbox-conversation-copy small{display:block;margin-top:3px;color:#8696a0!important;font-size:13px!important}
+#messages .inbox-conversation-meta{align-self:flex-start;color:#8696a0!important;font-size:11px!important}
+#messages .inbox-activity{margin:8px 14px!important;width:calc(100% - 28px)!important;background:#111b21!important;border:1px solid #263238!important;border-radius:12px!important;color:#e9edef!important}
+#messages .feed-card.inbox-search-card{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#messages .feed-card.inbox-search-card>label,#messages .feed-card.inbox-search-card>.row,#messages #userResults{display:none!important}
+#messages.search-open .feed-card.inbox-search-card>label,#messages.search-open .feed-card.inbox-search-card>.row,#messages.search-open #userResults{display:flex!important;margin:8px 14px!important}
+#messages.search-open .feed-card.inbox-search-card>label{display:block!important;color:#8696a0!important}
+#messages .feed-card.inbox-search-card>.row input{min-width:0;background:#202c33!important;border:0!important;border-radius:24px!important;color:#e9edef!important}
+#messages #conversationPanel:not(.hidden){position:fixed!important;inset:0!important;z-index:1000!important;display:flex!important;flex-direction:column!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#0b141a!important;box-shadow:none!important}
+#conversationPanel .chat-topbar{position:sticky!important;top:0!important;z-index:3!important;display:flex!important;align-items:center!important;min-height:60px!important;padding:calc(8px + env(safe-area-inset-top)) 10px 8px!important;background:#202c33!important;border:0!important;border-radius:0!important}
+#conversationPanel .chat-contact-copy{flex:1;min-width:0}
+#conversationPanel .chat-contact-copy strong{color:#e9edef!important;font-size:15px!important}
+#conversationPanel .chat-contact-copy small{color:#8696a0!important;font-size:12px!important}
+#conversationPanel .chat-topbar button{color:#e9edef!important;background:transparent!important;border:0!important}
+#conversationPanel .message-list{flex:1!important;min-height:0!important;overflow-y:auto!important;padding:14px 12px!important;background:#0b141a!important}
+#conversationPanel .chat-composer{flex:none!important;display:flex!important;align-items:flex-end!important;gap:5px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;background:#202c33!important;border:0!important}
+#conversationPanel .chat-composer textarea{flex:1!important;min-height:42px!important;max-height:120px!important;padding:10px 14px!important;background:#2a3942!important;border:0!important;border-radius:22px!important;color:#e9edef!important}
+#conversationPanel .chat-composer button{width:40px!important;height:40px!important;min-width:40px!important;border:0!important;border-radius:50%!important;background:#00a884!important;color:#062b24!important}
+#updates,#communities,#calls{padding:0 0 18px!important;min-height:calc(100dvh - 64px - env(safe-area-inset-bottom))}
+.nugaal-tab-page .inbox-heading{position:sticky;top:0;z-index:25;display:flex;align-items:center;min-height:60px;margin:0;padding:calc(8px + env(safe-area-inset-top)) 14px 8px!important;background:#0b141a!important;border:0!important}
+.nugaal-tab-page .inbox-heading h2{flex:1;margin:0!important;color:#e9edef!important;font-size:23px!important;font-weight:750!important}
+.nugaal-tab-page .inbox-heading button{width:40px;height:40px;border:0!important;border-radius:50%!important;background:transparent!important;color:#d1d7db!important;font-size:23px}
+#updates #nugaalUpdatesContent,#communities #nugaalCommunitiesContent,#calls>.feed-card{margin:0!important;padding:12px 14px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#updates .profile-story-row{margin:0!important;padding:12px 0!important;overflow-x:auto}
+#updates #storyTray{padding:8px 0!important}
+#updates #inboxActivity{margin:12px 0!important;width:100%!important}
+#communities #chatGroupsSection{padding:12px 0!important}
+#communities #createGroupPanel{margin:8px 0!important;padding:14px!important;background:#111b21!important;border:1px solid #263238!important;border-radius:12px!important}
+#calls .feed-card>p{color:#8696a0!important}
+.bottom.nugaal-whatsapp-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:999!important;height:calc(64px + env(safe-area-inset-bottom))!important;padding:5px 4px calc(5px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;gap:0!important;background:#111b21!important;border-top:1px solid #263238!important}
+.bottom.nugaal-whatsapp-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:48px!important;padding:3px 0!important;color:#8696a0!important;background:transparent!important;border:0!important;font-size:11px!important;font-weight:600!important}
+.bottom.nugaal-whatsapp-nav button[hidden]{display:none!important}
+.bottom.nugaal-whatsapp-nav button svg{display:block!important;width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.bottom.nugaal-whatsapp-nav button span{display:block!important;color:inherit!important;font-size:11px!important;line-height:1.15!important;white-space:nowrap!important}
+.bottom.nugaal-whatsapp-nav button.active{color:#25d366!important}
+.bottom.nugaal-whatsapp-nav button.active:after{display:none!important}
+@media(min-width:761px){main{max-width:760px!important;border-left:1px solid #202c33;border-right:1px solid #202c33}.bottom.nugaal-whatsapp-nav{left:50%!important;right:auto!important;width:760px!important;transform:translateX(-50%)}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#messages">U gudub wada sheekaysiga</a>
@@ -2756,6 +2817,49 @@ if('serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()){wind
  start().catch(()=>{});
  const observer=new MutationObserver(paint);
  observer.observe(document.body,{subtree:true,childList:true});
+})();
+</script>
+<script id="nugaal-whatsapp-layout-behavior">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const messages=$('messages'),updates=$('nugaalUpdatesContent'),communities=$('nugaalCommunitiesContent');
+ if(!messages||!updates||!communities)return;
+ const statusRow=messages.querySelector('.inbox-story-row'),statusTray=$('storyTray');
+ if(statusRow&&!updates.contains(statusRow))updates.prepend(statusRow);
+ if(statusTray&&!updates.contains(statusTray))updates.append(statusTray);
+ const activity=$('inboxActivity');if(activity&&!updates.contains(activity))updates.append(activity);
+ const groupPanel=$('createGroupPanel'),groupSection=$('chatGroupsSection');
+ if(groupPanel&&!communities.contains(groupPanel))communities.append(groupPanel);
+ if(groupSection&&!communities.contains(groupSection))communities.append(groupSection);
+ $('inboxSearchFocus')?.addEventListener('click',()=>{
+   messages.classList.add('search-open');
+   const field=$('messageSearch');field?.focus();
+ });
+ $('messageSearch')?.addEventListener('blur',()=>{
+   setTimeout(()=>{if(!messages.contains(document.activeElement))messages.classList.remove('search-open')},160);
+ });
+ $('inboxMenu')?.setAttribute('aria-label','Settings');
+ $('createGroupToggle')?.addEventListener('click',()=>{
+   if(typeof showPage==='function')showPage('communities');
+   groupPanel?.classList.remove('hidden');
+   $('newGroupName')?.focus();
+ });
+ const nav=document.querySelector('.nugaal-whatsapp-nav');
+ const originalShowPage=window.showPage;
+ if(typeof originalShowPage==='function'&&!window.__nugaalNavWrapped){
+   window.showPage=function(page){
+     originalShowPage(page);
+     nav?.querySelectorAll('[data-nugaal-tab]').forEach(b=>b.classList.toggle('active',b.dataset.nugaalTab===page));
+     nav?.querySelectorAll('[data-page="messages"]').forEach(b=>b.classList.toggle('active',page==='messages'));
+   };
+   window.__nugaalNavWrapped=true;
+ }
+ nav?.querySelectorAll('[data-nugaal-tab]').forEach(button=>button.addEventListener('click',()=>window.showPage?.(button.dataset.nugaalTab)));
+ $('updatesCreateStatus')?.addEventListener('click',()=>$('profileCreate')?.click());
+ $('communitiesCreateGroup')?.addEventListener('click',()=>{
+   groupPanel?.classList.remove('hidden');
+   $('newGroupName')?.focus();
+ });
 })();
 </script>
 </body>
