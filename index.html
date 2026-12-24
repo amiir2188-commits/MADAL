@@ -1596,7 +1596,8 @@ async function loadConversation(){
    }else mediaHtml='<small class="muted">Lifaaqa lama soo rari karin. Mar kale isku day.</small>';
   }
   const body=message.body&&!message.media_path?'<p>'+escapeHtml(message.body)+'</p>':(message.media_path&&message.body?'<p class="chat-file-name">'+escapeHtml(message.body)+'</p>':'');
-  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
+  const copyAction=message.body?'<button type="button" class="message-copy" data-copy-message="'+escapeHtml(message.body)+'" aria-label="Nuqul fariinta">Nuqul</button>':'';
+  return '<div class="message-bubble '+(mine?'mine':'')+'"><strong>'+(mine?'Adiga':'@'+escapeHtml(activeChatUser.username))+'</strong>'+body+mediaHtml+copyAction+'<small>'+new Date(message.created_at).toLocaleString('so-SO')+'</small></div>';
  }));
  if(token!==conversationLoadToken||activeChatUser?.id!==other||currentUser?.id!==me)return;
  $('messageList').innerHTML=rendered.join('')||'<p class="muted">Wada sheekaysigu waa cusub yahay. Dir fariinta koowaad.</p>';
@@ -1609,6 +1610,12 @@ async function loadConversation(){
   else loadInbox();
  }
 }
+$('messageList').addEventListener('click',async event=>{
+ const button=event.target.closest('[data-copy-message]');
+ if(!button)return;
+ try{await navigator.clipboard.writeText(button.dataset.copyMessage||'');notice('Fariinta waa la nuqulay.')}
+ catch(_){notice('Nuqulku ma shaqayn. Isku day mar kale.')}
+});
 const chatAttachmentInput=$('chatAttachmentInput');
 $('chatAttachmentButton').addEventListener('click',()=>{
  if(!currentUser){location.href='./account.html';return}
