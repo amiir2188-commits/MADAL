@@ -1,7 +1,7 @@
 {
-  "version": "1.11.23",
+  "version": "1.11.24",
   "name": "Nugaal Secondary Students",
-  "message": "Private messenger interface release",
+  "message": "Private messenger cleanup and chat-first startup",
   "updated_at": "2026-12-24",
-  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.23/madal-web.zip"
+  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.24/madal-web.zip"
 }
