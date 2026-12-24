@@ -190,6 +190,27 @@
   $('nugaalSearchButton').addEventListener('click',()=>searchMessages().catch(e=>notify(e.message||'Search failed.')));
   $('nugaalMessageSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchMessages().catch(x=>notify(x.message||'Search failed.'))}});
   list.addEventListener('click',async event=>{
+    const mediaButton=event.target.closest('[data-load-chat-media]');
+    if(mediaButton){
+      mediaButton.disabled=true;mediaButton.textContent='Loading…';
+      try{
+        const id=mediaButton.dataset.loadChatMedia,kind=mediaButton.dataset.mediaKind;
+        const table=kind==='group'?'madal_chat_group_messages':'madal_messages';
+        const {data:message,error}=await db.from(table).select('media_path,media_mime_type,body,deleted_for_everyone_at').eq('id',id).maybeSingle();
+        if(error)throw error;if(!message||message.deleted_for_everyone_at||!message.media_path)throw new Error('Attachment is no longer available.');
+        const bucket=String(message.media_mime_type||'').startsWith('audio/')?'madal-voice-notes':'madal-chat-files';
+        const {data:asset,error:assetError}=await db.storage.from(bucket).createSignedUrl(message.media_path,3600);
+        if(assetError)throw assetError;
+        const mime=String(message.media_mime_type||''),url=asset.signedUrl;
+        let node;
+        if(mime.startsWith('image/')){node=document.createElement('a');node.href=url;node.target='_blank';node.rel='noopener';const img=document.createElement('img');img.src=url;img.alt='Chat attachment';img.loading='lazy';img.className='chat-attachment-image';node.append(img)}
+        else if(mime.startsWith('video/')){node=document.createElement('video');node.controls=true;node.preload='metadata';node.playsInline=true;node.src=url;node.className='chat-attachment-video'}
+        else if(mime.startsWith('audio/')){node=document.createElement('audio');node.controls=true;node.preload='none';node.src=url;node.className='message-audio'}
+        else{node=document.createElement('a');node.href=url;node.target='_blank';node.rel='noopener';node.className='chat-attachment-file';node.textContent='📎 '+(message.body||'Open file')}
+        mediaButton.replaceWith(node);
+      }catch(error){mediaButton.disabled=false;mediaButton.textContent='Try again';notify(error.message||'Attachment could not be loaded.')}
+      return;
+    }
     const result=event.target.closest('[data-search-message]');if(!result)return;
     const id=result.dataset.searchMessage;searchMode=false;
     if(group())await loadGroupConversation();else if(direct())await loadConversation();
