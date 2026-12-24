@@ -41,7 +41,8 @@
     return livekit;
   }
   async function connectCall(call, video){
-    const {data,error}=await db.functions.invoke("call-token",{body:{call_id:call.id}});
+    if(call.isGroup)await db.rpc("madal_update_group_call",{p_call_id:call.id,p_status:"active"});
+    const {data,error}=await db.functions.invoke("call-token",{body:call.isGroup?{group_call_id:call.id}:{call_id:call.id}});
     if(error||!data?.token)throw new Error(data?.error||error?.message||"Token-ka wicitaanka lama helin.");
     const LK=await sdk();
     room=new LK.Room({adaptiveStream:true,dynacast:true});
@@ -75,25 +76,27 @@
     actions('<button type="button" id="nugaalCallClose">Xir</button>');
     el("nugaalCallClose").onclick=hide;
     if(old&&userId){
-      db.rpc("madal_update_direct_call",{p_call_id:old.id,p_status:"ended"}).then(()=>{}).catch(()=>{});
+      if(old.isGroup){if(old.caller_id===userId)db.rpc("madal_update_group_call",{p_call_id:old.id,p_status:"ended"}).then(()=>{}).catch(()=>{});}
+      else db.rpc("madal_update_direct_call",{p_call_id:old.id,p_status:"ended"}).then(()=>{}).catch(()=>{});
     }
   }
   async function endCall(){
-    const old=currentCall;
     await finishLocal("Wicitaankii waa la joojiyey.");
-    if(old)await db.rpc("madal_update_direct_call",{p_call_id:old.id,p_status:"ended"});
   }
   async function startCall(type){
-    const peerId=document.getElementById("conversationPanel")?.dataset.peerId;
+    const panel=document.getElementById("conversationPanel");
+    const peerId=panel?.dataset.peerId,groupId=panel?.dataset.groupId;
     if(!userId){location.href="./account.html";return}
-    if(!peerId){alert("Fur chat qofeed ka hor wicitaanka.");return}
+    if(!peerId&&!groupId){alert("Fur chat qofeed ama koox ka hor wicitaanka.");return}
     try{
-      const {data:callId,error}=await db.rpc("madal_create_direct_call",{p_callee_id:peerId,p_call_type:type});
+      let callId,error;
+      if(groupId){({data:callId,error}=await db.rpc("madal_start_group_call",{p_group_id:groupId,p_call_type:type}));}
+      else ({data:callId,error}=await db.rpc("madal_create_direct_call",{p_callee_id:peerId,p_call_type:type}));
       if(error||!callId)throw error||new Error("Wicitaanka lama bilaabi karin.");
-      currentCall={id:callId,call_type:type};
+      currentCall={id:callId,call_type:type,isGroup:Boolean(groupId),caller_id:userId};
       el("nugaalCallAvatar").textContent=type==="video"?"📹":"☎";
-      el("nugaalCallTitle").textContent=type==="video"?"Video call":"Voice call";
-      status("Waa la wacayaa...");
+      el("nugaalCallTitle").textContent=(groupId?"Kooxda · ":"")+(type==="video"?"Video call":"Voice call");
+      status(groupId?"Kooxda ayaa la wacayaa...":"Waa la wacayaa...");
       el("nugaalCallStage").replaceChildren();
       actions('<button type="button" class="end" id="nugaalCancel">Jooji wicitaanka</button>');
       show();
@@ -126,6 +129,25 @@
       status("Wicitaanka waa la diiday.");actions('<button id="nugaalCallClose">Xir</button>');el("nugaalCallClose").onclick=hide;
     };
   }
+  async function handleGroupIncoming(call){
+    if(!call||call.caller_id===userId||!["ringing","active"].includes(call.status)||currentCall||incomingCall)return;
+    const {data:group}=await db.from("madal_chat_groups").select("name").eq("id",call.group_id).maybeSingle();
+    const {data:profile}=await db.from("madal_profiles").select("username,display_name").eq("id",call.caller_id).maybeSingle();
+    incomingCall={...call,isGroup:true};
+    el("nugaalCallAvatar").textContent=call.call_type==="video"?"📹":"☎";
+    el("nugaalCallTitle").textContent=(group?.name||"Koox")+(call.call_type==="video"?" · Video call":" · Voice call");
+    status((profile?.display_name||profile?.username||"Xubin")+" ayaa kooxda wacaya");
+    el("nugaalCallStage").replaceChildren();
+    actions('<button type="button" class="accept" id="nugaalAccept">Ku biir</button><button type="button" id="nugaalIgnore">Iska dhaaf</button>');
+    show();
+    el("nugaalAccept").onclick=async()=>{
+      const target=incomingCall;if(!target)return;
+      incomingCall=null;currentCall={...target,isGroup:true};
+      try{await connectCall(currentCall,target.call_type==="video")}
+      catch(error){await finishLocal("Kooxda laguma biiri karin: "+error.message);show()}
+    };
+    el("nugaalIgnore").onclick=()=>{incomingCall=null;hide()};
+  }
   function subscribe(){
     if(!userId)return;
     if(callChannel)db.removeChannel(callChannel);
@@ -138,6 +160,12 @@
       .on("postgres_changes",{event:"UPDATE",schema:"public",table:"madal_direct_calls",filter:"callee_id=eq."+userId},payload=>{
         const call=payload.new;
         if(currentCall?.id===call.id&&["ended","missed"].includes(call.status))finishLocal("Qofka kale ayaa dhammeeyey wicitaanka.");
+      })
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"madal_chat_group_calls"},payload=>handleGroupIncoming(payload.new))
+      .on("postgres_changes",{event:"UPDATE",schema:"public",table:"madal_chat_group_calls"},payload=>{
+        const call=payload.new;
+        if(currentCall?.id===call.id&&call.status==="ended")finishLocal("Wicitaanka kooxdu waa dhammaaday.");
+        if(incomingCall?.id===call.id&&call.status==="ended"){incomingCall=null;hide()}
       })
       .subscribe();
   }
