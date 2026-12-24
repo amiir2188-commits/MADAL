@@ -1,7 +1,7 @@
 {
-  "version": "1.11.34",
+  "version": "1.11.35",
   "name": "Nugaal Secondary Students",
-  "message": "WhatsApp-inspired chats interface and dark theme",
+  "message": "WhatsApp-style four-tab messenger layout",
   "updated_at": "2026-12-24",
-  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.34/madal-web.zip"
+  "bundle_url": "https://github.com/amiir2188-commits/MADAL/releases/download/v1.11.35/madal-web.zip"
 }
